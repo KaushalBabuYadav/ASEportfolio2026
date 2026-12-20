@@ -103,6 +103,36 @@ Stars and the ship are drawn much larger than real scale so they can be seen; sh
 
 ---
 
+# Assignment 2: BOOSE Programming Language – compiler and runtime
+
+All the code is in [`02Assignment2_BOOSE_ProgrammingLanguage`](02Assignment2_BOOSE_ProgrammingLanguage).
+The logs are [`AI_programming_log.md`](02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md) (every programming prompt, full response, code, explanation and critique) and [`AI_domainExpert_log.md`](02Assignment2_BOOSE_ProgrammingLanguage/AI_domainExpert_log.md) (questions about the BOOSE language).
+
+**AI used:** the same as Assignment 1 – Claude (Anthropic), model Claude Opus 5.5, through the Claude app on my Mac.
+
+## Solution structure
+
+| Project | What it is |
+|---|---|
+| `BOOSE` | Class library: the BOOSE compiler and runtime (parser, command factory, commands, stored program, canvas). It has no user-interface code, so it could be used by a desktop, web or text front end. |
+| `BOOSE.Tests` | MSTest unit test project for the `BOOSE` library. |
+| `BOOSEApp` | Desktop front end made with Avalonia (it runs on macOS, Windows and Linux): a program text box, a drawing area, a Run button and an error box. |
+
+I develop on macOS, where Windows Forms is not available, so I used **Avalonia 11.3.23** for the window instead.
+
+## Setting up and running
+
+1. Install **.NET SDK 10** and **VS Code** with the **C# Dev Kit** extension.
+2. From the `02Assignment2_BOOSE_ProgrammingLanguage` folder:
+   ```
+   dotnet build
+   dotnet test
+   dotnet run --project BOOSEApp
+   ```
+   The tests can also be run from the **Testing** tab in VS Code.
+
+---
+
 Feel free to delete any of the information below to tidy up your readme, but do not delete the above information as it is used for marking and do not delete any files in the repo as some are used for building documentation for your assignments.
 
 
