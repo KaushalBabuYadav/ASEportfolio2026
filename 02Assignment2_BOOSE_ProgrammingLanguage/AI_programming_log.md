@@ -953,3 +953,3825 @@ The rest of this reply gave me the commit steps: close the app, add log_entries_
 **Critique (drafted with AI help, checked and edited by me):** No issues. Step 0 is checked on my own Mac: the build has no warnings, the test passes, and the app opens and responds to Run.
 
 ---
+
+### Entry 14 – 2026-12-20 23:56 – Branch: `main (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: `git add --dry-run .` listing README.md and the 12 files in 02Assignment2_BOOSE_ProgrammingLanguage; no bin or obj folders]
+
+**AI response (full):**
+````
+The list is exactly right: **13 files**, with no `bin` or `obj` folders.
+
+I can't see the entry count in your screenshot because it has scrolled off, so check it once more before committing:
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+- **If it prints 14:** go ahead with the commands below.
+- **If it prints 5:** the log entries weren't added yet. Run `cat ~/Downloads/log_entries_5_13.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md` once, then check again.
+- **If it prints any other number:** stop and send me a screenshot.
+
+**Commit and push** (one command at a time):
+```
+git add .
+```
+```
+git commit -m "Step 0: set up BOOSE solution (library, MSTest tests, Avalonia app), README Assignment 2 section, AI logs"
+```
+```
+git push
+```
+
+The commit should report **13 files changed**, and the push should end with a line like `main -> main`.
+
+📸 Send me a screenshot after `git push`. I'll then check GitHub (read-only) to confirm everything arrived, and we start **Feature 1** (the drawing commands).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked the file list before I committed and noticed that the entry count was not visible in my screenshot.
+
+---
+
+### Entry 15 – 2026-12-20 23:57 – Branch: `main (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: grep -c "^### Entry" printed 14]
+
+**AI response (full):**
+````
+The count is **14**, which is correct: the log has all 13 entries plus the template. Everything is ready to commit.
+
+Run these one at a time:
+```
+git add .
+```
+```
+git commit -m "Step 0: set up BOOSE solution (library, MSTest tests, Avalonia app), README Assignment 2 section, AI logs"
+```
+```
+git push
+```
+
+After `git commit` you should see **13 files changed**. The push should end with `main -> main`.
+
+📸 Send me a screenshot after `git push`.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 16 – 2026-12-20 23:58 – Branch: `main (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit created the files; git push "5e3833b..515709e main -> main"]
+
+**AI response (full):**
+````
+**Step 0 is done and on GitHub.** I checked it there (read-only), and everything matches what we built:
+
+- **Commit:** `515709e`, "Step 0: set up BOOSE solution…", on **main**.
+- **Files:** 13 files changed. Every code file and the README are exactly the versions I gave you.
+- **AI log:** template plus Entries 1–13.
+- **`BOOSE.sln`:** contains all 3 projects (BOOSE, BOOSE.Tests, BOOSEApp).
+
+**Next is Feature 1, the drawing commands.** We'll do it on a new branch, in four commits:
+1. Duncan's interfaces and exception files, plus the core of the engine: the command factory, the parser and the program that runs the commands.
+2. The canvas, `moveto` and `drawto`, with unit tests that check the pen position (the brief asks for exactly these tests).
+3. `circle`, `rect`, `write`, and `pen` / `pencolour`, with tests.
+4. Connecting the Run button: syntax errors first, then runtime errors, like Duncan's version. Then we check that his BasicDrawing example programs draw correctly.
+
+The next log entries (from Entry 14, covering this commit) will go into the first Feature 1 commit.
+
+**One thing that would help a lot.** You're on the **Pro** plan, so you can let my workspace download packages: on **claude.ai in a web browser**, go to **Settings → Capabilities** and add **`api.nuget.org`** to the allowed domains. Then I can build and test the drawing code fully before sending it, instead of you finding problems on your Mac. If you can't find the setting, that's fine: we'll keep working the way we just did.
+
+It's past midnight. Say **"start feature 1"** whenever you're ready, now or after some sleep. Everything is saved in your ASE project's handover note.
+````
+
+**AI actions:** The AI fetched my repo (read-only) and compared every committed file with its own copies: identical; the log has 14 "### Entry" headings; BOOSE.sln lists the 3 projects.
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked the real commit on GitHub instead of assuming the push worked.
+
+---
+
+### Entry 17 – 2026-12-21 12:15 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+LETS CONTINUE
+```
+
+
+**AI response (full):**
+````
+NuGet is still blocked here, so I built and tested the engine in my workspace (it needs no packages), and you'll check it on your Mac.
+
+**Feature 1, part 1 of 4: the core of the BOOSE engine** (`f1_part1.zip`)
+- **Duncan's 6 interfaces and 8 exception classes**, copied from his BOOSE-Docs repo. I only added the XML comments that were missing; no names or signatures changed.
+- **`Command`** and its family, following Duncan's API: `CanvasCommand`, `CommandOneParameter`, `CommandTwoParameters` and `CommandThreeParameters` (each adds one parameter). There's also `Evaluation`, ready for the variables in Feature 2.
+- **`StoredProgram`**: holds the commands, the program counter (PC), the variables and the canvas. `Run()` stops at the first runtime error and reports its line number.
+- **`Parser`**: skips blank lines and `*` comments, splits each line into command and parameters, and collects **every** syntax error with its line number into one `ParserException`.
+- **`CommandFactory`**: the Factory pattern. It doesn't know any commands yet; they arrive in parts 2 and 3.
+- **`Canvas`**: implements `ICanvas`. It keeps the pen position, the pen colour and a list of shapes, and the app will draw that list. This keeps the engine free of screen code, as Duncan recommended, and lets the tests check exactly what was drawn.
+- **13 new unit tests** for the factory, parser, stored program and canvas, so 14 tests in total.
+
+Here: 0 warnings, and all 14 tests passed against my stand-in for MSTest.
+
+## On your Mac
+
+**1.** In the VS Code terminal, run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+git checkout main
+```
+```
+git pull
+```
+```
+git checkout -b feature1-basic-drawing-commands
+```
+
+**2.** Download **`f1_part1.zip`** to Downloads, then run:
+```
+unzip -o ~/Downloads/f1_part1.zip -d .
+```
+
+**3.** Build and test:
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+Expected: **Build succeeded** with no warnings, then **total: 14, failed: 0, succeeded: 14**.
+
+📸 Send me a screenshot of the end of `dotnet test`. Don't commit yet. Once I've seen it pass, I'll give you the log step and the commit commands.
+
+[Attached: f1_part1.zip containing the files below]
+
+--- BOOSE/Interfaces/ICanvas.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// Implement ICanvas for your BOOSE renderer. It has an Xpos and Ypos of the current cursor position and a pen colour.
+    /// Your class should implement the methods below to draw on its "bitmap" (i.e. it may not be a bitmap, it could draw in ASCII text for example).
+    /// </summary>
+    public interface ICanvas
+    {
+        /// <summary>
+        /// Set output display size. This method should create whatever drawing display you intend to use of the size specified.
+        /// </summary>
+        /// <param name="width">x size of output display</param>
+        /// <param name="height">y size of output display</param>
+        abstract void Set(int width, int height);
+
+        /// <summary>
+        /// X position of next drawing operation.
+        /// </summary>
+        abstract int Xpos { get; set; }
+
+        /// <summary>
+        /// Y position of next drawing operation.
+        /// </summary>
+        abstract int Ypos { get; set; }
+
+
+        /// <summary>
+        /// Set the pen colour using rgb values.
+        /// </summary>
+        /// <param name="red">Red part of the colour (0-255).</param>
+        /// <param name="green">Green part of the colour (0-255).</param>
+        /// <param name="blue">Blue part of the colour (0-255).</param>
+        abstract void SetColour(int red, int green, int blue);
+
+        /// <summary>
+        /// Move the X and Y of the next drawing operation.
+        /// </summary>
+        /// <param name="x">X position of cursor.</param>
+        /// <param name="y">Y position of cursor.</param>
+        abstract public void MoveTo(int x, int y);
+
+        /// <summary>
+        /// Draw a line using the current pen from the last drawing position to the specified position and move the cursor position to the provided x,y
+        /// </summary>
+        /// <param name="x">specified X position.</param>
+        /// <param name="y">specified Y position.</param>
+        abstract public void DrawTo(int x, int y);
+
+        /// <summary>
+        /// Fill the background in the default colour.
+        /// </summary>
+        abstract public void Clear();
+
+        /// <summary>
+        /// Reset drawing cursor to 0,0 and reset pen to default colour.
+        /// </summary>
+        abstract public void Reset();
+
+        /// <summary>
+        /// Draw a circle so that the center is the current X,Y position of radius privided. If filled is true then cursor is solid, otherwise it is just an outline.
+        /// </summary>
+        /// <param name="radius">Radius of circle.</param>
+        /// <param name="filled">If True circle is drawn filled, outline if false.</param>
+        abstract void Circle(int radius, bool filled);
+
+       /// <summary>
+       /// Draw a rectangle so that the top-left corner is the current cursor position of width and height.
+       /// </summary>
+       /// <param name="width">Width of the rectangle.</param>
+       /// <param name="height">Height of the rectangle.</param>
+       /// <param name="filled">If True rectangle is drawn filled, outline if false.</param>
+        abstract void Rect(int width, int height, bool filled);
+        
+        /// <summary>
+        /// Draw a triangle in the bounding rectangle, top-left corner is the current cursor position.
+        /// </summary>
+        /// <param name="width">Width of bounding rectangle.</param>
+        /// <param name="height">Height of bounding rectangle.</param>
+        abstract void Tri(int width, int height);
+        /// <summary>
+        /// Draws text on the output window at the cursor position.
+        /// </summary>
+        /// <param name="text">String to output</param>
+        abstract void WriteText(String text);
+
+        /// <summary>
+        /// Get the drawing Object of whatever native type.
+        /// Returned a Object so it can be cast to native type.
+        /// Use this to get native drawing type so that it can be displayed or output.
+        /// </summary>
+        /// <returns>The native drawing object.</returns>
+        abstract Object getBitmap();
+
+    }
+}
+```
+
+--- BOOSE/Interfaces/ICommand.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// Interface for BOOSE commands. Any Command class should implement this interface and be generated by a CommandFactory that implements the ICommandFactory interface.
+    /// Contains methods to set the Command up after its creation, manage its parameters when it is compiled and execute it when it is called.
+    /// </summary>
+    public interface ICommand
+    {
+        /// <summary>
+        /// Set a Command Object to work with the BOOSE compile and execute system.
+        /// </summary>
+        /// <param name="Program">Reference to valid StoredProgram</param>
+        /// <param name="Params">Original parameter list e.g. "num1,num2"</param>
+        void Set(StoredProgram Program, String Params);
+        /// <summary>
+        /// Called by a BOOSE Parser when after the command has been created by a CommandFactory. parameter list is passed to the object. 
+        /// Object should Add() itself to the provided StoredProgram,
+        /// </summary>
+
+        void Compile();
+        /// <summary>
+        /// Called by a BOOSE Parser after it has called Set(). Any Command should set up its parameters in this method. i.e. string parameterlist is broken up and parsed. The command then does what it is designed to do.
+        /// </summary>
+        void Execute();
+
+        /// <summary>
+        /// Checks that a Command has the right number of parameters and throws a CommandException if not. 
+        /// </summary>
+        /// <param name="Parameters">The parameters, already split at the commas.</param>
+        void CheckParameters(String[] Parameters);
+
+    }
+}
+```
+
+--- BOOSE/Interfaces/ICommandFactory.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// To add commands to BOOSE you must create a CommandFactory that uses this interface.
+    /// You should extend the existing BOOSE:CommandFactory (which implements this interface) and then
+    /// implement the MakeCommand() method. It shoudld create a new command object based on the string passed.
+    /// Any standard BOOSE commands can then be made by calling base.MakeCommand();
+    /// If you do not extend the existing CommandFactory you must implement this interface and create a MakeCommand() method that creates all commands, including the standard BOOSE commands.
+    /// </summary>
+    public interface ICommandFactory
+    {
+        /// <summary>
+        /// Make a BOOSE Command based on the string passed to it. It should throw a Factory exception if the command does not exist.
+        /// </summary>
+        /// <param name="commandType">Name of the command, e.g. "moveto".</param>
+        /// <returns>Reference to new Command object.</returns>
+        ICommand MakeCommand(String commandType);
+    }
+}
+```
+
+--- BOOSE/Interfaces/IEvaluation.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// IEvaluation adds properties to get and set an Evaluations name, value and expression.
+    /// An evaluation can be a variable declaration, such as "int total" or "real area".
+    /// It can be change an exprerssion to change the value of a variable, such as "total = total + 1", the part after the "=" is an referred to as an "expression".
+    /// In the first two cases the parser will generate an Int object and a Real Object. In the third case it will generate a "Evaluation" object.
+    /// Not currently used in the standard implementation of BOOSE.
+    /// </summary>
+    public interface IEvaluation : ICommand
+    {
+        /// <summary>
+        /// Name of the variable, e.g. "total".
+        /// </summary>
+        string VarName { get; set; }
+
+        /// <summary>
+        /// Current value of the variable.
+        /// </summary>
+        Object Value { get; set; }
+
+        /// <summary>
+        /// The expression after the "=", e.g. "total + 1".
+        /// </summary>
+        string Expression { get; set; }
+    }
+}
+```
+
+--- BOOSE/Interfaces/IParser.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// The Parser Class takes a BOOSE program as a String with each line seperated by '\n'
+    /// and creates command objects for each valid command and stores them in the passed in StoredProgram.
+    /// Exceptions shoulod bee generated for any syntax errors by the comand objects themselves. The parser should catch these exceptions and add them to an error list.
+    /// When each valid command is generated its Compile() method is called.
+    /// The valid command will have its parameters processed and any variables identified.
+    /// It is the role of StoredProgram to run the commands.
+    /// </summary>
+    public interface IParser
+    {
+        
+        /// <summary>
+        /// Parse a single command.
+        /// Takes a single line of a BOOSE program "-command- -parameterlist-" or "-variable- = -expression-"
+        /// It seperates the command from the parameter list or the variable from the expression.
+        /// An Object of the command is made. its parameter list/expression is set and its Compile() method is called.
+        /// The command object is added to the StoredProgram.  
+        /// </summary>
+        /// <param name="Line">"-command- -parameterlist-" or "-variable- = -expression-"</param>
+        /// <returns>ICommand Object which can then be executed</returns>
+        ICommand ParseCommand(string Line);
+
+        /// <summary>Parse the entrire program, by calling ParseCommand for every line An errorlist string is generated containing any systax error messages.</summary>
+        /// <param name="program">big string of a complete program seperated by newlines</param>
+        /// <exception>Complete list of sysntax errors seperated by a return character</exception>
+        void ParseProgram(String program);
+
+
+    }
+}
+```
+
+--- BOOSE/Interfaces/IStoredProgram.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Interfaces
+{
+    /// <summary>
+    /// Runtime interface for a StoredProgram. A StoredProgram is a collection of commands that can be executed in order. It has a program counter (PC) that keeps track of the current command being executed. It also has a collection of variables that can be used in expressions. The StoredProgram can be reset, and it can be run until there are no more commands left to execute.
+    /// </summary>
+    public interface IStoredProgram 
+    {
+        /// <summary>
+        /// Property the program counter, which points to the next command in the StoredProgram to be executed.
+        /// </summary>
+        int PC { get; set; }
+           
+        /// <summary>
+        /// Add a Var object to the StoredProgram.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        void AddVariable(Evaluation Variable);
+
+        /// <summary>
+        /// Returns true if variable has been defined in this program, false if not.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if variable exists.</returns>
+
+        bool VariableExists(String varName);
+
+        /// <summary>
+        /// Return the String value of a variable. It should throw a StoredProgramException if an attampt is made to retrieve a non-existant variable. i.e. don't try, check first.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>The value of the variable as a String.</returns>
+        String GetVarValue(String varName);
+
+        /// <summary>
+        /// Determine if the passed in string is an evaluatable expression and not a literal value.
+        /// </summary>
+        /// <param name="expression">Expression to be tested.</param>
+        /// <returns>true if it is an expression.</returns>
+        bool IsExpression(String expression);
+
+        /// <summary>
+        /// Evaluate the given expression by finding the values of any variables and passing the result as a String
+        /// </summary>
+        /// <param name="Exp">The expression to evaluate.</param>
+        /// <returns>The result as a String.</returns>
+        /// <exception cref="StoredProgramException">Throws StoredProgramException is it cannot be evaluated. Use IsExpression() before calling to prevent this exception being thrown.</exception>
+
+        String EvaluateExpression(String Exp);
+
+        /// <summary>
+        /// Adds Command to the StoredProgram
+        /// </summary>
+        /// <param name="C">Object representing a program command</param>
+        /// <returns>index at which member was added</returns>
+        public int Add(Command C);
+
+        /// <summary>
+        /// Once a program has finished executing it needs to be reset (Program Counter set to zero)
+        /// </summary>
+        void ResetProgram();
+
+        /// <summary>
+        /// Are there any commands left to execute in the program?
+        /// i.e. pc (Program Counter) has not yet reached the end of the program
+        /// </summary>
+        /// <returns>true if commands left to execute, false if the end has been reached</returns>
+        bool Commandsleft();
+
+        /// <summary>
+        /// Attempt to execute the program, throws a StoredProgramException if it cannot run. 
+        /// The parser object should have generated a runnable program before running.
+        /// </summary>
+        /// <exception cref="StoredProgramException"></exception>
+        void Run();
+
+
+    }
+}
+```
+
+--- BOOSE/Exceptions/BOOSEException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Generic BOOSE Language exception
+    /// Extends Exception
+    /// </summary>
+    public class BOOSEException : Exception
+    {
+        /// <summary>
+        /// Creates a new BOOSEException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public BOOSEException(String msg) : base(msg)
+        {
+
+            
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/CanvasException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception that should be thrown by operations that fail on the Canvas.
+    /// </summary>
+    /// <seealso cref="BOOSEException" />
+    public class CanvasException : BOOSEException
+    {
+
+        /// <summary>
+        /// Creates a new CanvasException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public CanvasException(String msg) : base(msg)
+        {
+
+            
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/CommandException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception genereted by the StoredProgram class when a command fails. This represents a run-time error.
+    /// Any StoredProgram class should catch such an exception and report the problem to the user.
+    /// </summary>
+    public class CommandException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new CommandException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public CommandException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/FactoryException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception genereted by the a CommandFactory. It represents a command not being part of BOOSE.
+    /// </summary>
+    public class FactoryException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new FactoryException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public FactoryException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/ParserException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception genereted by the Parser class to denote syntax errors. ANy systax error should proivide information about what the error is.
+    /// A Parser shoudl catch these exceptions, append a line number and generate a syntax error list.
+    /// </summary>
+    public class ParserException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new ParserException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public ParserException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/RestrictionException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception thrown when restrictions are breached.
+    /// If you get this you need to write your own code for the facility.
+    /// This only occurs when using the library code from a DLL. If you are writing your own classes this exception is irrelevant.
+    /// </summary>
+    public class RestrictionException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new RestrictionException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public RestrictionException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/StoredProgramException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception genereted by the StoredProgram class. This excption should be thrown by a StoredProgram if an operation like returning the value of a non-existant variable or attempt to call a non-existant method happens.
+    /// </summary>
+    public class StoredProgramException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new StoredProgramException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public StoredProgramException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Exceptions/VarException.cs ---
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Exception raised by variable commands.if their expressions cannot be evaluated.
+    /// </summary>
+    public class VarException : BOOSEException
+    {
+        /// <summary>
+        /// Creates a new VarException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public VarException(String msg) : base(msg)
+        {
+
+
+        }
+    }
+}
+```
+
+--- BOOSE/Drawing/Colour.cs ---
+```csharp
+namespace BOOSE.Drawing
+{
+    /// <summary>
+    /// A colour made of red, green and blue parts, each from 0 to 255.
+    /// </summary>
+    /// <param name="Red">Red part (0-255).</param>
+    /// <param name="Green">Green part (0-255).</param>
+    /// <param name="Blue">Blue part (0-255).</param>
+    public readonly record struct Colour(int Red, int Green, int Blue)
+    {
+        /// <summary>Black (0,0,0), the default pen colour.</summary>
+        public static readonly Colour Black = new(0, 0, 0);
+
+        /// <summary>Mid grey (128,128,128), the default background colour.</summary>
+        public static readonly Colour Grey = new(128, 128, 128);
+
+        /// <summary>
+        /// Returns true if every part is between 0 and 255.
+        /// </summary>
+        /// <param name="red">Red part.</param>
+        /// <param name="green">Green part.</param>
+        /// <param name="blue">Blue part.</param>
+        /// <returns>True if all three parts are valid.</returns>
+        public static bool IsValid(int red, int green, int blue)
+        {
+            return InRange(red) && InRange(green) && InRange(blue);
+        }
+
+        private static bool InRange(int value)
+        {
+            return value >= 0 && value <= 255;
+        }
+    }
+}
+```
+
+--- BOOSE/Drawing/Shapes.cs ---
+```csharp
+namespace BOOSE.Drawing
+{
+    /// <summary>
+    /// Base type for everything drawn on a <see cref="BOOSEarchitecture.Canvas"/>.
+    /// The canvas keeps a list of shapes; a front end (desktop, web or text) draws them
+    /// in its own way, so the BOOSE library does not depend on any graphics library.
+    /// </summary>
+    /// <param name="Colour">Pen colour used for the shape.</param>
+    public abstract record Shape(Colour Colour);
+
+    /// <summary>
+    /// A straight line from (X1,Y1) to (X2,Y2), made by drawto.
+    /// </summary>
+    /// <param name="X1">Start x.</param>
+    /// <param name="Y1">Start y.</param>
+    /// <param name="X2">End x.</param>
+    /// <param name="Y2">End y.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record LineShape(int X1, int Y1, int X2, int Y2, Colour Colour) : Shape(Colour);
+
+    /// <summary>
+    /// A circle centred on (CentreX,CentreY), made by circle.
+    /// </summary>
+    /// <param name="CentreX">Centre x (the pen position).</param>
+    /// <param name="CentreY">Centre y (the pen position).</param>
+    /// <param name="Radius">Radius in pixels.</param>
+    /// <param name="Filled">True for a solid circle, false for an outline.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record CircleShape(int CentreX, int CentreY, int Radius, bool Filled, Colour Colour) : Shape(Colour);
+
+    /// <summary>
+    /// A rectangle whose top-left corner is (X,Y), made by rect.
+    /// </summary>
+    /// <param name="X">Left (the pen x position).</param>
+    /// <param name="Y">Top (the pen y position).</param>
+    /// <param name="Width">Width in pixels.</param>
+    /// <param name="Height">Height in pixels.</param>
+    /// <param name="Filled">True for a solid rectangle, false for an outline.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record RectShape(int X, int Y, int Width, int Height, bool Filled, Colour Colour) : Shape(Colour);
+
+    /// <summary>
+    /// A triangle inside the bounding rectangle whose top-left corner is (X,Y):
+    /// its points are top-middle, bottom-left and bottom-right.
+    /// </summary>
+    /// <param name="X">Left of the bounding rectangle.</param>
+    /// <param name="Y">Top of the bounding rectangle.</param>
+    /// <param name="Width">Width of the bounding rectangle.</param>
+    /// <param name="Height">Height of the bounding rectangle.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record TriangleShape(int X, int Y, int Width, int Height, Colour Colour) : Shape(Colour);
+
+    /// <summary>
+    /// Text written at (X,Y), made by write.
+    /// </summary>
+    /// <param name="X">Left of the text (the pen x position).</param>
+    /// <param name="Y">Top of the text (the pen y position).</param>
+    /// <param name="Text">The text to show.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record TextShape(int X, int Y, string Text, Colour Colour) : Shape(Colour);
+}
+```
+
+--- BOOSE/Commands/CanvasCommand.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Abstract base class for commands that draw on a canvas. The canvas is taken from
+    /// the <see cref="StoredProgram"/> when the command is set up.
+    /// </summary>
+    public abstract class CanvasCommand : Command
+    {
+        /// <summary>The canvas this command draws on.</summary>
+        protected ICanvas? canvas;
+
+        /// <summary>
+        /// Blank constructor for the factory; the canvas comes from the program in <see cref="Set"/>.
+        /// </summary>
+        protected CanvasCommand()
+        {
+        }
+
+        /// <summary>
+        /// Creates a command that draws on the given canvas.
+        /// </summary>
+        /// <param name="c">The canvas to draw on.</param>
+        protected CanvasCommand(ICanvas c)
+        {
+            canvas = c;
+        }
+
+        /// <summary>The canvas this command draws on.</summary>
+        /// <exception cref="CanvasException">Thrown if no canvas has been set.</exception>
+        public ICanvas Canvas
+        {
+            get => canvas ?? throw new CanvasException($"{Name} has no canvas to draw on");
+            set => canvas = value;
+        }
+
+        /// <summary>
+        /// Connects the command to its program and uses the program's canvas
+        /// (unless a canvas was given to the constructor).
+        /// </summary>
+        /// <param name="Program">The program this command belongs to.</param>
+        /// <param name="Params">The text after the command word.</param>
+        public override void Set(StoredProgram Program, string Params)
+        {
+            base.Set(Program, Params);
+            canvas ??= Program.Canvas;
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Command.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Abstract base class for all BOOSE commands (the Command design pattern: each line
+    /// of a program becomes an object that the <see cref="StoredProgram"/> can execute later).
+    /// It stores the command's parameter list, splits it into separate parameters,
+    /// checks them when the program is compiled, and adds itself to the program.
+    /// </summary>
+    public abstract class Command : ICommand
+    {
+        /// <summary>The program this command belongs to.</summary>
+        protected StoredProgram? program;
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        protected string parameterList = string.Empty;
+
+        /// <summary>The parameters after splitting at the commas, e.g. { "100", "150" }.</summary>
+        protected string[] parameters = Array.Empty<string>();
+
+        /// <summary>
+        /// Blank constructor; commands are made by a <see cref="CommandFactory"/>.
+        /// </summary>
+        protected Command()
+        {
+            Name = GetType().Name.ToLowerInvariant();
+        }
+
+        /// <summary>
+        /// The command word used in the program, e.g. "moveto" or "pen".
+        /// Set by the <see cref="CommandFactory"/>.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Line number of this command in the program text (1 for the first line).
+        /// Set by the <see cref="Parser"/> and used in error messages.
+        /// </summary>
+        public int LineNumber { get; set; }
+
+        /// <summary>The program this command belongs to.</summary>
+        /// <exception cref="CommandException">Thrown if Set() has not been called yet.</exception>
+        public StoredProgram Program
+        {
+            get => program ?? throw new CommandException($"{Name} has not been added to a program");
+            set => program = value;
+        }
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        public string ParameterList => parameterList;
+
+        /// <summary>The parameters after splitting at the commas.</summary>
+        public string[] Parameters
+        {
+            get => parameters;
+            set => parameters = value ?? Array.Empty<string>();
+        }
+
+        /// <summary>
+        /// Connects the command to its program and stores its parameter list.
+        /// </summary>
+        /// <param name="Program">The program this command belongs to.</param>
+        /// <param name="Params">The text after the command word, e.g. "100,150".</param>
+        public virtual void Set(StoredProgram Program, string Params)
+        {
+            program = Program;
+            parameterList = (Params ?? string.Empty).Trim();
+        }
+
+        /// <summary>
+        /// Splits the parameter list, checks the parameters (a syntax check, so errors are
+        /// found before the program runs) and adds this command to its program.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual void Compile()
+        {
+            ProcessParameters(parameterList);
+            CheckParameters(parameters);
+            Program.Add(this);
+        }
+
+        /// <summary>
+        /// Carries out the command. Derived commands override this to do their job.
+        /// </summary>
+        public abstract void Execute();
+
+        /// <summary>
+        /// Checks the parameters and throws a <see cref="CommandException"/> if they are wrong.
+        /// </summary>
+        /// <param name="parameter">The parameters after splitting.</param>
+        public abstract void CheckParameters(string[] parameter);
+
+        /// <summary>
+        /// Splits a comma-separated parameter list into separate, trimmed parameters
+        /// and stores them in <see cref="Parameters"/>. An empty list gives no parameters.
+        /// </summary>
+        /// <param name="ParameterList">The raw parameter list, e.g. "100, 150".</param>
+        /// <returns>The number of parameters.</returns>
+        public virtual int ProcessParameters(string ParameterList)
+        {
+            if (string.IsNullOrWhiteSpace(ParameterList))
+            {
+                parameters = Array.Empty<string>();
+            }
+            else
+            {
+                parameters = ParameterList.Split(',').Select(p => p.Trim()).ToArray();
+            }
+
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks at compile time that a parameter can become a whole number.
+        /// In Feature 1 only literal numbers are allowed (variables come in Feature 2).
+        /// </summary>
+        /// <param name="parameter">One parameter, e.g. "150".</param>
+        /// <exception cref="CommandException">Thrown if the parameter is not a whole number.</exception>
+        protected virtual void CheckIntegerParameter(string parameter)
+        {
+            if (!int.TryParse(parameter, out _))
+            {
+                throw new CommandException($"Invalid parameter \"{parameter}\" in {Name}: it must be a whole number");
+            }
+        }
+
+        /// <summary>
+        /// Works out the whole-number value of a parameter when the command runs.
+        /// </summary>
+        /// <param name="parameter">One parameter, e.g. "150".</param>
+        /// <returns>Its value.</returns>
+        /// <exception cref="CommandException">Thrown if the value is not a whole number.</exception>
+        protected virtual int EvaluateInteger(string parameter)
+        {
+            if (int.TryParse(parameter, out int value))
+            {
+                return value;
+            }
+
+            throw new CommandException($"Invalid parameter \"{parameter}\" in {Name}: it must be a whole number");
+        }
+
+        /// <summary>
+        /// The command as it would appear in a program, e.g. "moveto 100,150".
+        /// </summary>
+        /// <returns>The command word and its parameter list.</returns>
+        public override string ToString()
+        {
+            return $"{Name} {parameterList}".Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/CommandOneParameter.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for canvas commands with one whole-number parameter (e.g. circle r).
+    /// <see cref="CommandTwoParameters"/> and <see cref="CommandThreeParameters"/> build on it,
+    /// each adding one parameter (the Template Method pattern: the checking and evaluating
+    /// steps are written once here and extended by the derived classes).
+    /// </summary>
+    public abstract class CommandOneParameter : CanvasCommand
+    {
+        /// <summary>The first parameter's value, worked out when the command runs.</summary>
+        protected int param1;
+
+        /// <summary>The first parameter as written in the program.</summary>
+        protected string param1unprocessed = string.Empty;
+
+        /// <summary>How many parameters this command needs.</summary>
+        protected virtual int ParameterCount => 1;
+
+        /// <summary>
+        /// Checks there is the right number of parameters and that each one is a whole number.
+        /// </summary>
+        /// <param name="parameterList">The parameters after splitting.</param>
+        /// <exception cref="CommandException">Thrown if the number of parameters is wrong or one is not a whole number.</exception>
+        public override void CheckParameters(string[] parameterList)
+        {
+            if (parameterList.Length != ParameterCount)
+            {
+                string plural = ParameterCount == 1 ? string.Empty : "s";
+                throw new CommandException($"Invalid number of parameters in {Name}, should have {ParameterCount} parameter{plural} but has {parameterList.Length}");
+            }
+
+            foreach (string parameter in parameterList)
+            {
+                CheckIntegerParameter(parameter);
+            }
+
+            param1unprocessed = parameterList[0];
+        }
+
+        /// <summary>
+        /// Works out the value of the first parameter. Derived commands call
+        /// base.Execute() first and then use <see cref="param1"/>.
+        /// </summary>
+        public override void Execute()
+        {
+            param1 = EvaluateInteger(param1unprocessed);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/CommandThreeParameters.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for canvas commands with three whole-number parameters (e.g. pen r,g,b).
+    /// </summary>
+    public abstract class CommandThreeParameters : CommandTwoParameters
+    {
+        /// <summary>The third parameter's value, worked out when the command runs.</summary>
+        protected int param3;
+
+        /// <summary>The third parameter as written in the program.</summary>
+        protected string param3unprocessed = string.Empty;
+
+        /// <summary>How many parameters this command needs.</summary>
+        protected override int ParameterCount => 3;
+
+        /// <summary>
+        /// Checks the parameters (see <see cref="CommandOneParameter.CheckParameters"/>)
+        /// and stores the third one.
+        /// </summary>
+        /// <param name="parameterList">The parameters after splitting.</param>
+        public override void CheckParameters(string[] parameterList)
+        {
+            base.CheckParameters(parameterList);
+            param3unprocessed = parameterList[2];
+        }
+
+        /// <summary>
+        /// Works out the values of all three parameters.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            param3 = EvaluateInteger(param3unprocessed);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/CommandTwoParameters.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for canvas commands with two whole-number parameters (e.g. moveto x,y).
+    /// </summary>
+    public abstract class CommandTwoParameters : CommandOneParameter
+    {
+        /// <summary>The second parameter's value, worked out when the command runs.</summary>
+        protected int param2;
+
+        /// <summary>The second parameter as written in the program.</summary>
+        protected string param2unprocessed = string.Empty;
+
+        /// <summary>How many parameters this command needs.</summary>
+        protected override int ParameterCount => 2;
+
+        /// <summary>
+        /// Checks the parameters (see <see cref="CommandOneParameter.CheckParameters"/>)
+        /// and stores the second one.
+        /// </summary>
+        /// <param name="parameterList">The parameters after splitting.</param>
+        public override void CheckParameters(string[] parameterList)
+        {
+            base.CheckParameters(parameterList);
+            param2unprocessed = parameterList[1];
+        }
+
+        /// <summary>
+        /// Works out the values of the first two parameters.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            param2 = EvaluateInteger(param2unprocessed);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Evaluation.cs ---
+```csharp
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for commands that work with variables (int, real, and "name = expression").
+    /// The interfaces need it now; the variable commands are added in Feature 2.
+    /// </summary>
+    public abstract class Evaluation : Command, IEvaluation
+    {
+        /// <summary>Name of the variable, e.g. "total".</summary>
+        public string VarName { get; set; } = string.Empty;
+
+        /// <summary>Current value of the variable.</summary>
+        public object Value { get; set; } = 0;
+
+        /// <summary>The expression after the "=", e.g. "total + 1".</summary>
+        public string Expression { get; set; } = string.Empty;
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/Canvas.cs ---
+```csharp
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// The BOOSE drawing surface. It implements <see cref="ICanvas"/> by keeping the pen
+    /// position, the pen colour and a list of <see cref="Shape"/> objects ("display list").
+    /// <see cref="getBitmap"/> returns that list, and the front end draws it.
+    /// Keeping drawing separate from the screen means the library works on any platform
+    /// and the drawing can be checked in unit tests.
+    /// </summary>
+    public class Canvas : ICanvas
+    {
+        /// <summary>Default width of the drawing area in pixels.</summary>
+        public const int DefaultWidth = 640;
+
+        /// <summary>Default height of the drawing area in pixels.</summary>
+        public const int DefaultHeight = 480;
+
+        private readonly List<Shape> shapes = new List<Shape>();
+
+        /// <summary>
+        /// Creates a canvas of the default size (640 x 480) with the pen at 0,0 and the colour black.
+        /// </summary>
+        public Canvas()
+        {
+            Set(DefaultWidth, DefaultHeight);
+            Reset();
+        }
+
+        /// <summary>Width of the drawing area in pixels.</summary>
+        public int Width { get; private set; }
+
+        /// <summary>Height of the drawing area in pixels.</summary>
+        public int Height { get; private set; }
+
+        /// <summary>Background colour (mid grey by default).</summary>
+        public Colour BackgroundColour { get; set; } = Colour.Grey;
+
+        /// <summary>The current pen colour.</summary>
+        public Colour PenColour { get; private set; } = Colour.Black;
+
+        /// <summary>X position of next drawing operation.</summary>
+        public int Xpos { get; set; }
+
+        /// <summary>Y position of next drawing operation.</summary>
+        public int Ypos { get; set; }
+
+        /// <summary>Everything drawn so far, in the order it was drawn.</summary>
+        public IReadOnlyList<Shape> Shapes => shapes;
+
+        /// <summary>
+        /// Sets the size of the drawing area and clears it.
+        /// </summary>
+        /// <param name="width">Width in pixels (must be more than 0).</param>
+        /// <param name="height">Height in pixels (must be more than 0).</param>
+        /// <exception cref="CanvasException">Thrown if width or height is 0 or less.</exception>
+        public void Set(int width, int height)
+        {
+            if (width <= 0 || height <= 0)
+            {
+                throw new CanvasException($"Invalid canvas size {width},{height}: width and height must be more than 0");
+            }
+
+            Width = width;
+            Height = height;
+            Clear();
+        }
+
+        /// <summary>
+        /// Sets the pen colour.
+        /// </summary>
+        /// <param name="red">Red part (0-255).</param>
+        /// <param name="green">Green part (0-255).</param>
+        /// <param name="blue">Blue part (0-255).</param>
+        /// <exception cref="CanvasException">Thrown if any part is outside 0-255.</exception>
+        public void SetColour(int red, int green, int blue)
+        {
+            if (!Colour.IsValid(red, green, blue))
+            {
+                throw new CanvasException($"Invalid colour {red},{green},{blue}: each value must be from 0 to 255");
+            }
+
+            PenColour = new Colour(red, green, blue);
+        }
+
+        /// <summary>
+        /// Moves the pen to x,y without drawing.
+        /// </summary>
+        /// <param name="x">New x position.</param>
+        /// <param name="y">New y position.</param>
+        public void MoveTo(int x, int y)
+        {
+            Xpos = x;
+            Ypos = y;
+        }
+
+        /// <summary>
+        /// Draws a line from the pen position to x,y and moves the pen to x,y.
+        /// </summary>
+        /// <param name="x">End x position.</param>
+        /// <param name="y">End y position.</param>
+        public void DrawTo(int x, int y)
+        {
+            shapes.Add(new LineShape(Xpos, Ypos, x, y, PenColour));
+            Xpos = x;
+            Ypos = y;
+        }
+
+        /// <summary>
+        /// Removes everything drawn, leaving the background colour.
+        /// </summary>
+        public void Clear()
+        {
+            shapes.Clear();
+        }
+
+        /// <summary>
+        /// Moves the pen to 0,0 and sets the pen colour back to black.
+        /// </summary>
+        public void Reset()
+        {
+            Xpos = 0;
+            Ypos = 0;
+            PenColour = Colour.Black;
+        }
+
+        /// <summary>
+        /// Draws a circle centred on the pen position.
+        /// </summary>
+        /// <param name="radius">Radius in pixels (must be more than 0).</param>
+        /// <param name="filled">True for a solid circle, false for an outline.</param>
+        /// <exception cref="CanvasException">Thrown if the radius is 0 or less.</exception>
+        public void Circle(int radius, bool filled)
+        {
+            if (radius <= 0)
+            {
+                throw new CanvasException($"Invalid circle radius {radius}: it must be more than 0");
+            }
+
+            shapes.Add(new CircleShape(Xpos, Ypos, radius, filled, PenColour));
+        }
+
+        /// <summary>
+        /// Draws a rectangle with its top-left corner at the pen position.
+        /// </summary>
+        /// <param name="width">Width in pixels (must be more than 0).</param>
+        /// <param name="height">Height in pixels (must be more than 0).</param>
+        /// <param name="filled">True for a solid rectangle, false for an outline.</param>
+        /// <exception cref="CanvasException">Thrown if the width or height is 0 or less.</exception>
+        public void Rect(int width, int height, bool filled)
+        {
+            if (width <= 0 || height <= 0)
+            {
+                throw new CanvasException($"Invalid rectangle size {width},{height}: width and height must be more than 0");
+            }
+
+            shapes.Add(new RectShape(Xpos, Ypos, width, height, filled, PenColour));
+        }
+
+        /// <summary>
+        /// Draws a triangle inside a bounding rectangle whose top-left corner is the pen position.
+        /// </summary>
+        /// <param name="width">Width of the bounding rectangle (must be more than 0).</param>
+        /// <param name="height">Height of the bounding rectangle (must be more than 0).</param>
+        /// <exception cref="CanvasException">Thrown if the width or height is 0 or less.</exception>
+        public void Tri(int width, int height)
+        {
+            if (width <= 0 || height <= 0)
+            {
+                throw new CanvasException($"Invalid triangle size {width},{height}: width and height must be more than 0");
+            }
+
+            shapes.Add(new TriangleShape(Xpos, Ypos, width, height, PenColour));
+        }
+
+        /// <summary>
+        /// Writes text with its top-left corner at the pen position.
+        /// </summary>
+        /// <param name="text">The text to write.</param>
+        public void WriteText(string text)
+        {
+            shapes.Add(new TextShape(Xpos, Ypos, text ?? string.Empty, PenColour));
+        }
+
+        /// <summary>
+        /// Returns the list of shapes drawn so far (an <see cref="IReadOnlyList{Shape}"/>),
+        /// for the front end to display.
+        /// </summary>
+        /// <returns>The display list.</returns>
+        public object getBitmap()
+        {
+            return shapes;
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/Parser.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Turns BOOSE program text into a <see cref="StoredProgram"/>. Each line is split into
+    /// a command word and a parameter list, the <see cref="ICommandFactory"/> makes the
+    /// command object, and the command's Compile() checks its parameters and adds it to
+    /// the program. Syntax errors from every line are collected, so the user sees them all at once.
+    /// </summary>
+    public class Parser : IParser
+    {
+        private readonly ICommandFactory factory;
+        private readonly StoredProgram program;
+        private readonly List<string> errors = new List<string>();
+
+        /// <summary>
+        /// Creates a parser that uses the given factory and adds commands to the given program.
+        /// </summary>
+        /// <param name="Factory">The factory that makes command objects.</param>
+        /// <param name="Program">The program to add the commands to.</param>
+        /// <exception cref="ArgumentNullException">Thrown if either argument is null.</exception>
+        public Parser(ICommandFactory Factory, StoredProgram Program)
+        {
+            factory = Factory ?? throw new ArgumentNullException(nameof(Factory));
+            program = Program ?? throw new ArgumentNullException(nameof(Program));
+        }
+
+        /// <summary>The line being parsed (1 for the first line).</summary>
+        public int CurrentLine { get; private set; }
+
+        /// <summary>Syntax errors found by the last call to <see cref="ParseProgram"/>.</summary>
+        public IReadOnlyList<string> Errors => errors;
+
+        /// <summary>
+        /// Parses one line, e.g. "moveto 100,150": makes the command, sets it up and compiles it
+        /// (which adds it to the program).
+        /// </summary>
+        /// <param name="Line">One line of a BOOSE program.</param>
+        /// <returns>The new command.</returns>
+        /// <exception cref="ParserException">Thrown if the line is empty.</exception>
+        /// <exception cref="FactoryException">Thrown if the command word is not a BOOSE command.</exception>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual ICommand ParseCommand(string Line)
+        {
+            string line = CleanLine(Line);
+            if (line.Length == 0)
+            {
+                throw new ParserException("Empty line: there is no command to parse");
+            }
+
+            int split = line.IndexOfAny(new[] { ' ', '\t' });
+            string commandWord = split < 0 ? line : line.Substring(0, split);
+            string parameterList = split < 0 ? string.Empty : line.Substring(split + 1).Trim();
+
+            ICommand command = factory.MakeCommand(commandWord);
+            if (command is Command c)
+            {
+                c.LineNumber = CurrentLine;
+            }
+
+            command.Set(program, parameterList);
+            command.Compile();
+            return command;
+        }
+
+        /// <summary>
+        /// Parses a whole program, one line at a time. Blank lines and comment lines
+        /// (starting with *) are skipped.
+        /// </summary>
+        /// <param name="program">The program text, with lines separated by new lines.</param>
+        /// <exception cref="ParserException">Thrown after the last line if any line had a syntax error;
+        /// the message lists every error with its line number, one per line.</exception>
+        public virtual void ParseProgram(string program)
+        {
+            errors.Clear();
+            string[] lines = (program ?? string.Empty).Replace("\r\n", "\n").Split('\n');
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                CurrentLine = i + 1;
+                string line = CleanLine(lines[i]);
+                if (line.Length == 0 || line.StartsWith('*'))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    ParseCommand(line);
+                }
+                catch (BOOSEException e)
+                {
+                    errors.Add($"Line {CurrentLine}: {e.Message}");
+                }
+            }
+
+            if (errors.Count > 0)
+            {
+                throw new ParserException(string.Join("\n", errors));
+            }
+        }
+
+        /// <summary>
+        /// Removes spaces, tabs and the invisible byte-order mark that some files start with.
+        /// </summary>
+        /// <param name="line">The raw line.</param>
+        /// <returns>The cleaned line.</returns>
+        private static string CleanLine(string line)
+        {
+            return (line ?? string.Empty).Replace("\uFEFF", string.Empty).Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/StoredProgram.cs ---
+```csharp
+using System.Collections;
+using System.Globalization;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// A compiled BOOSE program: the list of <see cref="Command"/> objects made by the
+    /// <see cref="Parser"/>, a program counter (PC) pointing at the next command, the
+    /// program's variables, and the canvas it draws on. <see cref="Run"/> executes the commands.
+    /// </summary>
+    public class StoredProgram : IStoredProgram, IEnumerable<Command>
+    {
+        private readonly List<Command> commands = new List<Command>();
+        private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+
+        /// <summary>
+        /// Creates an empty program that draws on the given canvas.
+        /// </summary>
+        /// <param name="canvas">The canvas the program's drawing commands use.</param>
+        /// <exception cref="ArgumentNullException">Thrown if canvas is null.</exception>
+        public StoredProgram(ICanvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>The canvas the program draws on.</summary>
+        public ICanvas Canvas { get; }
+
+        /// <summary>Program counter: the index of the next command to execute.</summary>
+        public virtual int PC { get; set; }
+
+        /// <summary>Number of commands in the program.</summary>
+        public int Count => commands.Count;
+
+        /// <summary>
+        /// Gets the command at the given index.
+        /// </summary>
+        /// <param name="index">Index from 0.</param>
+        /// <returns>The command.</returns>
+        public Command this[int index] => commands[index];
+
+        /// <summary>
+        /// Adds a command to the end of the program.
+        /// </summary>
+        /// <param name="C">The command to add.</param>
+        /// <returns>The index at which it was added.</returns>
+        public virtual int Add(Command C)
+        {
+            commands.Add(C);
+            return commands.Count - 1;
+        }
+
+        /// <summary>
+        /// Adds (or replaces) a variable.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        public virtual void AddVariable(Evaluation Variable)
+        {
+            variables[Variable.VarName] = Variable;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool VariableExists(string varName)
+        {
+            return variables.ContainsKey(varName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value, e.g. "42".</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!variables.TryGetValue(varName.Trim(), out Evaluation? variable))
+            {
+                throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return Convert.ToString(variable.Value, CultureInfo.InvariantCulture) ?? string.Empty;
+        }
+
+        /// <summary>
+        /// Returns true if the text is something to work out (not just a literal number).
+        /// </summary>
+        /// <param name="expression">The text to test.</param>
+        /// <returns>True if it is an expression.</returns>
+        public virtual bool IsExpression(string expression)
+        {
+            return !double.TryParse(expression.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        }
+
+        /// <summary>
+        /// Works out the value of an expression. In Feature 1 this handles a literal number
+        /// or a single variable name; full expressions are added in Feature 2.
+        /// </summary>
+        /// <param name="Exp">The expression.</param>
+        /// <returns>The result as a string.</returns>
+        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        public virtual string EvaluateExpression(string Exp)
+        {
+            string expression = Exp.Trim();
+            if (!IsExpression(expression))
+            {
+                return expression;
+            }
+
+            if (VariableExists(expression))
+            {
+                return GetVarValue(expression);
+            }
+
+            throw new StoredProgramException($"Cannot evaluate \"{expression}\"");
+        }
+
+        /// <summary>
+        /// Sets the program counter back to the first command.
+        /// </summary>
+        public virtual void ResetProgram()
+        {
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns true if there are commands left to execute.
+        /// </summary>
+        /// <returns>True if the program counter has not reached the end.</returns>
+        public virtual bool Commandsleft()
+        {
+            return PC < commands.Count;
+        }
+
+        /// <summary>
+        /// Runs the program from the first command to the end. If a command fails, the
+        /// program stops and a <see cref="StoredProgramException"/> reports the line number
+        /// and the problem (a run-time error).
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time.</exception>
+        public virtual void Run()
+        {
+            ResetProgram();
+            while (Commandsleft())
+            {
+                Command command = commands[PC];
+                PC++;
+                try
+                {
+                    command.Execute();
+                }
+                catch (StoredProgramException)
+                {
+                    throw;
+                }
+                catch (BOOSEException e)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes all commands and variables and resets the program counter.
+        /// </summary>
+        public virtual void Clear()
+        {
+            commands.Clear();
+            variables.Clear();
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns an enumerator over the commands in order.
+        /// </summary>
+        /// <returns>The enumerator.</returns>
+        public IEnumerator<Command> GetEnumerator()
+        {
+            return commands.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ParserTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="Parser"/>: comments, blank lines and the syntax error list.
+    /// </summary>
+    [TestClass]
+    public sealed class ParserTests
+    {
+        /// <summary>
+        /// Every unknown command is reported, each with its own line number, in one ParserException.
+        /// </summary>
+        [TestMethod]
+        public void ParseProgram_UnknownCommands_ListsEveryErrorWithLineNumber()
+        {
+            var program = new StoredProgram(new Canvas());
+            var parser = new Parser(new CommandFactory(), program);
+
+            ParserException e = Assert.ThrowsExactly<ParserException>(
+                () => parser.ParseProgram("* a comment\nxmoveto 1,2\n\nfoo"));
+
+            Assert.Contains("Line 2", e.Message);
+            Assert.Contains("Line 4", e.Message);
+            Assert.HasCount(2, parser.Errors);
+        }
+
+        /// <summary>
+        /// A program with only comments, blank lines and a byte-order mark has no errors and no commands.
+        /// </summary>
+        [TestMethod]
+        public void ParseProgram_CommentsAndBlankLinesOnly_NoErrorsAndNoCommands()
+        {
+            var program = new StoredProgram(new Canvas());
+            var parser = new Parser(new CommandFactory(), program);
+
+            parser.ParseProgram("\uFEFF*comment one\r\n\r\n   \n*comment two");
+
+            Assert.IsEmpty(parser.Errors);
+            Assert.IsEmpty(program);
+        }
+
+        /// <summary>
+        /// Parsing an empty line on its own throws a ParserException.
+        /// </summary>
+        [TestMethod]
+        public void ParseCommand_EmptyLine_ThrowsParserException()
+        {
+            var parser = new Parser(new CommandFactory(), new StoredProgram(new Canvas()));
+
+            Assert.ThrowsExactly<ParserException>(() => parser.ParseCommand("   "));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/StoredProgramTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="StoredProgram"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class StoredProgramTests
+    {
+        /// <summary>
+        /// A new program is empty, so there are no commands left and running it does nothing.
+        /// </summary>
+        [TestMethod]
+        public void NewProgram_HasNoCommandsLeftAndRuns()
+        {
+            var program = new StoredProgram(new Canvas());
+
+            Assert.IsFalse(program.Commandsleft());
+            program.Run();
+            Assert.AreEqual(0, program.PC);
+        }
+
+        /// <summary>
+        /// Asking for a variable that does not exist throws a StoredProgramException.
+        /// </summary>
+        [TestMethod]
+        public void GetVarValue_MissingVariable_ThrowsStoredProgramException()
+        {
+            var program = new StoredProgram(new Canvas());
+
+            Assert.IsFalse(program.VariableExists("total"));
+            Assert.ThrowsExactly<StoredProgramException>(() => program.GetVarValue("total"));
+        }
+
+        /// <summary>
+        /// A literal number is not an expression and evaluates to itself.
+        /// </summary>
+        [TestMethod]
+        public void EvaluateExpression_LiteralNumber_ReturnsTheNumber()
+        {
+            var program = new StoredProgram(new Canvas());
+
+            Assert.IsFalse(program.IsExpression("150"));
+            Assert.AreEqual("150", program.EvaluateExpression(" 150 "));
+        }
+
+        /// <summary>
+        /// A program cannot be created without a canvas.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_NullCanvas_ThrowsArgumentNullException()
+        {
+            Assert.ThrowsExactly<ArgumentNullException>(() => new StoredProgram(null!));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CanvasTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="Canvas"/>: size, pen position, pen colour and its error checks.
+    /// </summary>
+    [TestClass]
+    public sealed class CanvasTests
+    {
+        /// <summary>
+        /// A new canvas is 640 x 480, with the pen at 0,0, a black pen and nothing drawn.
+        /// </summary>
+        [TestMethod]
+        public void NewCanvas_HasDefaultSizePenAndColour()
+        {
+            var canvas = new Canvas();
+
+            Assert.AreEqual(640, canvas.Width);
+            Assert.AreEqual(480, canvas.Height);
+            Assert.AreEqual(0, canvas.Xpos);
+            Assert.AreEqual(0, canvas.Ypos);
+            Assert.AreEqual(Colour.Black, canvas.PenColour);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+
+        /// <summary>
+        /// A colour value outside 0-255 throws a CanvasException and leaves the pen colour unchanged.
+        /// </summary>
+        [TestMethod]
+        public void SetColour_OutOfRange_ThrowsCanvasException()
+        {
+            var canvas = new Canvas();
+
+            Assert.ThrowsExactly<CanvasException>(() => canvas.SetColour(256, 0, 0));
+            Assert.ThrowsExactly<CanvasException>(() => canvas.SetColour(0, -1, 0));
+            Assert.AreEqual(Colour.Black, canvas.PenColour);
+        }
+
+        /// <summary>
+        /// A canvas size of 0 or less throws a CanvasException.
+        /// </summary>
+        [TestMethod]
+        public void Set_InvalidSize_ThrowsCanvasException()
+        {
+            var canvas = new Canvas();
+
+            Assert.ThrowsExactly<CanvasException>(() => canvas.Set(0, 100));
+        }
+
+        /// <summary>
+        /// Reset puts the pen back at 0,0 in black; Clear removes everything drawn.
+        /// </summary>
+        [TestMethod]
+        public void ResetAndClear_RestorePenAndRemoveShapes()
+        {
+            var canvas = new Canvas();
+            canvas.SetColour(255, 0, 0);
+            canvas.MoveTo(10, 20);
+            canvas.DrawTo(30, 40);
+
+            canvas.Reset();
+            canvas.Clear();
+
+            Assert.AreEqual(0, canvas.Xpos);
+            Assert.AreEqual(0, canvas.Ypos);
+            Assert.AreEqual(Colour.Black, canvas.PenColour);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+
+        /// <summary>
+        /// A circle with a radius of 0 throws a CanvasException.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ZeroRadius_ThrowsCanvasException()
+        {
+            var canvas = new Canvas();
+
+            Assert.ThrowsExactly<CanvasException>(() => canvas.Circle(0, false));
+        }
+    }
+}
+```
+
+````
+
+**AI actions:** The AI checked my repo on GitHub (read-only; main still at 515709e), found NuGet still blocked, re-read Duncan's interface and exception files, his BasicDrawing example programs and his API documentation (StoredProgram(ICanvas), Parser(CommandFactory, StoredProgram), the Command → CanvasCommand → CommandOneParameter → CommandTwoParameters chain), built the library (0 warnings) and ran the 14 tests against a stand-in for MSTest (14 passed).
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- *Interfaces and exceptions:* Duncan's files are copied into `BOOSE/Interfaces` and `BOOSE/Exceptions` with the same namespaces (`BOOSE.Interfaces`, `BOOSE.Exceptions`), so my classes must fit his interfaces. Only XML comments were added.
+- *Command (Command pattern):* every line of a program becomes a `Command` object. `Set()` stores the program and the parameter text, `Compile()` splits the parameters at the commas, calls `CheckParameters()` (a syntax check, before the program runs) and adds the command to the `StoredProgram`. `Execute()` does the work later. `Name` is the word used in the program (so `pen` errors say "pen"), and `LineNumber` is used in error messages.
+- *CommandOneParameter / Two / Three (Template Method pattern):* `CheckParameters()` checks the number of parameters using the virtual `ParameterCount` (1, 2 or 3) and that each is a whole number. Each class stores one more parameter and its `Execute()` calls `base.Execute()` first, so moveto, circle and pen will only need a few lines each.
+- *CanvasCommand:* gets its canvas from the program in `Set()`.
+- *StoredProgram:* a list of commands plus a program counter. `Run()` resets PC to 0, executes commands in order, and if one throws a BOOSEException it stops with a StoredProgramException "Runtime error on line N (command): problem". Variables are kept in a dictionary; `EvaluateExpression` only handles numbers and single variables for now (expressions come in Feature 2).
+- *Parser:* `ParseProgram()` splits the text into lines, removes the invisible byte-order mark that Duncan's example files start with, skips blank lines and `*` comments, and calls `ParseCommand()` for each line. Errors from every line are collected as "Line N: message" and thrown together in one ParserException, so all syntax errors are shown before anything runs.
+- *CommandFactory (Factory pattern):* `MakeCommand(name)` lower-cases the name, asks `CreateCommand()` for the object and throws a FactoryException "No such command" if there is none. A subclass can add commands by overriding `CreateCommand()`.
+- *Canvas:* implements ICanvas without any graphics library. It keeps the pen position and colour and a list of `Shape` records (line, circle, rectangle, triangle, text). `getBitmap()` returns that list and the app draws it. Colours outside 0–255, and sizes of 0 or less, throw a CanvasException.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- At first the AI inserted the XML comments into Duncan's exception files in the wrong place (inside a blank line), which gave a "badly formed XML" warning. It saw the warning, re-copied the original files and fixed its script. It then checked that only comment lines had changed.
+- Design choice to question: the canvas stores shapes instead of drawing pixels. This keeps the library cross-platform and testable, but the app must draw the shapes itself (part 4), so "what you see" depends on the app's drawing code.
+- The AI did not make the factory a Singleton (Duncan's suggestion), because the tests run in parallel and a shared object could make them interfere. The patterns so far are Factory, Command and Template Method.
+- Again, the tests were only run against a stand-in for MSTest, so the real result must come from my Mac.
+
+**Commit:** Feature 1 part 1 (see below).
+
+---
+
+### Entry 18 – 2026-12-21 12:35 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f1_part1.zip on branch feature1-basic-drawing-commands; dotnet build – BOOSE, BOOSE.Tests and BOOSEApp succeeded with no warnings; dotnet test – "Test summary: total: 14, failed: 0, succeeded: 14, skipped: 0"]
+
+**AI response (full):**
+````
+It all works on your Mac:
+- **Build:** succeeded, no warnings.
+- **Tests:** total 14, failed 0, succeeded 14.
+- **Branch:** `feature1-basic-drawing-commands` (bottom left).
+
+Now commit part 1. Run these one at a time.
+
+**1.** Go back to the repo folder and add log entries 14–17:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_14_17.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **18**.
+
+**2.** Count the files that will be committed:
+```
+git add --dry-run . | wc -l
+```
+It must print **31**: the 30 new files plus `AI_programming_log.md`.
+
+**3.** If both numbers are right (18 and 31), commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 1: BOOSE interfaces, exceptions and core engine (Command, StoredProgram, Parser, CommandFactory, Canvas) with unit tests"
+```
+```
+git push -u origin feature1-basic-drawing-commands
+```
+This is the first push of the new branch, so `-u origin feature1-basic-drawing-commands` is needed this time only.
+
+If either number is different, **stop** and send me a screenshot. Otherwise, send me a screenshot after the push, and I'll check GitHub and send part 2 (`moveto` and `drawto`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. Part 1 is confirmed on my own Mac with the real MSTest: 14 of 14 tests pass and there are no warnings. Counting the files with `git add --dry-run . | wc -l` before committing is a quick check that nothing extra (such as bin or obj folders) gets committed.
+
+---
+
+### Entry 19 – 2026-12-21 12:37 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git commit created the 30 files; git push -u origin feature1-basic-drawing-commands – "* [new branch] feature1-basic-drawing-commands -> feature1-basic-drawing-commands", "branch 'feature1-basic-drawing-commands' set up to track 'origin/feature1-basic-drawing-commands'"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 1e718ee: 31 files changed, every code file identical to its own copy, and 18 "### Entry" headings in the log. It then wrote part 2, built the library (0 warnings) and ran all 22 tests against its stand-in for MSTest (22 passed).
+
+**AI response (full):**
+````
+Part 1 is on GitHub, and I've checked it read-only: commit `1e718ee` on `feature1-basic-drawing-commands`, with 31 files. Every file is identical to mine, and the log has 18 headings.
+
+**Feature 1, part 2 of 4: `moveto` and `drawto`** (`f1_part2.zip`, 6 files)
+- **`MoveTo.cs`**: `moveto x,y` moves the pen without drawing.
+- **`DrawTo.cs`**: `drawto x,y` draws a line from the pen to x,y, then leaves the pen there.
+
+  Both build on `CommandTwoParameters` from part 1, so each one only needs 2 lines of real code. The parameter checks and the error messages are already done.
+- **`CommandFactory.cs`**: now makes `moveto` and `drawto`.
+- **`TestHelper.cs`**: parses and runs a program the same way the app will, so each test is short.
+- **`MoveToTests.cs`** (5 tests) and **`DrawToTests.cs`** (3 tests). These are the brief's "**Unit Test for moveto / drawTo command (variables storing pen position are correct)**". They check `Xpos`/`Ypos` after `moveto`, after `drawto`, and after two in a row. They also check the line that was drawn, and the syntax errors for a wrong number of parameters or a parameter that isn't a number.
+
+Here: 0 warnings, **22 tests, all passed**.
+
+## On your Mac (you're still on the feature 1 branch)
+
+**1.** Download **`f1_part2.zip`** and **`log_entries_18_19.md`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+Expected: **Build succeeded** with no warnings, then **total: 22, failed: 0, succeeded: 22**.
+
+**2.** If you got exactly that, add the log entries and check the counts:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_18_19.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **20**.
+```
+git add --dry-run . | wc -l
+```
+It must print **7**: the 6 files plus the log.
+
+**3.** If both numbers are right, commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 2: moveto and drawto commands with pen position unit tests"
+```
+```
+git push
+```
+
+If anything is different (a warning, a failed test, or a wrong number), **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push.
+
+[Attached: f1_part2.zip containing the files below, and log_entries_18_19.md]
+
+--- BOOSE/Commands/MoveTo.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// moveto x,y – moves the pen to x,y without drawing.
+    /// </summary>
+    public class MoveTo : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public MoveTo()
+        {
+        }
+
+        /// <summary>
+        /// Works out x and y, then moves the canvas pen there.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.MoveTo(param1, param2);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/DrawTo.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// drawto x,y – draws a line in the pen colour from the pen position to x,y,
+    /// then leaves the pen at x,y.
+    /// </summary>
+    public class DrawTo : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public DrawTo()
+        {
+        }
+
+        /// <summary>
+        /// Works out x and y, then draws the line on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.DrawTo(param1, param2);
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/TestHelper.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Shared code for the unit tests: compiles and runs a BOOSE program the same way the app does.
+    /// </summary>
+    internal static class TestHelper
+    {
+        /// <summary>
+        /// Parses and runs a BOOSE program on a new canvas.
+        /// </summary>
+        /// <param name="programText">The program, with lines separated by "\n".</param>
+        /// <returns>The canvas after the program has run, to check the pen and the shapes.</returns>
+        public static Canvas Run(string programText)
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            parser.ParseProgram(programText);
+            program.Run();
+
+            return canvas;
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MoveToTests.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="MoveTo"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class MoveToTests
+    {
+        /// <summary>
+        /// moveto stores the new pen position in the canvas Xpos and Ypos and draws nothing.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_SetsPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150");
+
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+
+        /// <summary>
+        /// Two movetos in a row leave the pen at the second position.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_Twice_PenIsAtSecondPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150\nmoveto 20,30");
+
+            Assert.AreEqual(20, canvas.Xpos);
+            Assert.AreEqual(30, canvas.Ypos);
+        }
+
+        /// <summary>
+        /// The factory makes a MoveTo object for "moveto", whatever the case.
+        /// </summary>
+        [TestMethod]
+        public void Factory_MakesMoveTo_IgnoringCase()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<MoveTo>(factory.MakeCommand("MoveTo"));
+        }
+
+        /// <summary>
+        /// moveto with one parameter is a syntax error that names the command and the line.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("moveto 100"));
+
+            Assert.Contains("Line 1", e.Message);
+            Assert.Contains("moveto", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+
+        /// <summary>
+        /// moveto with a parameter that is not a whole number is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_ParameterNotANumber_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("moveto 100,abc"));
+
+            Assert.Contains("abc", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/DrawToTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="DrawTo"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class DrawToTests
+    {
+        /// <summary>
+        /// drawto draws a line from the old pen position to x,y and moves the pen (Xpos, Ypos) to x,y.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_DrawsLineAndMovesPen()
+        {
+            Canvas canvas = TestHelper.Run("moveto 10,20\ndrawto 100,150");
+
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new LineShape(10, 20, 100, 150, Colour.Black), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// Two drawtos join up: the second line starts where the first one ended.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_Twice_SecondLineStartsAtEndOfFirst()
+        {
+            Canvas canvas = TestHelper.Run("drawto 50,0\ndrawto 50,50");
+
+            Assert.AreEqual(50, canvas.Xpos);
+            Assert.AreEqual(50, canvas.Ypos);
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new LineShape(0, 0, 50, 0, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new LineShape(50, 0, 50, 50, Colour.Black), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// drawto with three parameters is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("drawto 1,2,3"));
+
+            Assert.Contains("drawto", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `MoveTo` and `DrawTo` extend `CommandTwoParameters`, so the checks for "exactly two whole numbers" and the error messages come from part 1. Their `Execute()` calls `base.Execute()` (which works out `param1` and `param2`) and then `Canvas.MoveTo()` or `Canvas.DrawTo()`.
+- `Canvas.DrawTo()` (from part 1) adds a `LineShape` from the old pen position to the new one and then updates `Xpos`/`Ypos`, which is why the second line in `DrawTo_Twice_SecondLineStartsAtEndOfFirst` starts at 50,0.
+- `CommandFactory.CreateCommand()` now returns `new MoveTo()` for "moveto" and `new DrawTo()` for "drawto"; `MakeCommand()` lower-cases the name first, so "MoveTo" also works.
+- `TestHelper.Run()` makes a Canvas, a StoredProgram and a Parser, parses the program and runs it, then returns the canvas so the test can check the pen position (`Xpos`, `Ypos`) and the shapes.
+- The pen position tests required by the brief are `MoveTo_SetsPenPosition`, `MoveTo_Twice_PenIsAtSecondPosition`, `DrawTo_DrawsLineAndMovesPen` and `DrawTo_Twice_SecondLineStartsAtEndOfFirst`. The other tests check that wrong parameters are reported as syntax errors with the command name and line number.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- `drawto` is in the specification but is not used in any of Duncan's example programs, so its behaviour (the pen moves to the end of the line) comes from the ICanvas documentation ("move the cursor position to the provided x,y").
+- Negative coordinates and positions outside the 640×480 canvas are allowed; the shape is simply partly or fully off screen. The AI chose this so that example programs that draw near the edge still run, but it could be questioned.
+- The tests were again run against a stand-in for MSTest first; the real result comes from my Mac.
+
+**Commit:** Feature 1 part 2: moveto and drawto commands with pen position unit tests
+
+---
+
+### Entry 20 – 2026-12-21 12:41 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: dotnet build with no warnings; dotnet test "total: 22, failed: 0, succeeded: 22"; grep count 20; dry run 7; git commit "Feature 1 part 2…" (7 files changed, 632 insertions); git push "1e718ee..c4618b7 feature1-basic-drawing-commands -> feature1-basic-drawing-commands"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit c4618b7: the 6 files are identical to its copies and the log has 20 "### Entry" headings. It re-read the BOOSE guide and cheat sheet for the syntax of circle, rect, pen and write, wrote part 3, built the library (0 warnings) and ran all 38 tests against its stand-in for MSTest (38 passed). It then changed two asserts to safer forms (an explicit cast instead of using the return value of Assert.IsInstanceOfType, and Assert.HasCount instead of comparing Count) and re-ran them.
+
+**AI response (full):**
+````
+Part 2 is on GitHub, and I've checked it read-only: commit `c4618b7`, with all 6 files identical to mine and 20 log headings.
+
+**Feature 1, part 3 of 4: `circle`, `rect`, `pen`/`pencolour` and `write`.** It's in `f1_part3.zip` (10 files).
+
+**The commands:**
+- **`Circle.cs`**: `circle r` draws an outline circle centred on the pen.
+- **`Rect.cs`**: `rect w,h` draws an outline rectangle with its top-left corner at the pen.
+- **`PenColour.cs`**: `pen r,g,b` changes the colour. **`pencolour r,g,b`** does the same thing, because the examples say `pen` and the brief says `pencolour`.
+- **`Write.cs`**: `write "text"` or `write 42` writes at the pen position. It keeps commas inside the text. Writing expressions like `write "£" + y` is part of Feature 2.
+- **`CommandFactory.cs`**: now makes all 7 command names.
+
+**Syntax errors and runtime errors work like Duncan's version:**
+- `pen 255,0` is a **syntax** error: "Invalid number of parameters in pen, should have 3…".
+- `pen 256,0,0` is a **runtime** error: "Runtime error on line 1 … Invalid colour…".
+- `circle 0` and `rect -5,10` are also runtime errors.
+
+**The tests (16 new, 38 in total):**
+- `CircleTests`, `RectTests`, `PenColourTests` and `WriteTests`.
+- `MultiLineProgramTests`, for the brief's "**Unit Test for a multiline program**". It runs both of Duncan's BasicDrawing example programs and checks every shape: its position, its size, and its colour. It also checks that a program with mistakes on lines 2, 3 and 5 reports all 3 errors and draws nothing.
+
+Here: 0 warnings, and **38 tests, all passed**.
+
+## On your Mac
+
+**1.** Download **`f1_part3.zip`** and **`log_entries_20.md`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings**, then **total: 38, failed: 0, succeeded: 38**.
+
+**2.** If that's what you see:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_20.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **21**.
+```
+git add --dry-run . | wc -l
+```
+It must print **11** (the 10 files plus the log).
+
+**3.** If both numbers are right:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 3: circle, rect, pen/pencolour and write commands with unit tests and multi-line program tests"
+```
+```
+git push
+```
+
+If anything is different, **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push. Part 4 is the last one: it makes the app actually draw.
+
+[Attached: f1_part3.zip containing the files below, and log_entries_20.md]
+
+--- BOOSE/Commands/Circle.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// circle r – draws an outline circle of radius r centred on the pen position.
+    /// </summary>
+    public class Circle : CommandOneParameter
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Circle()
+        {
+        }
+
+        /// <summary>
+        /// Works out the radius, then draws the circle on the canvas.
+        /// A radius of 0 or less is a run-time error (a CanvasException from the canvas).
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.Circle(param1, false);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Rect.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// rect w,h – draws an outline rectangle of width w and height h with its
+    /// top-left corner at the pen position.
+    /// </summary>
+    public class Rect : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Rect()
+        {
+        }
+
+        /// <summary>
+        /// Works out the width and height, then draws the rectangle on the canvas.
+        /// A width or height of 0 or less is a run-time error.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.Rect(param1, param2, false);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/PenColour.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// pen r,g,b (or pencolour r,g,b) – sets the colour for the drawing commands that follow.
+    /// The example programs use "pen" and the specification uses "pencolour", so the
+    /// <see cref="BOOSEarchitecture.CommandFactory"/> makes this command for both names.
+    /// </summary>
+    public class PenColour : CommandThreeParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public PenColour()
+        {
+        }
+
+        /// <summary>
+        /// Works out red, green and blue, then sets the canvas pen colour.
+        /// A value outside 0-255 is a run-time error (a CanvasException from the canvas).
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.SetColour(param1, param2, param3);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Write.cs ---
+```csharp
+using System.Globalization;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// write text – writes text at the pen position, in the pen colour.
+    /// Everything after the command word is one parameter, so commas are kept.
+    /// Text in double quotes is written without the quotes; a number is written as it is.
+    /// (Writing the result of expressions such as write "£" + y is added in Feature 2.)
+    /// </summary>
+    public class Write : CanvasCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Write()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole parameter list as one parameter instead of splitting it at the commas.
+        /// </summary>
+        /// <param name="ParameterList">The text after "write".</param>
+        /// <returns>1 if there is something to write, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList)
+                ? Array.Empty<string>()
+                : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks there is something to write.
+        /// </summary>
+        /// <param name="parameter">The parameter list as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is nothing after "write".</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            if (parameter.Length != 1)
+            {
+                throw new CommandException($"Invalid number of parameters in {Name}, should have something to write");
+            }
+        }
+
+        /// <summary>
+        /// Works out the text and writes it on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            Canvas.WriteText(EvaluateText(parameters[0]));
+        }
+
+        /// <summary>
+        /// Turns the parameter into the text to show: quoted text loses its quotes,
+        /// a number stays as it is, and anything else is worked out by the program
+        /// (in Feature 1 that is a variable name).
+        /// </summary>
+        /// <param name="text">The parameter as written in the program.</param>
+        /// <returns>The text to write.</returns>
+        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        protected virtual string EvaluateText(string text)
+        {
+            if (text.Length >= 2 && text.StartsWith('"') && text.EndsWith('"'))
+            {
+                return text.Substring(1, text.Length - 2);
+            }
+
+            if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
+            {
+                return text;
+            }
+
+            return Program.EvaluateExpression(text);
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CircleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Circle"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class CircleTests
+    {
+        /// <summary>
+        /// circle draws an outline circle centred on the pen position and does not move the pen.
+        /// </summary>
+        [TestMethod]
+        public void Circle_DrawsOutlineCircleAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150\ncircle 50");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 150, 50, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+        }
+
+        /// <summary>
+        /// circle with two parameters is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Circle_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10,20"));
+
+            Assert.Contains("circle", e.Message);
+            Assert.Contains("should have 1", e.Message);
+        }
+
+        /// <summary>
+        /// circle 0 passes the syntax check but is a run-time error that gives the line number.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ZeroRadius_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("moveto 10,10\ncircle 0"));
+
+            Assert.Contains("line 2", e.Message);
+            Assert.Contains("radius", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/RectTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Rect"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class RectTests
+    {
+        /// <summary>
+        /// rect draws an outline rectangle with its top-left corner at the pen position.
+        /// </summary>
+        [TestMethod]
+        public void Rect_DrawsOutlineRectangleFromPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 150,50\nrect 150,100");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, Colour.Black), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// rect with one parameter is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Rect_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("rect 150"));
+
+            Assert.Contains("rect", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+
+        /// <summary>
+        /// A negative width is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void Rect_NegativeWidth_IsRuntimeError()
+        {
+            Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("rect -5,10"));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/PenColourTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="PenColour"/> command (pen / pencolour).
+    /// </summary>
+    [TestClass]
+    public sealed class PenColourTests
+    {
+        /// <summary>
+        /// pen sets the colour used by the shapes drawn after it.
+        /// </summary>
+        [TestMethod]
+        public void Pen_SetsColourOfFollowingShapes()
+        {
+            Canvas canvas = TestHelper.Run("pen 255,0,0\ncircle 10");
+
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.PenColour);
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.Shapes[0].Colour);
+        }
+
+        /// <summary>
+        /// pencolour (the name in the specification) does the same as pen.
+        /// </summary>
+        [TestMethod]
+        public void PenColour_IsTheSameAsPen()
+        {
+            Canvas canvas = TestHelper.Run("pencolour 0,0,255");
+
+            Assert.AreEqual(new Colour(0, 0, 255), canvas.PenColour);
+        }
+
+        /// <summary>
+        /// pen with two parameters is a syntax error that says it needs 3, using the name typed.
+        /// </summary>
+        [TestMethod]
+        public void Pen_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("pen 255,0"));
+
+            Assert.Contains("pen,", e.Message);
+            Assert.Contains("should have 3", e.Message);
+        }
+
+        /// <summary>
+        /// A colour value over 255 is a run-time error (not a syntax error), as in Dr Mullier's version.
+        /// </summary>
+        [TestMethod]
+        public void Pen_ValueOver255_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("pen 256,0,0"));
+
+            Assert.Contains("line 1", e.Message);
+            Assert.Contains("colour", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/WriteTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Write"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class WriteTests
+    {
+        /// <summary>
+        /// write with quoted text writes the text, without the quotes and keeping commas, at the pen position.
+        /// </summary>
+        [TestMethod]
+        public void Write_QuotedText_WritesTextAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 20,30\npen 0,255,0\nwrite \"Hello, BOOSE\"");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new TextShape(20, 30, "Hello, BOOSE", new Colour(0, 255, 0)), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// write with a number writes the number.
+        /// </summary>
+        [TestMethod]
+        public void Write_Number_WritesTheNumber()
+        {
+            Canvas canvas = TestHelper.Run("write 42");
+
+            Assert.IsInstanceOfType<TextShape>(canvas.Shapes[0]);
+            Assert.AreEqual("42", ((TextShape)canvas.Shapes[0]).Text);
+        }
+
+        /// <summary>
+        /// write with nothing after it is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Write_Nothing_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("write"));
+
+            Assert.Contains("write", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MultiLineProgramTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for whole multi-line programs, using Dr Mullier's BasicDrawing example programs.
+    /// </summary>
+    [TestClass]
+    public sealed class MultiLineProgramTests
+    {
+        /// <summary>The example program 1BasicDrawing/1restrictedDrawing.boose.</summary>
+        private const string RestrictedDrawing =
+            "*demonstrate BOOSE working with no commands that violate restrictions\n" +
+            "moveto 100,100\n" +
+            "pen 0,255,0\n" +
+            "circle 50\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 50,100\n";
+
+        /// <summary>The example program 1BasicDrawing/1unrestrictedDrawing.boose.</summary>
+        private const string UnrestrictedDrawing =
+            "*to run this program you will need to replace several drawing methods and facilities.\n" +
+            "moveto 100,150\n" +
+            "pen 0,0,255\n" +
+            "circle 150\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 150,100\n" +
+            "moveto 150,200\n" +
+            "pen 0,0,255\n" +
+            "circle 150\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 150,100\n";
+
+        /// <summary>
+        /// The first example compiles to 6 commands and draws a green circle and a red rectangle,
+        /// leaving the pen at 150,50 in red.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedDrawingExample_DrawsGreenCircleAndRedRectangle()
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            new Parser(new CommandFactory(), program).ParseProgram(RestrictedDrawing);
+
+            program.Run();
+
+            Assert.HasCount(6, program);
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, new Colour(0, 255, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(150, 50, 50, 100, false, new Colour(255, 0, 0)), canvas.Shapes[1]);
+            Assert.AreEqual(150, canvas.Xpos);
+            Assert.AreEqual(50, canvas.Ypos);
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.PenColour);
+        }
+
+        /// <summary>
+        /// The second example draws two blue circles and two red rectangles, in program order.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedDrawingExample_DrawsTwoCirclesAndTwoRectangles()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedDrawing);
+
+            Assert.HasCount(4, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 150, 150, false, new Colour(0, 0, 255)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, new Colour(255, 0, 0)), canvas.Shapes[1]);
+            Assert.AreEqual(new CircleShape(150, 200, 150, false, new Colour(0, 0, 255)), canvas.Shapes[2]);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, new Colour(255, 0, 0)), canvas.Shapes[3]);
+        }
+
+        /// <summary>
+        /// A program with mistakes on several lines reports every syntax error with its line
+        /// number, and nothing is run.
+        /// </summary>
+        [TestMethod]
+        public void ProgramWithSeveralErrors_ReportsEveryLine()
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            ParserException e = Assert.ThrowsExactly<ParserException>(
+                () => parser.ParseProgram("moveto 100,100\npen 255,0\nxmoveto 10,10\ncircle 50\nrect 10"));
+
+            Assert.HasCount(3, parser.Errors);
+            Assert.Contains("Line 2", e.Message);
+            Assert.Contains("Line 3", e.Message);
+            Assert.Contains("Line 5", e.Message);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Circle` extends `CommandOneParameter`, `Rect` extends `CommandTwoParameters` and `PenColour` extends `CommandThreeParameters`, so the parameter count and "whole number" checks (syntax errors) come from part 1. Each `Execute()` calls `base.Execute()` to work out the numbers, then one Canvas method: `Circle(r, false)`, `Rect(w, h, false)` or `SetColour(r, g, b)`. `false` means outline, as in Dr Mullier's screenshot.
+- Range checks (radius or size of 0 or less, colour outside 0–255) are done by the Canvas when the command runs, so they become run-time errors. `StoredProgram.Run()` turns the CanvasException into a StoredProgramException that names the line and the command.
+- The factory maps both "pen" and "pencolour" to `PenColour`, and stores the name that was typed in `Command.Name`, so the error for `pen 255,0` says "pen".
+- `Write` extends `CanvasCommand` directly, because its parameter is text, not numbers. It overrides `ProcessParameters()` so the whole text is one parameter (commas are kept). `EvaluateText()` removes the quotes from quoted text, keeps numbers as they are, and passes anything else to `Program.EvaluateExpression()`; that method will handle real expressions in Feature 2.
+- `MultiLineProgramTests` uses Dr Mullier's two BasicDrawing programs, copied exactly, and checks each shape with record equality (position, size, filled and colour). The third test checks that all syntax errors are reported together, with line numbers, and that nothing is drawn.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- At first the AI used `Assert.IsInstanceOfType<TextShape>(...).Text`, which only compiles if that method returns the object. The AI was not sure MSTest 4 does this, so it changed it to an explicit cast before giving me the code.
+- In Feature 1, `write hello` without quotes is accepted by the parser but fails at run time ("Cannot evaluate"), because a variable called hello might exist in Feature 2. This is a deliberate choice, but it means a typo is only found when the program runs.
+- `circle` and `rect` always draw outlines. ICanvas supports filled shapes, but BOOSE has no command for them, so there is no way to use that yet.
+- `tri` (ICanvas.Tri) is implemented in the Canvas but has no BOOSE command, because the specification does not ask for it.
+
+**Commit:** Feature 1 part 3: circle, rect, pen/pencolour and write commands with unit tests and multi-line program tests
+
+---
+
+### Entry 21 – 2026-12-21 12:46 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet test "total: 38, failed: 0, succeeded: 38"; grep count 21; dry run 11; git commit "Feature 1 part 3…" (11 files changed, 1136 insertions); git push "c4618b7..22ad954"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 22ad954: the 10 files are identical to its copies and the log has 21 headings. It wrote the app code, then compiled CanvasView.cs and MainWindow.cs against a small stand-in for the Avalonia classes they use (0 errors, 0 warnings), because the real Avalonia package could not be downloaded in its workspace. It copied Dr Mullier's two BasicDrawing example programs unchanged into ExamplePrograms/.
+
+**AI response (full):**
+````
+Part 3 is on GitHub, and I've checked it read-only: commit `22ad954`, all 10 files identical to mine, and 21 log headings.
+
+**Feature 1, part 4 of 4: the app draws** (`f1_part4.zip`, 5 files)
+- **`BOOSEApp/CanvasView.cs`** (new): the drawing area. It draws the engine's list of shapes with Avalonia: a grey background, a 3-pixel pen like Duncan's screenshot, lines, circles, rectangles, triangles and text.
+- **`BOOSEApp/MainWindow.cs`** (changed):
+  - **Run** makes a new canvas, program and parser.
+    - If there are **syntax errors**, it lists them all with line numbers in red, and **nothing runs**.
+    - Otherwise it runs the program. If there's a **runtime error**, it shows it in red, along with whatever was drawn before the error.
+    - If everything works, it says how many commands ran and how many shapes were drawn.
+  - **Load...** opens a `.boose` file into the program box.
+  - **Clear** empties the drawing area.
+  - The app starts with Duncan's first example already typed in.
+- **`ExamplePrograms/`**: Duncan's two BasicDrawing programs, unchanged, plus a short README that credits him.
+
+I can't build Avalonia here (NuGet is blocked). Instead I compiled the window code against a stand-in for the Avalonia classes it uses: 0 errors. **Your Mac is the real test.**
+
+## On your Mac
+
+**1.** Download **`f1_part4.zip`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part4.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings**, then **38 tests passed**.
+```
+dotnet run --project BOOSEApp
+```
+
+**2.** Try these 4 things in the app, and take a **screenshot after each one**:
+
+1. Click **Run**. You should see a **green circle** and a **red rectangle**.
+2. Click **Load...**, go to `Desktop → ASEportfolio2026 → 02Assignment2_BOOSE_ProgrammingLanguage → ExamplePrograms → 1BasicDrawing`, open **`1unrestrictedDrawing.boose`**, then click **Run**. It should look like Duncan's picture: **two blue circles** and **a red rectangle**.
+3. Replace the program with these 3 lines, then click **Run**:
+   ```
+   pen 255,0
+   xmoveto 10,10
+   circle 50
+   ```
+   You should see **2 syntax errors**, for lines 1 and 2, in red.
+4. Replace the program with:
+   ```
+   moveto 100,100
+   circle 40
+   pen 256,0,0
+   ```
+   You should see a **runtime error on line 3** (invalid colour), with the circle still drawn.
+
+Send me the 4 screenshots (and the build/test one if there's any problem). **Don't commit yet.** I want to see that it really draws before we commit and open the pull request.
+
+[Attached: f1_part4.zip containing the files below]
+
+--- BOOSEApp/CanvasView.cs ---
+```csharp
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using BOOSE.Drawing;
+using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas;
+
+namespace BOOSEApp
+{
+    /// <summary>
+    /// Shows a BOOSE <see cref="BooseCanvas"/> on screen. The BOOSE library only keeps a list
+    /// of shapes (see <see cref="BooseCanvas.getBitmap"/>); this control draws that list with
+    /// Avalonia every time the window is painted.
+    /// </summary>
+    public class CanvasView : Control
+    {
+        /// <summary>Thickness of the pen in pixels.</summary>
+        public const double PenThickness = 3;
+
+        /// <summary>Font size used by the write command.</summary>
+        public const double FontSize = 16;
+
+        private BooseCanvas _canvas = new BooseCanvas();
+
+        /// <summary>
+        /// Creates the view with an empty canvas of the default size.
+        /// </summary>
+        public CanvasView()
+        {
+            ClipToBounds = true;
+            Width = _canvas.Width;
+            Height = _canvas.Height;
+        }
+
+        /// <summary>
+        /// The BOOSE canvas to show. Setting it resizes the view and redraws it.
+        /// </summary>
+        public BooseCanvas BooseCanvas
+        {
+            get => _canvas;
+            set
+            {
+                _canvas = value ?? new BooseCanvas();
+                Width = _canvas.Width;
+                Height = _canvas.Height;
+                InvalidateVisual();
+            }
+        }
+
+        /// <summary>
+        /// Draws the background and then every shape, in the order the program drew them.
+        /// </summary>
+        /// <param name="context">The Avalonia drawing context.</param>
+        public override void Render(DrawingContext context)
+        {
+            var area = new Rect(0, 0, _canvas.Width, _canvas.Height);
+            context.DrawRectangle(new SolidColorBrush(ToColor(_canvas.BackgroundColour)), null, area);
+
+            using (context.PushClip(area))
+            {
+                foreach (Shape shape in _canvas.Shapes)
+                {
+                    DrawShape(context, shape);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Draws one shape.
+        /// </summary>
+        /// <param name="context">The Avalonia drawing context.</param>
+        /// <param name="shape">The shape to draw.</param>
+        private static void DrawShape(DrawingContext context, Shape shape)
+        {
+            var brush = new SolidColorBrush(ToColor(shape.Colour));
+            var pen = new Pen(brush, PenThickness);
+
+            switch (shape)
+            {
+                case LineShape line:
+                    context.DrawLine(pen, new Point(line.X1, line.Y1), new Point(line.X2, line.Y2));
+                    break;
+
+                case CircleShape circle:
+                    context.DrawEllipse(circle.Filled ? brush : null, pen,
+                        new Point(circle.CentreX, circle.CentreY), circle.Radius, circle.Radius);
+                    break;
+
+                case RectShape rect:
+                    context.DrawRectangle(rect.Filled ? brush : null, pen,
+                        new Rect(rect.X, rect.Y, rect.Width, rect.Height));
+                    break;
+
+                case TriangleShape tri:
+                    var geometry = new StreamGeometry();
+                    using (StreamGeometryContext g = geometry.Open())
+                    {
+                        g.BeginFigure(new Point(tri.X + (tri.Width / 2.0), tri.Y), false);
+                        g.LineTo(new Point(tri.X, tri.Y + tri.Height));
+                        g.LineTo(new Point(tri.X + tri.Width, tri.Y + tri.Height));
+                        g.EndFigure(true);
+                    }
+
+                    context.DrawGeometry(null, pen, geometry);
+                    break;
+
+                case TextShape text:
+                    var formatted = new FormattedText(text.Text, CultureInfo.CurrentCulture,
+                        FlowDirection.LeftToRight, Typeface.Default, FontSize, brush);
+                    context.DrawText(formatted, new Point(text.X, text.Y));
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Converts a BOOSE colour to an Avalonia colour.
+        /// </summary>
+        /// <param name="colour">The BOOSE colour (each part 0-255).</param>
+        /// <returns>The Avalonia colour.</returns>
+        private static Color ToColor(Colour colour)
+        {
+            return Color.FromRgb((byte)colour.Red, (byte)colour.Green, (byte)colour.Blue);
+        }
+    }
+}
+```
+
+--- BOOSEApp/MainWindow.cs ---
+```csharp
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using BOOSE;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas;
+
+namespace BOOSEApp
+{
+    /// <summary>
+    /// The main window: a text box for the BOOSE program, the drawing area,
+    /// Run / Load / Clear buttons and a box for messages and errors.
+    /// </summary>
+    public class MainWindow : Window
+    {
+        /// <summary>The program shown when the app starts (Dr Mullier's first BasicDrawing example).</summary>
+        public const string StartProgram =
+            "*demonstrate BOOSE working with no commands that violate restrictions\n" +
+            "moveto 100,100\n" +
+            "pen 0,255,0\n" +
+            "circle 50\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 50,100\n";
+
+        private readonly TextBox _programBox;
+        private readonly CanvasView _canvasView;
+        private readonly TextBox _messagesBox;
+
+        /// <summary>
+        /// Builds the window and its controls.
+        /// </summary>
+        public MainWindow()
+        {
+            Title = "BOOSE - Kaushal Babu Yadav";
+            Width = 1200;
+            Height = 760;
+
+            _programBox = new TextBox
+            {
+                AcceptsReturn = true,
+                AcceptsTab = true,
+                TextWrapping = TextWrapping.NoWrap,
+                FontFamily = new FontFamily("Menlo"),
+                Text = StartProgram,
+                Margin = new Thickness(0, 0, 10, 0)
+            };
+
+            _canvasView = new CanvasView();
+            var canvasBorder = new Border
+            {
+                Child = _canvasView,
+                BorderBrush = Brushes.DimGray,
+                BorderThickness = new Thickness(1),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top
+            };
+
+            var runButton = new Button { Content = "Run", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            runButton.Click += OnRunClicked;
+            var loadButton = new Button { Content = "Load...", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            loadButton.Click += OnLoadClicked;
+            var clearButton = new Button { Content = "Clear", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            clearButton.Click += OnClearClicked;
+
+            var buttons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Margin = new Thickness(0, 8, 0, 0)
+            };
+            buttons.Children.Add(runButton);
+            buttons.Children.Add(loadButton);
+            buttons.Children.Add(clearButton);
+
+            _messagesBox = new TextBox
+            {
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                TextWrapping = TextWrapping.Wrap,
+                Height = 140,
+                Margin = new Thickness(0, 8, 0, 0),
+                Text = AboutBOOSE.About()
+            };
+
+            var grid = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+                RowDefinitions = new RowDefinitions("*,Auto,Auto"),
+                Margin = new Thickness(10)
+            };
+
+            Grid.SetRow(_programBox, 0);
+            Grid.SetColumn(_programBox, 0);
+            Grid.SetRow(canvasBorder, 0);
+            Grid.SetColumn(canvasBorder, 1);
+            Grid.SetRow(buttons, 1);
+            Grid.SetColumn(buttons, 0);
+            Grid.SetRow(_messagesBox, 2);
+            Grid.SetColumn(_messagesBox, 0);
+            Grid.SetColumnSpan(_messagesBox, 2);
+
+            grid.Children.Add(_programBox);
+            grid.Children.Add(canvasBorder);
+            grid.Children.Add(buttons);
+            grid.Children.Add(_messagesBox);
+
+            Content = grid;
+        }
+
+        /// <summary>
+        /// Compiles and runs the program in the text box. Syntax errors (a
+        /// <see cref="ParserException"/>) are all listed and nothing runs; otherwise the
+        /// program runs and any run-time error (a <see cref="BOOSEException"/>) is shown,
+        /// with whatever was drawn before it.
+        /// </summary>
+        /// <param name="sender">The Run button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnRunClicked(object? sender, RoutedEventArgs e)
+        {
+            var canvas = new BooseCanvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            try
+            {
+                parser.ParseProgram(_programBox.Text ?? string.Empty);
+            }
+            catch (ParserException ex)
+            {
+                _canvasView.BooseCanvas = canvas;
+                ShowMessage($"Syntax errors ({parser.Errors.Count}) - the program was not run:\n{ex.Message}", true);
+                return;
+            }
+
+            try
+            {
+                program.Run();
+                ShowMessage($"Program ran successfully: {program.Count} commands, {canvas.Shapes.Count} shapes drawn.", false);
+            }
+            catch (BOOSEException ex)
+            {
+                ShowMessage(ex.Message, true);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage($"Unexpected error: {ex.Message}", true);
+            }
+
+            _canvasView.BooseCanvas = canvas;
+        }
+
+        /// <summary>
+        /// Lets the user pick a .boose file and puts its text in the program box.
+        /// </summary>
+        /// <param name="sender">The Load button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private async void OnLoadClicked(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Open a BOOSE program",
+                    AllowMultiple = false,
+                    FileTypeFilter = new[]
+                    {
+                        new FilePickerFileType("BOOSE programs") { Patterns = new[] { "*.boose", "*.txt" } }
+                    }
+                });
+
+                if (files.Count == 0)
+                {
+                    return;
+                }
+
+                await using Stream stream = await files[0].OpenReadAsync();
+                using var reader = new StreamReader(stream);
+                _programBox.Text = await reader.ReadToEndAsync();
+                ShowMessage($"Loaded {files[0].Name}. Click Run to run it.", false);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage($"Could not load the file: {ex.Message}", true);
+            }
+        }
+
+        /// <summary>
+        /// Clears the drawing area and the messages (the program text is kept).
+        /// </summary>
+        /// <param name="sender">The Clear button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnClearClicked(object? sender, RoutedEventArgs e)
+        {
+            _canvasView.BooseCanvas = new BooseCanvas();
+            ShowMessage(AboutBOOSE.About(), false);
+        }
+
+        /// <summary>
+        /// Shows a message in the bottom box, in red for errors.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="isError">True for an error.</param>
+        private void ShowMessage(string message, bool isError)
+        {
+            _messagesBox.Text = message;
+            _messagesBox.Foreground = isError ? Brushes.DarkRed : Brushes.Black;
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+```
+
+--- ExamplePrograms/1BasicDrawing/1restrictedDrawing.boose ---
+```text
+*demonstrate BOOSE working with no commands that violate restrictions
+moveto 100,100
+pen 0,255,0
+circle 50
+pen 255,0,0
+moveto 150,50
+rect 50,100
+```
+
+--- ExamplePrograms/1BasicDrawing/1unrestrictedDrawing.boose ---
+```text
+*to run this program you will need to replace several drawing methods and facilities.
+moveto 100,150
+pen 0,0,255
+circle 150
+pen 255,0,0
+moveto 150,50
+rect 150,100
+moveto 150,200
+pen 0,0,255
+circle 150
+pen 255,0,0
+moveto 150,50
+rect 150,100
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `CanvasView` is an Avalonia `Control`. Its `BooseCanvas` property holds the BOOSE canvas; setting it resizes the control to the canvas size and calls `InvalidateVisual()` so it is redrawn. `Render()` fills the background with the canvas background colour, clips to the canvas area, then draws each `Shape` with a `switch` on its type: `DrawLine` for lines, `DrawEllipse` for circles (centre and radius), `DrawRectangle`, a `StreamGeometry` for triangles, and `FormattedText` for text. The pen is 3 pixels wide, and `ToColor()` converts the BOOSE `Colour` into an Avalonia `Color`.
+- `MainWindow.OnRunClicked()` makes a new Canvas, StoredProgram and Parser for every run, so nothing is left over from the last run. It calls `ParseProgram()` first; a `ParserException` means syntax errors, so they are listed and the program is not run. Otherwise it calls `Run()`; a `BOOSEException` is a run-time error and is shown in red, and the shapes drawn before the error are still shown. A general `Exception` catch shows any unexpected error instead of crashing the app.
+- `OnLoadClicked()` uses Avalonia's `StorageProvider.OpenFilePickerAsync()` to choose a `.boose` file and reads it into the program box. `OnClearClicked()` shows an empty canvas.
+- The `BooseCanvas` alias (`using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas`) is needed because Avalonia also has a class called `Canvas`.
+
+**Critique (drafted with AI help, checked and edited by me):** The AI could not build or run the real app, so it said clearly that my Mac was the real test and asked for 4 test screenshots before committing. The stand-in only proves that the AI's own code is consistent, not that the Avalonia methods exist exactly as used. All 4 tests passed on my Mac (Entries 22–27), so in this case they did.
+
+**Commit:** Feature 1 part 4 (see Entry 27).
+
+---
+
+### Entry 22 – 2026-12-21 12:53 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshots: the BOOSE app after clicking Run on the start-up program – a green circle and a red rectangle, message "Program ran successfully: 6 commands, 2 shapes drawn."; the terminal showing dotnet build with no warnings and dotnet test 38/38]
+
+**AI response (full):**
+````
+Test 1 works:
+- **App:** the green circle and the red rectangle are both in the right place.
+- **Message:** "Program ran successfully: 6 commands, 2 shapes drawn."
+- **Build and tests:** no warnings, and 38 out of 38 tests passed.
+
+The app is still open, so please do the other 3 tests and send a screenshot after each one.
+
+**Test 2:** Click **Load...** and go to **Desktop → ASEportfolio2026 → 02Assignment2_BOOSE_ProgrammingLanguage → ExamplePrograms → 1BasicDrawing**. Open **`1unrestrictedDrawing.boose`**, then click **Run**.
+You should see two blue circles and a red rectangle.
+
+**Test 3:** Click in the program box and press **Cmd + A** to select everything. Then type these 3 lines and click **Run**:
+```
+pen 255,0
+xmoveto 10,10
+circle 50
+```
+You should see **2 syntax errors** in red, for lines 1 and 2.
+
+**Test 4:** Press **Cmd + A** again, type these 3 lines and click **Run**:
+```
+moveto 100,100
+circle 40
+pen 256,0,0
+```
+You should see a red **runtime error on line 3**, with the circle still drawn.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues: test 1 confirms that the real Avalonia app builds and draws on my Mac.
+
+---
+
+### Entry 23 – 2026-12-21 12:55 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+I DONT UNDERSTAND TEST 2!!??
+```
+
+
+**AI response (full):**
+````
+Test 2 checks that the **Load...** button can open one of Duncan's example files. Here it is step by step:
+
+1. In the BOOSE window, click the **Load...** button, under the program box, next to **Run**.
+2. A window opens so you can choose a file, just like opening any document on your Mac.
+3. On the left side of that window, click **Desktop**.
+4. Double-click these folders, one after the other:
+   - **ASEportfolio2026**
+   - **02Assignment2_BOOSE_ProgrammingLanguage**
+   - **ExamplePrograms**
+   - **1BasicDrawing**
+5. You'll see 2 files. Click **`1unrestrictedDrawing.boose`** once, then click **Open**.
+6. The program box now shows Duncan's program. It starts with `*to run this program...`.
+7. Click **Run**.
+
+You should see **two blue circles** and **a red rectangle**.
+
+Take a screenshot and send it to me. If anything looks different from what I describe, send a screenshot of where you are and I'll tell you the next click.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. My first instructions packed too much into one line, and the step-by-step version was clearer.
+
+---
+
+### Entry 24 – 2026-12-21 12:57 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+THIS ONE?
+```
+[Screenshot: the BOOSE app with an empty drawing area, the start-up program still in the box, and the message "BOOSE compiler and runtime v0.1 by Kaushal Babu Yadav"]
+
+**AI response (full):**
+````
+Not yet. This screen shows what the **Clear** button does: the drawing area is empty and the bottom box shows the version line again. The program box still has the first example (`*demonstrate BOOSE...`), so nothing has been loaded yet.
+
+Try this:
+
+1. Click the **middle** button, **Load...**. (Clear is the one on the right.)
+2. A file window should open over the BOOSE window. If it doesn't appear, check whether it opened **behind** the BOOSE window.
+3. In that file window, click **Desktop** on the left. Then double-click **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **1BasicDrawing**.
+4. Click **`1unrestrictedDrawing.boose`**, then click **Open**.
+5. The first line in the program box should now be `*to run this program you will need...`. Click **Run**.
+
+If no file window opens at all after clicking **Load...**, tell me. I'll know the button has a problem on the Mac, and I'll fix it.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** Useful: the AI recognised from the message in the box that I had pressed Clear, not Load, and did not assume the Load button was broken.
+
+---
+
+### Entry 25 – 2026-12-21 12:58 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 1unrestrictedDrawing.boose loaded and run – two blue circles (the first one cut off at the top and left edges) and a red rectangle; message "Program ran successfully: 12 commands, 4 shapes drawn."]
+
+**AI response (full):**
+````
+Test 2 passed. The output matches Duncan's picture:
+- **Shapes:** two blue circles and a red rectangle, in the same places.
+- **Edges:** the first circle runs off the top and left edges, just like in his picture.
+- **Message:** "Program ran successfully: 12 commands, 4 shapes drawn." That's 4 shapes because the program draws the rectangle twice in the same place.
+
+So the **Load...** button works too.
+
+**Test 3:** click in the program box, press **Cmd + A**, and type these 3 lines:
+```
+pen 255,0
+xmoveto 10,10
+circle 50
+```
+Click **Run**. You should see **2 syntax errors** in red, for lines 1 and 2. 📸 Take a screenshot.
+
+**Test 4:** click in the program box, press **Cmd + A**, and type these 3 lines:
+```
+moveto 100,100
+circle 40
+pen 256,0,0
+```
+Click **Run**. You should see a red **runtime error on line 3**, with the circle still drawn. 📸 Take a screenshot.
+
+Send me both screenshots.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues: my app draws the same picture as Dr Mullier's screenshot of 1unrestrictedDrawing.png.
+
+---
+
+### Entry 26 – 2026-12-21 12:59 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the three test lines were added after the 13 lines of the example program instead of replacing it; message in red: "Syntax errors (2) - the program was not run: / Line 14: Invalid number of parameters in pen, should have 3 parameters but has 2 / Line 15: No such command \"xmoveto\""; the drawing area is empty]
+
+**AI response (full):**
+````
+Test 3 passed, and it's actually a better test than I planned. The 3 lines were added **after** Duncan's program, so they became lines 14, 15 and 16, and the app still got everything right:
+- **Errors:** "Syntax errors (2) – the program was not run".
+- **Line numbers:** line 14 is `pen` with 2 parameters instead of 3, and line 15 is `No such command "xmoveto"`, both reported correctly.
+- **Nothing ran:** the drawing area is empty, even though lines 1–13 were fine. That's the right behaviour: it checks the whole program first.
+
+**Test 4:** this time, empty the box first:
+1. Click inside the program box.
+2. Press **Cmd + A** (everything turns blue), then press **Delete** (⌫). The box should now be empty.
+3. Type these 3 lines:
+   ```
+   moveto 100,100
+   circle 40
+   pen 256,0,0
+   ```
+4. Click **Run**.
+
+You should see a red **runtime error on line 3** (invalid colour), with **the black circle still drawn**.
+
+📸 Send me the screenshot.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** My mistake: Cmd+A did not select the text before I typed, so my lines were added to the end. The result still showed that line numbers are correct and that nothing runs when there is a syntax error anywhere in the program.
+
+---
+
+### Entry 27 – 2026-12-21 13:00 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: program "moveto 100,100 / circle 40 / pen 256,0,0" – a black circle is drawn; message in red: "Runtime error on line 3 (pen 256,0,0): Invalid colour 256,0,0: each value must be from 0 to 255"]
+
+**AI response (full):**
+````
+All 4 tests pass:
+- **Test 4:** the black circle was drawn, and the run then stopped at line 3 with "**Runtime error on line 3 (pen 256,0,0): Invalid colour 256,0,0: each value must be from 0 to 255**", in red.
+
+That's exactly how Duncan's version behaves. Next I'll write the log entries for this testing session (Entries 21–27) so you can commit part 4.
+
+[Attached: log_entries_21_27.md]
+
+The rest of this reply gave me the commit steps for part 4: close the app, add log_entries_21_27.md to the log and check there are 28 headings, check with `git add --dry-run . | wc -l` that 6 files will be committed, then commit "Feature 1 part 4: app draws BOOSE programs (CanvasView, Run with syntax and runtime errors, Load and Clear) and BasicDrawing example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. All four app tests passed on my Mac: drawing, loading a file, syntax errors (all listed, nothing run) and a runtime error (shapes before the error kept).
+
+**Commit:** Feature 1 part 4: app draws BOOSE programs (CanvasView, Run with syntax and runtime errors, Load and Clear) and BasicDrawing example programs
+
+---
