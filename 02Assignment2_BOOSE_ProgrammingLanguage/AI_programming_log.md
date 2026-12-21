@@ -3009,3 +3009,427 @@ namespace BOOSE.Tests
 **Commit:** Feature 1 part 1 (see below).
 
 ---
+
+### Entry 18 – 2026-12-21 12:35 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f1_part1.zip on branch feature1-basic-drawing-commands; dotnet build – BOOSE, BOOSE.Tests and BOOSEApp succeeded with no warnings; dotnet test – "Test summary: total: 14, failed: 0, succeeded: 14, skipped: 0"]
+
+**AI response (full):**
+````
+It all works on your Mac:
+- **Build:** succeeded, no warnings.
+- **Tests:** total 14, failed 0, succeeded 14.
+- **Branch:** `feature1-basic-drawing-commands` (bottom left).
+
+Now commit part 1. Run these one at a time.
+
+**1.** Go back to the repo folder and add log entries 14–17:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_14_17.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **18**.
+
+**2.** Count the files that will be committed:
+```
+git add --dry-run . | wc -l
+```
+It must print **31**: the 30 new files plus `AI_programming_log.md`.
+
+**3.** If both numbers are right (18 and 31), commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 1: BOOSE interfaces, exceptions and core engine (Command, StoredProgram, Parser, CommandFactory, Canvas) with unit tests"
+```
+```
+git push -u origin feature1-basic-drawing-commands
+```
+This is the first push of the new branch, so `-u origin feature1-basic-drawing-commands` is needed this time only.
+
+If either number is different, **stop** and send me a screenshot. Otherwise, send me a screenshot after the push, and I'll check GitHub and send part 2 (`moveto` and `drawto`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. Part 1 is confirmed on my own Mac with the real MSTest: 14 of 14 tests pass and there are no warnings. Counting the files with `git add --dry-run . | wc -l` before committing is a quick check that nothing extra (such as bin or obj folders) gets committed.
+
+---
+
+### Entry 19 – 2026-12-21 12:37 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git commit created the 30 files; git push -u origin feature1-basic-drawing-commands – "* [new branch] feature1-basic-drawing-commands -> feature1-basic-drawing-commands", "branch 'feature1-basic-drawing-commands' set up to track 'origin/feature1-basic-drawing-commands'"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 1e718ee: 31 files changed, every code file identical to its own copy, and 18 "### Entry" headings in the log. It then wrote part 2, built the library (0 warnings) and ran all 22 tests against its stand-in for MSTest (22 passed).
+
+**AI response (full):**
+````
+Part 1 is on GitHub, and I've checked it read-only: commit `1e718ee` on `feature1-basic-drawing-commands`, with 31 files. Every file is identical to mine, and the log has 18 headings.
+
+**Feature 1, part 2 of 4: `moveto` and `drawto`** (`f1_part2.zip`, 6 files)
+- **`MoveTo.cs`**: `moveto x,y` moves the pen without drawing.
+- **`DrawTo.cs`**: `drawto x,y` draws a line from the pen to x,y, then leaves the pen there.
+
+  Both build on `CommandTwoParameters` from part 1, so each one only needs 2 lines of real code. The parameter checks and the error messages are already done.
+- **`CommandFactory.cs`**: now makes `moveto` and `drawto`.
+- **`TestHelper.cs`**: parses and runs a program the same way the app will, so each test is short.
+- **`MoveToTests.cs`** (5 tests) and **`DrawToTests.cs`** (3 tests). These are the brief's "**Unit Test for moveto / drawTo command (variables storing pen position are correct)**". They check `Xpos`/`Ypos` after `moveto`, after `drawto`, and after two in a row. They also check the line that was drawn, and the syntax errors for a wrong number of parameters or a parameter that isn't a number.
+
+Here: 0 warnings, **22 tests, all passed**.
+
+## On your Mac (you're still on the feature 1 branch)
+
+**1.** Download **`f1_part2.zip`** and **`log_entries_18_19.md`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+Expected: **Build succeeded** with no warnings, then **total: 22, failed: 0, succeeded: 22**.
+
+**2.** If you got exactly that, add the log entries and check the counts:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_18_19.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **20**.
+```
+git add --dry-run . | wc -l
+```
+It must print **7**: the 6 files plus the log.
+
+**3.** If both numbers are right, commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 2: moveto and drawto commands with pen position unit tests"
+```
+```
+git push
+```
+
+If anything is different (a warning, a failed test, or a wrong number), **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push.
+
+[Attached: f1_part2.zip containing the files below, and log_entries_18_19.md]
+
+--- BOOSE/Commands/MoveTo.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// moveto x,y – moves the pen to x,y without drawing.
+    /// </summary>
+    public class MoveTo : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public MoveTo()
+        {
+        }
+
+        /// <summary>
+        /// Works out x and y, then moves the canvas pen there.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.MoveTo(param1, param2);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/DrawTo.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// drawto x,y – draws a line in the pen colour from the pen position to x,y,
+    /// then leaves the pen at x,y.
+    /// </summary>
+    public class DrawTo : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public DrawTo()
+        {
+        }
+
+        /// <summary>
+        /// Works out x and y, then draws the line on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.DrawTo(param1, param2);
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/TestHelper.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Shared code for the unit tests: compiles and runs a BOOSE program the same way the app does.
+    /// </summary>
+    internal static class TestHelper
+    {
+        /// <summary>
+        /// Parses and runs a BOOSE program on a new canvas.
+        /// </summary>
+        /// <param name="programText">The program, with lines separated by "\n".</param>
+        /// <returns>The canvas after the program has run, to check the pen and the shapes.</returns>
+        public static Canvas Run(string programText)
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            parser.ParseProgram(programText);
+            program.Run();
+
+            return canvas;
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MoveToTests.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="MoveTo"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class MoveToTests
+    {
+        /// <summary>
+        /// moveto stores the new pen position in the canvas Xpos and Ypos and draws nothing.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_SetsPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150");
+
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+
+        /// <summary>
+        /// Two movetos in a row leave the pen at the second position.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_Twice_PenIsAtSecondPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150\nmoveto 20,30");
+
+            Assert.AreEqual(20, canvas.Xpos);
+            Assert.AreEqual(30, canvas.Ypos);
+        }
+
+        /// <summary>
+        /// The factory makes a MoveTo object for "moveto", whatever the case.
+        /// </summary>
+        [TestMethod]
+        public void Factory_MakesMoveTo_IgnoringCase()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<MoveTo>(factory.MakeCommand("MoveTo"));
+        }
+
+        /// <summary>
+        /// moveto with one parameter is a syntax error that names the command and the line.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("moveto 100"));
+
+            Assert.Contains("Line 1", e.Message);
+            Assert.Contains("moveto", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+
+        /// <summary>
+        /// moveto with a parameter that is not a whole number is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void MoveTo_ParameterNotANumber_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("moveto 100,abc"));
+
+            Assert.Contains("abc", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/DrawToTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="DrawTo"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class DrawToTests
+    {
+        /// <summary>
+        /// drawto draws a line from the old pen position to x,y and moves the pen (Xpos, Ypos) to x,y.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_DrawsLineAndMovesPen()
+        {
+            Canvas canvas = TestHelper.Run("moveto 10,20\ndrawto 100,150");
+
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new LineShape(10, 20, 100, 150, Colour.Black), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// Two drawtos join up: the second line starts where the first one ended.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_Twice_SecondLineStartsAtEndOfFirst()
+        {
+            Canvas canvas = TestHelper.Run("drawto 50,0\ndrawto 50,50");
+
+            Assert.AreEqual(50, canvas.Xpos);
+            Assert.AreEqual(50, canvas.Ypos);
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new LineShape(0, 0, 50, 0, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new LineShape(50, 0, 50, 50, Colour.Black), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// drawto with three parameters is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void DrawTo_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("drawto 1,2,3"));
+
+            Assert.Contains("drawto", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `MoveTo` and `DrawTo` extend `CommandTwoParameters`, so the checks for "exactly two whole numbers" and the error messages come from part 1. Their `Execute()` calls `base.Execute()` (which works out `param1` and `param2`) and then `Canvas.MoveTo()` or `Canvas.DrawTo()`.
+- `Canvas.DrawTo()` (from part 1) adds a `LineShape` from the old pen position to the new one and then updates `Xpos`/`Ypos`, which is why the second line in `DrawTo_Twice_SecondLineStartsAtEndOfFirst` starts at 50,0.
+- `CommandFactory.CreateCommand()` now returns `new MoveTo()` for "moveto" and `new DrawTo()` for "drawto"; `MakeCommand()` lower-cases the name first, so "MoveTo" also works.
+- `TestHelper.Run()` makes a Canvas, a StoredProgram and a Parser, parses the program and runs it, then returns the canvas so the test can check the pen position (`Xpos`, `Ypos`) and the shapes.
+- The pen position tests required by the brief are `MoveTo_SetsPenPosition`, `MoveTo_Twice_PenIsAtSecondPosition`, `DrawTo_DrawsLineAndMovesPen` and `DrawTo_Twice_SecondLineStartsAtEndOfFirst`. The other tests check that wrong parameters are reported as syntax errors with the command name and line number.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- `drawto` is in the specification but is not used in any of Duncan's example programs, so its behaviour (the pen moves to the end of the line) comes from the ICanvas documentation ("move the cursor position to the provided x,y").
+- Negative coordinates and positions outside the 640×480 canvas are allowed; the shape is simply partly or fully off screen. The AI chose this so that example programs that draw near the edge still run, but it could be questioned.
+- The tests were again run against a stand-in for MSTest first; the real result comes from my Mac.
+
+**Commit:** Feature 1 part 2: moveto and drawto commands with pen position unit tests
+
+---

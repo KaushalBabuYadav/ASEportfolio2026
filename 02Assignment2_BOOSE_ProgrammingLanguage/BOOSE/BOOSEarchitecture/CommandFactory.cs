@@ -36,6 +36,10 @@ namespace BOOSE.BOOSEarchitecture
         {
             switch (name)
             {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
                 default:
                     return null;
             }
