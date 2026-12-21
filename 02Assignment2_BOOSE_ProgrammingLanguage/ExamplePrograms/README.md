@@ -1,0 +1,9 @@
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |

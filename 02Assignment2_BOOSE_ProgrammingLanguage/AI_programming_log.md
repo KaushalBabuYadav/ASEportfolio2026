@@ -4097,3 +4097,681 @@ namespace BOOSE.Tests
 **Commit:** Feature 1 part 3: circle, rect, pen/pencolour and write commands with unit tests and multi-line program tests
 
 ---
+
+### Entry 21 – 2026-12-21 12:46 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet test "total: 38, failed: 0, succeeded: 38"; grep count 21; dry run 11; git commit "Feature 1 part 3…" (11 files changed, 1136 insertions); git push "c4618b7..22ad954"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 22ad954: the 10 files are identical to its copies and the log has 21 headings. It wrote the app code, then compiled CanvasView.cs and MainWindow.cs against a small stand-in for the Avalonia classes they use (0 errors, 0 warnings), because the real Avalonia package could not be downloaded in its workspace. It copied Dr Mullier's two BasicDrawing example programs unchanged into ExamplePrograms/.
+
+**AI response (full):**
+````
+Part 3 is on GitHub, and I've checked it read-only: commit `22ad954`, all 10 files identical to mine, and 21 log headings.
+
+**Feature 1, part 4 of 4: the app draws** (`f1_part4.zip`, 5 files)
+- **`BOOSEApp/CanvasView.cs`** (new): the drawing area. It draws the engine's list of shapes with Avalonia: a grey background, a 3-pixel pen like Duncan's screenshot, lines, circles, rectangles, triangles and text.
+- **`BOOSEApp/MainWindow.cs`** (changed):
+  - **Run** makes a new canvas, program and parser.
+    - If there are **syntax errors**, it lists them all with line numbers in red, and **nothing runs**.
+    - Otherwise it runs the program. If there's a **runtime error**, it shows it in red, along with whatever was drawn before the error.
+    - If everything works, it says how many commands ran and how many shapes were drawn.
+  - **Load...** opens a `.boose` file into the program box.
+  - **Clear** empties the drawing area.
+  - The app starts with Duncan's first example already typed in.
+- **`ExamplePrograms/`**: Duncan's two BasicDrawing programs, unchanged, plus a short README that credits him.
+
+I can't build Avalonia here (NuGet is blocked). Instead I compiled the window code against a stand-in for the Avalonia classes it uses: 0 errors. **Your Mac is the real test.**
+
+## On your Mac
+
+**1.** Download **`f1_part4.zip`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part4.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings**, then **38 tests passed**.
+```
+dotnet run --project BOOSEApp
+```
+
+**2.** Try these 4 things in the app, and take a **screenshot after each one**:
+
+1. Click **Run**. You should see a **green circle** and a **red rectangle**.
+2. Click **Load...**, go to `Desktop → ASEportfolio2026 → 02Assignment2_BOOSE_ProgrammingLanguage → ExamplePrograms → 1BasicDrawing`, open **`1unrestrictedDrawing.boose`**, then click **Run**. It should look like Duncan's picture: **two blue circles** and **a red rectangle**.
+3. Replace the program with these 3 lines, then click **Run**:
+   ```
+   pen 255,0
+   xmoveto 10,10
+   circle 50
+   ```
+   You should see **2 syntax errors**, for lines 1 and 2, in red.
+4. Replace the program with:
+   ```
+   moveto 100,100
+   circle 40
+   pen 256,0,0
+   ```
+   You should see a **runtime error on line 3** (invalid colour), with the circle still drawn.
+
+Send me the 4 screenshots (and the build/test one if there's any problem). **Don't commit yet.** I want to see that it really draws before we commit and open the pull request.
+
+[Attached: f1_part4.zip containing the files below]
+
+--- BOOSEApp/CanvasView.cs ---
+```csharp
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media;
+using BOOSE.Drawing;
+using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas;
+
+namespace BOOSEApp
+{
+    /// <summary>
+    /// Shows a BOOSE <see cref="BooseCanvas"/> on screen. The BOOSE library only keeps a list
+    /// of shapes (see <see cref="BooseCanvas.getBitmap"/>); this control draws that list with
+    /// Avalonia every time the window is painted.
+    /// </summary>
+    public class CanvasView : Control
+    {
+        /// <summary>Thickness of the pen in pixels.</summary>
+        public const double PenThickness = 3;
+
+        /// <summary>Font size used by the write command.</summary>
+        public const double FontSize = 16;
+
+        private BooseCanvas _canvas = new BooseCanvas();
+
+        /// <summary>
+        /// Creates the view with an empty canvas of the default size.
+        /// </summary>
+        public CanvasView()
+        {
+            ClipToBounds = true;
+            Width = _canvas.Width;
+            Height = _canvas.Height;
+        }
+
+        /// <summary>
+        /// The BOOSE canvas to show. Setting it resizes the view and redraws it.
+        /// </summary>
+        public BooseCanvas BooseCanvas
+        {
+            get => _canvas;
+            set
+            {
+                _canvas = value ?? new BooseCanvas();
+                Width = _canvas.Width;
+                Height = _canvas.Height;
+                InvalidateVisual();
+            }
+        }
+
+        /// <summary>
+        /// Draws the background and then every shape, in the order the program drew them.
+        /// </summary>
+        /// <param name="context">The Avalonia drawing context.</param>
+        public override void Render(DrawingContext context)
+        {
+            var area = new Rect(0, 0, _canvas.Width, _canvas.Height);
+            context.DrawRectangle(new SolidColorBrush(ToColor(_canvas.BackgroundColour)), null, area);
+
+            using (context.PushClip(area))
+            {
+                foreach (Shape shape in _canvas.Shapes)
+                {
+                    DrawShape(context, shape);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Draws one shape.
+        /// </summary>
+        /// <param name="context">The Avalonia drawing context.</param>
+        /// <param name="shape">The shape to draw.</param>
+        private static void DrawShape(DrawingContext context, Shape shape)
+        {
+            var brush = new SolidColorBrush(ToColor(shape.Colour));
+            var pen = new Pen(brush, PenThickness);
+
+            switch (shape)
+            {
+                case LineShape line:
+                    context.DrawLine(pen, new Point(line.X1, line.Y1), new Point(line.X2, line.Y2));
+                    break;
+
+                case CircleShape circle:
+                    context.DrawEllipse(circle.Filled ? brush : null, pen,
+                        new Point(circle.CentreX, circle.CentreY), circle.Radius, circle.Radius);
+                    break;
+
+                case RectShape rect:
+                    context.DrawRectangle(rect.Filled ? brush : null, pen,
+                        new Rect(rect.X, rect.Y, rect.Width, rect.Height));
+                    break;
+
+                case TriangleShape tri:
+                    var geometry = new StreamGeometry();
+                    using (StreamGeometryContext g = geometry.Open())
+                    {
+                        g.BeginFigure(new Point(tri.X + (tri.Width / 2.0), tri.Y), false);
+                        g.LineTo(new Point(tri.X, tri.Y + tri.Height));
+                        g.LineTo(new Point(tri.X + tri.Width, tri.Y + tri.Height));
+                        g.EndFigure(true);
+                    }
+
+                    context.DrawGeometry(null, pen, geometry);
+                    break;
+
+                case TextShape text:
+                    var formatted = new FormattedText(text.Text, CultureInfo.CurrentCulture,
+                        FlowDirection.LeftToRight, Typeface.Default, FontSize, brush);
+                    context.DrawText(formatted, new Point(text.X, text.Y));
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Converts a BOOSE colour to an Avalonia colour.
+        /// </summary>
+        /// <param name="colour">The BOOSE colour (each part 0-255).</param>
+        /// <returns>The Avalonia colour.</returns>
+        private static Color ToColor(Colour colour)
+        {
+            return Color.FromRgb((byte)colour.Red, (byte)colour.Green, (byte)colour.Blue);
+        }
+    }
+}
+```
+
+--- BOOSEApp/MainWindow.cs ---
+```csharp
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using BOOSE;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas;
+
+namespace BOOSEApp
+{
+    /// <summary>
+    /// The main window: a text box for the BOOSE program, the drawing area,
+    /// Run / Load / Clear buttons and a box for messages and errors.
+    /// </summary>
+    public class MainWindow : Window
+    {
+        /// <summary>The program shown when the app starts (Dr Mullier's first BasicDrawing example).</summary>
+        public const string StartProgram =
+            "*demonstrate BOOSE working with no commands that violate restrictions\n" +
+            "moveto 100,100\n" +
+            "pen 0,255,0\n" +
+            "circle 50\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 50,100\n";
+
+        private readonly TextBox _programBox;
+        private readonly CanvasView _canvasView;
+        private readonly TextBox _messagesBox;
+
+        /// <summary>
+        /// Builds the window and its controls.
+        /// </summary>
+        public MainWindow()
+        {
+            Title = "BOOSE - Kaushal Babu Yadav";
+            Width = 1200;
+            Height = 760;
+
+            _programBox = new TextBox
+            {
+                AcceptsReturn = true,
+                AcceptsTab = true,
+                TextWrapping = TextWrapping.NoWrap,
+                FontFamily = new FontFamily("Menlo"),
+                Text = StartProgram,
+                Margin = new Thickness(0, 0, 10, 0)
+            };
+
+            _canvasView = new CanvasView();
+            var canvasBorder = new Border
+            {
+                Child = _canvasView,
+                BorderBrush = Brushes.DimGray,
+                BorderThickness = new Thickness(1),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top
+            };
+
+            var runButton = new Button { Content = "Run", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            runButton.Click += OnRunClicked;
+            var loadButton = new Button { Content = "Load...", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            loadButton.Click += OnLoadClicked;
+            var clearButton = new Button { Content = "Clear", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            clearButton.Click += OnClearClicked;
+
+            var buttons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Margin = new Thickness(0, 8, 0, 0)
+            };
+            buttons.Children.Add(runButton);
+            buttons.Children.Add(loadButton);
+            buttons.Children.Add(clearButton);
+
+            _messagesBox = new TextBox
+            {
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                TextWrapping = TextWrapping.Wrap,
+                Height = 140,
+                Margin = new Thickness(0, 8, 0, 0),
+                Text = AboutBOOSE.About()
+            };
+
+            var grid = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+                RowDefinitions = new RowDefinitions("*,Auto,Auto"),
+                Margin = new Thickness(10)
+            };
+
+            Grid.SetRow(_programBox, 0);
+            Grid.SetColumn(_programBox, 0);
+            Grid.SetRow(canvasBorder, 0);
+            Grid.SetColumn(canvasBorder, 1);
+            Grid.SetRow(buttons, 1);
+            Grid.SetColumn(buttons, 0);
+            Grid.SetRow(_messagesBox, 2);
+            Grid.SetColumn(_messagesBox, 0);
+            Grid.SetColumnSpan(_messagesBox, 2);
+
+            grid.Children.Add(_programBox);
+            grid.Children.Add(canvasBorder);
+            grid.Children.Add(buttons);
+            grid.Children.Add(_messagesBox);
+
+            Content = grid;
+        }
+
+        /// <summary>
+        /// Compiles and runs the program in the text box. Syntax errors (a
+        /// <see cref="ParserException"/>) are all listed and nothing runs; otherwise the
+        /// program runs and any run-time error (a <see cref="BOOSEException"/>) is shown,
+        /// with whatever was drawn before it.
+        /// </summary>
+        /// <param name="sender">The Run button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnRunClicked(object? sender, RoutedEventArgs e)
+        {
+            var canvas = new BooseCanvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            try
+            {
+                parser.ParseProgram(_programBox.Text ?? string.Empty);
+            }
+            catch (ParserException ex)
+            {
+                _canvasView.BooseCanvas = canvas;
+                ShowMessage($"Syntax errors ({parser.Errors.Count}) - the program was not run:\n{ex.Message}", true);
+                return;
+            }
+
+            try
+            {
+                program.Run();
+                ShowMessage($"Program ran successfully: {program.Count} commands, {canvas.Shapes.Count} shapes drawn.", false);
+            }
+            catch (BOOSEException ex)
+            {
+                ShowMessage(ex.Message, true);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage($"Unexpected error: {ex.Message}", true);
+            }
+
+            _canvasView.BooseCanvas = canvas;
+        }
+
+        /// <summary>
+        /// Lets the user pick a .boose file and puts its text in the program box.
+        /// </summary>
+        /// <param name="sender">The Load button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private async void OnLoadClicked(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Open a BOOSE program",
+                    AllowMultiple = false,
+                    FileTypeFilter = new[]
+                    {
+                        new FilePickerFileType("BOOSE programs") { Patterns = new[] { "*.boose", "*.txt" } }
+                    }
+                });
+
+                if (files.Count == 0)
+                {
+                    return;
+                }
+
+                await using Stream stream = await files[0].OpenReadAsync();
+                using var reader = new StreamReader(stream);
+                _programBox.Text = await reader.ReadToEndAsync();
+                ShowMessage($"Loaded {files[0].Name}. Click Run to run it.", false);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage($"Could not load the file: {ex.Message}", true);
+            }
+        }
+
+        /// <summary>
+        /// Clears the drawing area and the messages (the program text is kept).
+        /// </summary>
+        /// <param name="sender">The Clear button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnClearClicked(object? sender, RoutedEventArgs e)
+        {
+            _canvasView.BooseCanvas = new BooseCanvas();
+            ShowMessage(AboutBOOSE.About(), false);
+        }
+
+        /// <summary>
+        /// Shows a message in the bottom box, in red for errors.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="isError">True for an error.</param>
+        private void ShowMessage(string message, bool isError)
+        {
+            _messagesBox.Text = message;
+            _messagesBox.Foreground = isError ? Brushes.DarkRed : Brushes.Black;
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+```
+
+--- ExamplePrograms/1BasicDrawing/1restrictedDrawing.boose ---
+```text
+*demonstrate BOOSE working with no commands that violate restrictions
+moveto 100,100
+pen 0,255,0
+circle 50
+pen 255,0,0
+moveto 150,50
+rect 50,100
+```
+
+--- ExamplePrograms/1BasicDrawing/1unrestrictedDrawing.boose ---
+```text
+*to run this program you will need to replace several drawing methods and facilities.
+moveto 100,150
+pen 0,0,255
+circle 150
+pen 255,0,0
+moveto 150,50
+rect 150,100
+moveto 150,200
+pen 0,0,255
+circle 150
+pen 255,0,0
+moveto 150,50
+rect 150,100
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `CanvasView` is an Avalonia `Control`. Its `BooseCanvas` property holds the BOOSE canvas; setting it resizes the control to the canvas size and calls `InvalidateVisual()` so it is redrawn. `Render()` fills the background with the canvas background colour, clips to the canvas area, then draws each `Shape` with a `switch` on its type: `DrawLine` for lines, `DrawEllipse` for circles (centre and radius), `DrawRectangle`, a `StreamGeometry` for triangles, and `FormattedText` for text. The pen is 3 pixels wide, and `ToColor()` converts the BOOSE `Colour` into an Avalonia `Color`.
+- `MainWindow.OnRunClicked()` makes a new Canvas, StoredProgram and Parser for every run, so nothing is left over from the last run. It calls `ParseProgram()` first; a `ParserException` means syntax errors, so they are listed and the program is not run. Otherwise it calls `Run()`; a `BOOSEException` is a run-time error and is shown in red, and the shapes drawn before the error are still shown. A general `Exception` catch shows any unexpected error instead of crashing the app.
+- `OnLoadClicked()` uses Avalonia's `StorageProvider.OpenFilePickerAsync()` to choose a `.boose` file and reads it into the program box. `OnClearClicked()` shows an empty canvas.
+- The `BooseCanvas` alias (`using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas`) is needed because Avalonia also has a class called `Canvas`.
+
+**Critique (drafted with AI help, checked and edited by me):** The AI could not build or run the real app, so it said clearly that my Mac was the real test and asked for 4 test screenshots before committing. The stand-in only proves that the AI's own code is consistent, not that the Avalonia methods exist exactly as used. All 4 tests passed on my Mac (Entries 22–27), so in this case they did.
+
+**Commit:** Feature 1 part 4 (see Entry 27).
+
+---
+
+### Entry 22 – 2026-12-21 12:53 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshots: the BOOSE app after clicking Run on the start-up program – a green circle and a red rectangle, message "Program ran successfully: 6 commands, 2 shapes drawn."; the terminal showing dotnet build with no warnings and dotnet test 38/38]
+
+**AI response (full):**
+````
+Test 1 works:
+- **App:** the green circle and the red rectangle are both in the right place.
+- **Message:** "Program ran successfully: 6 commands, 2 shapes drawn."
+- **Build and tests:** no warnings, and 38 out of 38 tests passed.
+
+The app is still open, so please do the other 3 tests and send a screenshot after each one.
+
+**Test 2:** Click **Load...** and go to **Desktop → ASEportfolio2026 → 02Assignment2_BOOSE_ProgrammingLanguage → ExamplePrograms → 1BasicDrawing**. Open **`1unrestrictedDrawing.boose`**, then click **Run**.
+You should see two blue circles and a red rectangle.
+
+**Test 3:** Click in the program box and press **Cmd + A** to select everything. Then type these 3 lines and click **Run**:
+```
+pen 255,0
+xmoveto 10,10
+circle 50
+```
+You should see **2 syntax errors** in red, for lines 1 and 2.
+
+**Test 4:** Press **Cmd + A** again, type these 3 lines and click **Run**:
+```
+moveto 100,100
+circle 40
+pen 256,0,0
+```
+You should see a red **runtime error on line 3**, with the circle still drawn.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues: test 1 confirms that the real Avalonia app builds and draws on my Mac.
+
+---
+
+### Entry 23 – 2026-12-21 12:55 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+I DONT UNDERSTAND TEST 2!!??
+```
+
+
+**AI response (full):**
+````
+Test 2 checks that the **Load...** button can open one of Duncan's example files. Here it is step by step:
+
+1. In the BOOSE window, click the **Load...** button, under the program box, next to **Run**.
+2. A window opens so you can choose a file, just like opening any document on your Mac.
+3. On the left side of that window, click **Desktop**.
+4. Double-click these folders, one after the other:
+   - **ASEportfolio2026**
+   - **02Assignment2_BOOSE_ProgrammingLanguage**
+   - **ExamplePrograms**
+   - **1BasicDrawing**
+5. You'll see 2 files. Click **`1unrestrictedDrawing.boose`** once, then click **Open**.
+6. The program box now shows Duncan's program. It starts with `*to run this program...`.
+7. Click **Run**.
+
+You should see **two blue circles** and **a red rectangle**.
+
+Take a screenshot and send it to me. If anything looks different from what I describe, send a screenshot of where you are and I'll tell you the next click.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. My first instructions packed too much into one line, and the step-by-step version was clearer.
+
+---
+
+### Entry 24 – 2026-12-21 12:57 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+THIS ONE?
+```
+[Screenshot: the BOOSE app with an empty drawing area, the start-up program still in the box, and the message "BOOSE compiler and runtime v0.1 by Kaushal Babu Yadav"]
+
+**AI response (full):**
+````
+Not yet. This screen shows what the **Clear** button does: the drawing area is empty and the bottom box shows the version line again. The program box still has the first example (`*demonstrate BOOSE...`), so nothing has been loaded yet.
+
+Try this:
+
+1. Click the **middle** button, **Load...**. (Clear is the one on the right.)
+2. A file window should open over the BOOSE window. If it doesn't appear, check whether it opened **behind** the BOOSE window.
+3. In that file window, click **Desktop** on the left. Then double-click **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **1BasicDrawing**.
+4. Click **`1unrestrictedDrawing.boose`**, then click **Open**.
+5. The first line in the program box should now be `*to run this program you will need...`. Click **Run**.
+
+If no file window opens at all after clicking **Load...**, tell me. I'll know the button has a problem on the Mac, and I'll fix it.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** Useful: the AI recognised from the message in the box that I had pressed Clear, not Load, and did not assume the Load button was broken.
+
+---
+
+### Entry 25 – 2026-12-21 12:58 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 1unrestrictedDrawing.boose loaded and run – two blue circles (the first one cut off at the top and left edges) and a red rectangle; message "Program ran successfully: 12 commands, 4 shapes drawn."]
+
+**AI response (full):**
+````
+Test 2 passed. The output matches Duncan's picture:
+- **Shapes:** two blue circles and a red rectangle, in the same places.
+- **Edges:** the first circle runs off the top and left edges, just like in his picture.
+- **Message:** "Program ran successfully: 12 commands, 4 shapes drawn." That's 4 shapes because the program draws the rectangle twice in the same place.
+
+So the **Load...** button works too.
+
+**Test 3:** click in the program box, press **Cmd + A**, and type these 3 lines:
+```
+pen 255,0
+xmoveto 10,10
+circle 50
+```
+Click **Run**. You should see **2 syntax errors** in red, for lines 1 and 2. 📸 Take a screenshot.
+
+**Test 4:** click in the program box, press **Cmd + A**, and type these 3 lines:
+```
+moveto 100,100
+circle 40
+pen 256,0,0
+```
+Click **Run**. You should see a red **runtime error on line 3**, with the circle still drawn. 📸 Take a screenshot.
+
+Send me both screenshots.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues: my app draws the same picture as Dr Mullier's screenshot of 1unrestrictedDrawing.png.
+
+---
+
+### Entry 26 – 2026-12-21 12:59 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the three test lines were added after the 13 lines of the example program instead of replacing it; message in red: "Syntax errors (2) - the program was not run: / Line 14: Invalid number of parameters in pen, should have 3 parameters but has 2 / Line 15: No such command \"xmoveto\""; the drawing area is empty]
+
+**AI response (full):**
+````
+Test 3 passed, and it's actually a better test than I planned. The 3 lines were added **after** Duncan's program, so they became lines 14, 15 and 16, and the app still got everything right:
+- **Errors:** "Syntax errors (2) – the program was not run".
+- **Line numbers:** line 14 is `pen` with 2 parameters instead of 3, and line 15 is `No such command "xmoveto"`, both reported correctly.
+- **Nothing ran:** the drawing area is empty, even though lines 1–13 were fine. That's the right behaviour: it checks the whole program first.
+
+**Test 4:** this time, empty the box first:
+1. Click inside the program box.
+2. Press **Cmd + A** (everything turns blue), then press **Delete** (⌫). The box should now be empty.
+3. Type these 3 lines:
+   ```
+   moveto 100,100
+   circle 40
+   pen 256,0,0
+   ```
+4. Click **Run**.
+
+You should see a red **runtime error on line 3** (invalid colour), with **the black circle still drawn**.
+
+📸 Send me the screenshot.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** My mistake: Cmd+A did not select the text before I typed, so my lines were added to the end. The result still showed that line numbers are correct and that nothing runs when there is a syntax error anywhere in the program.
+
+---
+
+### Entry 27 – 2026-12-21 13:00 – Branch: `feature1-basic-drawing-commands` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: program "moveto 100,100 / circle 40 / pen 256,0,0" – a black circle is drawn; message in red: "Runtime error on line 3 (pen 256,0,0): Invalid colour 256,0,0: each value must be from 0 to 255"]
+
+**AI response (full):**
+````
+All 4 tests pass:
+- **Test 4:** the black circle was drawn, and the run then stopped at line 3 with "**Runtime error on line 3 (pen 256,0,0): Invalid colour 256,0,0: each value must be from 0 to 255**", in red.
+
+That's exactly how Duncan's version behaves. Next I'll write the log entries for this testing session (Entries 21–27) so you can commit part 4.
+
+[Attached: log_entries_21_27.md]
+
+The rest of this reply gave me the commit steps for part 4: close the app, add log_entries_21_27.md to the log and check there are 28 headings, check with `git add --dry-run . | wc -l` that 6 files will be committed, then commit "Feature 1 part 4: app draws BOOSE programs (CanvasView, Run with syntax and runtime errors, Load and Clear) and BasicDrawing example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. All four app tests passed on my Mac: drawing, loading a file, syntax errors (all listed, nothing run) and a runtime error (shapes before the error kept).
+
+**Commit:** Feature 1 part 4: app draws BOOSE programs (CanvasView, Run with syntax and runtime errors, Load and Clear) and BasicDrawing example programs
+
+---
