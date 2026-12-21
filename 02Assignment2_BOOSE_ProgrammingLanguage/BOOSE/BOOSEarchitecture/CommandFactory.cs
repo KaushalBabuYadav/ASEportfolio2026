@@ -40,6 +40,15 @@ namespace BOOSE.BOOSEarchitecture
                     return new MoveTo();
                 case "drawto":
                     return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
                 default:
                     return null;
             }

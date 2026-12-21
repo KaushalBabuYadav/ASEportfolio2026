@@ -3433,3 +3433,667 @@ namespace BOOSE.Tests
 **Commit:** Feature 1 part 2: moveto and drawto commands with pen position unit tests
 
 ---
+
+### Entry 20 – 2026-12-21 12:41 – Branch: `feature1-basic-drawing-commands`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: dotnet build with no warnings; dotnet test "total: 22, failed: 0, succeeded: 22"; grep count 20; dry run 7; git commit "Feature 1 part 2…" (7 files changed, 632 insertions); git push "1e718ee..c4618b7 feature1-basic-drawing-commands -> feature1-basic-drawing-commands"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit c4618b7: the 6 files are identical to its copies and the log has 20 "### Entry" headings. It re-read the BOOSE guide and cheat sheet for the syntax of circle, rect, pen and write, wrote part 3, built the library (0 warnings) and ran all 38 tests against its stand-in for MSTest (38 passed). It then changed two asserts to safer forms (an explicit cast instead of using the return value of Assert.IsInstanceOfType, and Assert.HasCount instead of comparing Count) and re-ran them.
+
+**AI response (full):**
+````
+Part 2 is on GitHub, and I've checked it read-only: commit `c4618b7`, with all 6 files identical to mine and 20 log headings.
+
+**Feature 1, part 3 of 4: `circle`, `rect`, `pen`/`pencolour` and `write`.** It's in `f1_part3.zip` (10 files).
+
+**The commands:**
+- **`Circle.cs`**: `circle r` draws an outline circle centred on the pen.
+- **`Rect.cs`**: `rect w,h` draws an outline rectangle with its top-left corner at the pen.
+- **`PenColour.cs`**: `pen r,g,b` changes the colour. **`pencolour r,g,b`** does the same thing, because the examples say `pen` and the brief says `pencolour`.
+- **`Write.cs`**: `write "text"` or `write 42` writes at the pen position. It keeps commas inside the text. Writing expressions like `write "£" + y` is part of Feature 2.
+- **`CommandFactory.cs`**: now makes all 7 command names.
+
+**Syntax errors and runtime errors work like Duncan's version:**
+- `pen 255,0` is a **syntax** error: "Invalid number of parameters in pen, should have 3…".
+- `pen 256,0,0` is a **runtime** error: "Runtime error on line 1 … Invalid colour…".
+- `circle 0` and `rect -5,10` are also runtime errors.
+
+**The tests (16 new, 38 in total):**
+- `CircleTests`, `RectTests`, `PenColourTests` and `WriteTests`.
+- `MultiLineProgramTests`, for the brief's "**Unit Test for a multiline program**". It runs both of Duncan's BasicDrawing example programs and checks every shape: its position, its size, and its colour. It also checks that a program with mistakes on lines 2, 3 and 5 reports all 3 errors and draws nothing.
+
+Here: 0 warnings, and **38 tests, all passed**.
+
+## On your Mac
+
+**1.** Download **`f1_part3.zip`** and **`log_entries_20.md`**, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f1_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings**, then **total: 38, failed: 0, succeeded: 38**.
+
+**2.** If that's what you see:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_20.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **21**.
+```
+git add --dry-run . | wc -l
+```
+It must print **11** (the 10 files plus the log).
+
+**3.** If both numbers are right:
+```
+git add .
+```
+```
+git commit -m "Feature 1 part 3: circle, rect, pen/pencolour and write commands with unit tests and multi-line program tests"
+```
+```
+git push
+```
+
+If anything is different, **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push. Part 4 is the last one: it makes the app actually draw.
+
+[Attached: f1_part3.zip containing the files below, and log_entries_20.md]
+
+--- BOOSE/Commands/Circle.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// circle r – draws an outline circle of radius r centred on the pen position.
+    /// </summary>
+    public class Circle : CommandOneParameter
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Circle()
+        {
+        }
+
+        /// <summary>
+        /// Works out the radius, then draws the circle on the canvas.
+        /// A radius of 0 or less is a run-time error (a CanvasException from the canvas).
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.Circle(param1, false);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Rect.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// rect w,h – draws an outline rectangle of width w and height h with its
+    /// top-left corner at the pen position.
+    /// </summary>
+    public class Rect : CommandTwoParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Rect()
+        {
+        }
+
+        /// <summary>
+        /// Works out the width and height, then draws the rectangle on the canvas.
+        /// A width or height of 0 or less is a run-time error.
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.Rect(param1, param2, false);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/PenColour.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// pen r,g,b (or pencolour r,g,b) – sets the colour for the drawing commands that follow.
+    /// The example programs use "pen" and the specification uses "pencolour", so the
+    /// <see cref="BOOSEarchitecture.CommandFactory"/> makes this command for both names.
+    /// </summary>
+    public class PenColour : CommandThreeParameters
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public PenColour()
+        {
+        }
+
+        /// <summary>
+        /// Works out red, green and blue, then sets the canvas pen colour.
+        /// A value outside 0-255 is a run-time error (a CanvasException from the canvas).
+        /// </summary>
+        public override void Execute()
+        {
+            base.Execute();
+            Canvas.SetColour(param1, param2, param3);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Write.cs ---
+```csharp
+using System.Globalization;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// write text – writes text at the pen position, in the pen colour.
+    /// Everything after the command word is one parameter, so commas are kept.
+    /// Text in double quotes is written without the quotes; a number is written as it is.
+    /// (Writing the result of expressions such as write "£" + y is added in Feature 2.)
+    /// </summary>
+    public class Write : CanvasCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Write()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole parameter list as one parameter instead of splitting it at the commas.
+        /// </summary>
+        /// <param name="ParameterList">The text after "write".</param>
+        /// <returns>1 if there is something to write, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList)
+                ? Array.Empty<string>()
+                : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks there is something to write.
+        /// </summary>
+        /// <param name="parameter">The parameter list as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is nothing after "write".</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            if (parameter.Length != 1)
+            {
+                throw new CommandException($"Invalid number of parameters in {Name}, should have something to write");
+            }
+        }
+
+        /// <summary>
+        /// Works out the text and writes it on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            Canvas.WriteText(EvaluateText(parameters[0]));
+        }
+
+        /// <summary>
+        /// Turns the parameter into the text to show: quoted text loses its quotes,
+        /// a number stays as it is, and anything else is worked out by the program
+        /// (in Feature 1 that is a variable name).
+        /// </summary>
+        /// <param name="text">The parameter as written in the program.</param>
+        /// <returns>The text to write.</returns>
+        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        protected virtual string EvaluateText(string text)
+        {
+            if (text.Length >= 2 && text.StartsWith('"') && text.EndsWith('"'))
+            {
+                return text.Substring(1, text.Length - 2);
+            }
+
+            if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
+            {
+                return text;
+            }
+
+            return Program.EvaluateExpression(text);
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CircleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Circle"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class CircleTests
+    {
+        /// <summary>
+        /// circle draws an outline circle centred on the pen position and does not move the pen.
+        /// </summary>
+        [TestMethod]
+        public void Circle_DrawsOutlineCircleAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150\ncircle 50");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 150, 50, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+        }
+
+        /// <summary>
+        /// circle with two parameters is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Circle_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10,20"));
+
+            Assert.Contains("circle", e.Message);
+            Assert.Contains("should have 1", e.Message);
+        }
+
+        /// <summary>
+        /// circle 0 passes the syntax check but is a run-time error that gives the line number.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ZeroRadius_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("moveto 10,10\ncircle 0"));
+
+            Assert.Contains("line 2", e.Message);
+            Assert.Contains("radius", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/RectTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Rect"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class RectTests
+    {
+        /// <summary>
+        /// rect draws an outline rectangle with its top-left corner at the pen position.
+        /// </summary>
+        [TestMethod]
+        public void Rect_DrawsOutlineRectangleFromPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 150,50\nrect 150,100");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, Colour.Black), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// rect with one parameter is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Rect_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("rect 150"));
+
+            Assert.Contains("rect", e.Message);
+            Assert.Contains("should have 2", e.Message);
+        }
+
+        /// <summary>
+        /// A negative width is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void Rect_NegativeWidth_IsRuntimeError()
+        {
+            Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("rect -5,10"));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/PenColourTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="PenColour"/> command (pen / pencolour).
+    /// </summary>
+    [TestClass]
+    public sealed class PenColourTests
+    {
+        /// <summary>
+        /// pen sets the colour used by the shapes drawn after it.
+        /// </summary>
+        [TestMethod]
+        public void Pen_SetsColourOfFollowingShapes()
+        {
+            Canvas canvas = TestHelper.Run("pen 255,0,0\ncircle 10");
+
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.PenColour);
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.Shapes[0].Colour);
+        }
+
+        /// <summary>
+        /// pencolour (the name in the specification) does the same as pen.
+        /// </summary>
+        [TestMethod]
+        public void PenColour_IsTheSameAsPen()
+        {
+            Canvas canvas = TestHelper.Run("pencolour 0,0,255");
+
+            Assert.AreEqual(new Colour(0, 0, 255), canvas.PenColour);
+        }
+
+        /// <summary>
+        /// pen with two parameters is a syntax error that says it needs 3, using the name typed.
+        /// </summary>
+        [TestMethod]
+        public void Pen_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("pen 255,0"));
+
+            Assert.Contains("pen,", e.Message);
+            Assert.Contains("should have 3", e.Message);
+        }
+
+        /// <summary>
+        /// A colour value over 255 is a run-time error (not a syntax error), as in Dr Mullier's version.
+        /// </summary>
+        [TestMethod]
+        public void Pen_ValueOver255_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("pen 256,0,0"));
+
+            Assert.Contains("line 1", e.Message);
+            Assert.Contains("colour", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/WriteTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Write"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class WriteTests
+    {
+        /// <summary>
+        /// write with quoted text writes the text, without the quotes and keeping commas, at the pen position.
+        /// </summary>
+        [TestMethod]
+        public void Write_QuotedText_WritesTextAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 20,30\npen 0,255,0\nwrite \"Hello, BOOSE\"");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new TextShape(20, 30, "Hello, BOOSE", new Colour(0, 255, 0)), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// write with a number writes the number.
+        /// </summary>
+        [TestMethod]
+        public void Write_Number_WritesTheNumber()
+        {
+            Canvas canvas = TestHelper.Run("write 42");
+
+            Assert.IsInstanceOfType<TextShape>(canvas.Shapes[0]);
+            Assert.AreEqual("42", ((TextShape)canvas.Shapes[0]).Text);
+        }
+
+        /// <summary>
+        /// write with nothing after it is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Write_Nothing_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("write"));
+
+            Assert.Contains("write", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MultiLineProgramTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for whole multi-line programs, using Dr Mullier's BasicDrawing example programs.
+    /// </summary>
+    [TestClass]
+    public sealed class MultiLineProgramTests
+    {
+        /// <summary>The example program 1BasicDrawing/1restrictedDrawing.boose.</summary>
+        private const string RestrictedDrawing =
+            "*demonstrate BOOSE working with no commands that violate restrictions\n" +
+            "moveto 100,100\n" +
+            "pen 0,255,0\n" +
+            "circle 50\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 50,100\n";
+
+        /// <summary>The example program 1BasicDrawing/1unrestrictedDrawing.boose.</summary>
+        private const string UnrestrictedDrawing =
+            "*to run this program you will need to replace several drawing methods and facilities.\n" +
+            "moveto 100,150\n" +
+            "pen 0,0,255\n" +
+            "circle 150\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 150,100\n" +
+            "moveto 150,200\n" +
+            "pen 0,0,255\n" +
+            "circle 150\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 150,100\n";
+
+        /// <summary>
+        /// The first example compiles to 6 commands and draws a green circle and a red rectangle,
+        /// leaving the pen at 150,50 in red.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedDrawingExample_DrawsGreenCircleAndRedRectangle()
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            new Parser(new CommandFactory(), program).ParseProgram(RestrictedDrawing);
+
+            program.Run();
+
+            Assert.HasCount(6, program);
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, new Colour(0, 255, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(150, 50, 50, 100, false, new Colour(255, 0, 0)), canvas.Shapes[1]);
+            Assert.AreEqual(150, canvas.Xpos);
+            Assert.AreEqual(50, canvas.Ypos);
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.PenColour);
+        }
+
+        /// <summary>
+        /// The second example draws two blue circles and two red rectangles, in program order.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedDrawingExample_DrawsTwoCirclesAndTwoRectangles()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedDrawing);
+
+            Assert.HasCount(4, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 150, 150, false, new Colour(0, 0, 255)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, new Colour(255, 0, 0)), canvas.Shapes[1]);
+            Assert.AreEqual(new CircleShape(150, 200, 150, false, new Colour(0, 0, 255)), canvas.Shapes[2]);
+            Assert.AreEqual(new RectShape(150, 50, 150, 100, false, new Colour(255, 0, 0)), canvas.Shapes[3]);
+        }
+
+        /// <summary>
+        /// A program with mistakes on several lines reports every syntax error with its line
+        /// number, and nothing is run.
+        /// </summary>
+        [TestMethod]
+        public void ProgramWithSeveralErrors_ReportsEveryLine()
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            ParserException e = Assert.ThrowsExactly<ParserException>(
+                () => parser.ParseProgram("moveto 100,100\npen 255,0\nxmoveto 10,10\ncircle 50\nrect 10"));
+
+            Assert.HasCount(3, parser.Errors);
+            Assert.Contains("Line 2", e.Message);
+            Assert.Contains("Line 3", e.Message);
+            Assert.Contains("Line 5", e.Message);
+            Assert.IsEmpty(canvas.Shapes);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Circle` extends `CommandOneParameter`, `Rect` extends `CommandTwoParameters` and `PenColour` extends `CommandThreeParameters`, so the parameter count and "whole number" checks (syntax errors) come from part 1. Each `Execute()` calls `base.Execute()` to work out the numbers, then one Canvas method: `Circle(r, false)`, `Rect(w, h, false)` or `SetColour(r, g, b)`. `false` means outline, as in Dr Mullier's screenshot.
+- Range checks (radius or size of 0 or less, colour outside 0–255) are done by the Canvas when the command runs, so they become run-time errors. `StoredProgram.Run()` turns the CanvasException into a StoredProgramException that names the line and the command.
+- The factory maps both "pen" and "pencolour" to `PenColour`, and stores the name that was typed in `Command.Name`, so the error for `pen 255,0` says "pen".
+- `Write` extends `CanvasCommand` directly, because its parameter is text, not numbers. It overrides `ProcessParameters()` so the whole text is one parameter (commas are kept). `EvaluateText()` removes the quotes from quoted text, keeps numbers as they are, and passes anything else to `Program.EvaluateExpression()`; that method will handle real expressions in Feature 2.
+- `MultiLineProgramTests` uses Dr Mullier's two BasicDrawing programs, copied exactly, and checks each shape with record equality (position, size, filled and colour). The third test checks that all syntax errors are reported together, with line numbers, and that nothing is drawn.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- At first the AI used `Assert.IsInstanceOfType<TextShape>(...).Text`, which only compiles if that method returns the object. The AI was not sure MSTest 4 does this, so it changed it to an explicit cast before giving me the code.
+- In Feature 1, `write hello` without quotes is accepted by the parser but fails at run time ("Cannot evaluate"), because a variable called hello might exist in Feature 2. This is a deliberate choice, but it means a typo is only found when the program runs.
+- `circle` and `rect` always draw outlines. ICanvas supports filled shapes, but BOOSE has no command for them, so there is no way to use that yet.
+- `tri` (ICanvas.Tri) is implemented in the Canvas but has no BOOSE command, because the specification does not ask for it.
+
+**Commit:** Feature 1 part 3: circle, rect, pen/pencolour and write commands with unit tests and multi-line program tests
+
+---
