@@ -49,5 +49,17 @@ namespace BOOSE.Tests
             Assert.Contains("line 2", e.Message);
             Assert.Contains("radius", e.Message);
         }
+
+        /// <summary>
+        /// The radius can be an expression; a real is cut down to its whole part.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ExpressionRadius_IsWorkedOut()
+        {
+            Canvas canvas = TestHelper.Run("circle 10 * 5\ncircle 7.9");
+
+            Assert.AreEqual(50, ((CircleShape)canvas.Shapes[0]).Radius);
+            Assert.AreEqual(7, ((CircleShape)canvas.Shapes[1]).Radius);
+        }
     }
 }

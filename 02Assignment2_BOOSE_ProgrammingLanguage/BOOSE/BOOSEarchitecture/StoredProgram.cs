@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using BOOSE.Commands;
 using BOOSE.Exceptions;
+using BOOSE.Expressions;
 using BOOSE.Interfaces;
 
 namespace BOOSE.BOOSEarchitecture
@@ -15,6 +16,7 @@ namespace BOOSE.BOOSEarchitecture
     {
         private readonly List<Command> commands = new List<Command>();
         private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+        private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
 
         /// <summary>
         /// Creates an empty program that draws on the given canvas.
@@ -73,19 +75,35 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Returns the value of a variable as a string.
+        /// Returns the variable (the Int, Real or array command that declared it) with this name.
         /// </summary>
         /// <param name="varName">Name of the variable.</param>
-        /// <returns>Its value, e.g. "42".</returns>
-        /// <exception cref="StoredProgramException">Thrown if the variable does not exist.</exception>
-        public virtual string GetVarValue(string varName)
+        /// <returns>The variable.</returns>
+        /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
+        public virtual Evaluation GetVariable(string varName)
         {
             if (!variables.TryGetValue(varName.Trim(), out Evaluation? variable))
+            {
+                throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return variable;
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string, e.g. "50" or "155.0".
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value as text.</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist, as IStoredProgram requires.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!VariableExists(varName))
             {
                 throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
             }
 
-            return Convert.ToString(variable.Value, CultureInfo.InvariantCulture) ?? string.Empty;
+            return GetVariable(varName).GetValue().ToString();
         }
 
         /// <summary>
@@ -99,26 +117,60 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Works out the value of an expression. In Feature 1 this handles a literal number
-        /// or a single variable name; full expressions are added in Feature 2.
+        /// Works out an expression and returns the result as text, e.g. "2 * radius" gives "100".
         /// </summary>
         /// <param name="Exp">The expression.</param>
-        /// <returns>The result as a string.</returns>
-        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        /// <returns>The result as text.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
         public virtual string EvaluateExpression(string Exp)
         {
-            string expression = Exp.Trim();
-            if (!IsExpression(expression))
+            return Evaluate(Exp).ToString();
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the typed result (int, real, text or true/false).
+        /// Each expression is parsed once and the tree is kept, so loops do not parse it again.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual BooseValue Evaluate(string expression)
+        {
+            return GetParsed(expression).Evaluate(name => GetVariable(name).GetValue());
+        }
+
+        /// <summary>
+        /// Checks an expression at compile time: it must be correctly written and every
+        /// variable it uses must already have been declared. Nothing is worked out.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        public virtual void ValidateExpression(string expression)
+        {
+            var names = new List<string>();
+            GetParsed(expression).CollectVariables(names);
+            foreach (string name in names)
             {
-                return expression;
+                if (!VariableExists(name))
+                {
+                    throw new VarException($"Variable \"{name}\" has not been declared");
+                }
+            }
+        }
+
+        private ExpressionNode GetParsed(string expression)
+        {
+            string key = (expression ?? string.Empty).Trim();
+            if (!parsedExpressions.TryGetValue(key, out ExpressionNode? node))
+            {
+                node = ExpressionParser.Parse(key);
+                parsedExpressions[key] = node;
             }
 
-            if (VariableExists(expression))
-            {
-                return GetVarValue(expression);
-            }
-
-            throw new StoredProgramException($"Cannot evaluate \"{expression}\"");
+            return node;
         }
 
         /// <summary>
@@ -155,10 +207,6 @@ namespace BOOSE.BOOSEarchitecture
                 {
                     command.Execute();
                 }
-                catch (StoredProgramException)
-                {
-                    throw;
-                }
                 catch (BOOSEException e)
                 {
                     throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
@@ -173,6 +221,7 @@ namespace BOOSE.BOOSEarchitecture
         {
             commands.Clear();
             variables.Clear();
+            parsedExpressions.Clear();
             PC = 0;
         }
 

@@ -49,6 +49,18 @@ namespace BOOSE.BOOSEarchitecture
                     return new PenColour();
                 case "write":
                     return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
                 default:
                     return null;
             }

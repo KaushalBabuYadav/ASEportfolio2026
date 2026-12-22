@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using BOOSE.Commands;
 using BOOSE.Exceptions;
 using BOOSE.Interfaces;
@@ -12,6 +13,11 @@ namespace BOOSE.BOOSEarchitecture
     /// </summary>
     public class Parser : IParser
     {
+        /// <summary>
+        /// Matches an assignment line such as "width = 2*radius": a name, then "=" (but not "==").
+        /// </summary>
+        private static readonly Regex AssignmentPattern = new Regex(@"^[A-Za-z_]\w*\s*=(?!=)", RegexOptions.Compiled);
+
         private readonly ICommandFactory factory;
         private readonly StoredProgram program;
         private readonly List<string> errors = new List<string>();
@@ -36,7 +42,8 @@ namespace BOOSE.BOOSEarchitecture
 
         /// <summary>
         /// Parses one line, e.g. "moveto 100,150": makes the command, sets it up and compiles it
-        /// (which adds it to the program).
+        /// (which adds it to the program). A line such as "width = 2*radius" is an assignment:
+        /// the factory is asked for the command "=" and given the whole line.
         /// </summary>
         /// <param name="Line">One line of a BOOSE program.</param>
         /// <returns>The new command.</returns>
@@ -51,9 +58,19 @@ namespace BOOSE.BOOSEarchitecture
                 throw new ParserException("Empty line: there is no command to parse");
             }
 
-            int split = line.IndexOfAny(new[] { ' ', '\t' });
-            string commandWord = split < 0 ? line : line.Substring(0, split);
-            string parameterList = split < 0 ? string.Empty : line.Substring(split + 1).Trim();
+            string commandWord;
+            string parameterList;
+            if (AssignmentPattern.IsMatch(line))
+            {
+                commandWord = "=";
+                parameterList = line;
+            }
+            else
+            {
+                int split = line.IndexOfAny(new[] { ' ', '\t' });
+                commandWord = split < 0 ? line : line.Substring(0, split);
+                parameterList = split < 0 ? string.Empty : line.Substring(split + 1).Trim();
+            }
 
             ICommand command = factory.MakeCommand(commandWord);
             if (command is Command c)

@@ -19,7 +19,7 @@ namespace BOOSE.Commands
         protected string parameterList = string.Empty;
 
         /// <summary>The parameters after splitting at the commas, e.g. { "100", "150" }.</summary>
-        protected string[] parameters = Array.Empty<string>();
+        protected string[] parameters = System.Array.Empty<string>();
 
         /// <summary>
         /// Blank constructor; commands are made by a <see cref="CommandFactory"/>.
@@ -56,7 +56,7 @@ namespace BOOSE.Commands
         public string[] Parameters
         {
             get => parameters;
-            set => parameters = value ?? Array.Empty<string>();
+            set => parameters = value ?? System.Array.Empty<string>();
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace BOOSE.Commands
         {
             if (string.IsNullOrWhiteSpace(ParameterList))
             {
-                parameters = Array.Empty<string>();
+                parameters = System.Array.Empty<string>();
             }
             else
             {
@@ -114,33 +114,32 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
-        /// Checks at compile time that a parameter can become a whole number.
-        /// In Feature 1 only literal numbers are allowed (variables come in Feature 2).
+        /// Checks at compile time that a parameter is a correctly written expression whose
+        /// variables have all been declared, e.g. "150", "radius" or "2 * radius".
         /// </summary>
-        /// <param name="parameter">One parameter, e.g. "150".</param>
-        /// <exception cref="CommandException">Thrown if the parameter is not a whole number.</exception>
+        /// <param name="parameter">One parameter.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
         protected virtual void CheckIntegerParameter(string parameter)
         {
-            if (!int.TryParse(parameter, out _))
+            if (string.IsNullOrWhiteSpace(parameter))
             {
-                throw new CommandException($"Invalid parameter \"{parameter}\" in {Name}: it must be a whole number");
+                throw new CommandException($"A parameter of {Name} is empty");
             }
+
+            Program.ValidateExpression(parameter);
         }
 
         /// <summary>
         /// Works out the whole-number value of a parameter when the command runs.
+        /// A real value is cut down to its whole part (7.9 becomes 7).
         /// </summary>
-        /// <param name="parameter">One parameter, e.g. "150".</param>
+        /// <param name="parameter">One parameter, e.g. "150" or "2 * radius".</param>
         /// <returns>Its value.</returns>
-        /// <exception cref="CommandException">Thrown if the value is not a whole number.</exception>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
         protected virtual int EvaluateInteger(string parameter)
         {
-            if (int.TryParse(parameter, out int value))
-            {
-                return value;
-            }
-
-            throw new CommandException($"Invalid parameter \"{parameter}\" in {Name}: it must be a whole number");
+            return Program.Evaluate(parameter).AsInt();
         }
 
         /// <summary>
