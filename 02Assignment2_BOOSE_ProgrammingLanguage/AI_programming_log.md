@@ -6742,3 +6742,895 @@ namespace BOOSE.Tests
 **Commit:** Feature 2 part 1: expression engine (tokenizer, parser, Interpreter pattern), ExpressionException, expressions in commands and write
 
 ---
+
+### Entry 35 – 2026-12-22 12:45 – Branch: `feature2-boose-variables`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet build with no warnings; dotnet test "total: 49, failed: 0, succeeded: 49"; grep count 35; dry run 13; git commit "Feature 2 part 1…" (13 files changed, 3071 insertions, 56 deletions); git push -u origin feature2-boose-variables "* [new branch]"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 33a3617: all 12 files identical to its copies and 35 log headings. It wrote part 2, built the library (0 warnings) and ran all tests against its stand-in for MSTest (64 passed).
+
+**AI response (full):**
+````
+Part 1 is on GitHub, and I've checked it read-only: commit `33a3617`, all 12 files identical to mine, and 35 log headings.
+
+**Feature 2, part 2 of 3: `int`, `real` and assignment** (`f2_part2.zip`, 8 files)
+- **`Int.cs`**: `int radius = 50` or `int width`, which starts at 0. A real value is cut down to a whole number, so 7.9 becomes 7.
+- **`Real.cs`**: `real pi = 3.14159` or `real more`, which starts at 0.0.
+- **`Assignment.cs`**: `width = 2*radius` gives a variable a new value. `count = count + 1` also works.
+- **`Evaluation.cs`**: shared code for declaring a variable. It checks the name, catches a name declared twice, and checks the expression. Then it adds the variable to the program **while compiling**, so later lines can use it.
+- **`Parser.cs`**: recognises a line like `width = 2*radius` as an assignment. It doesn't confuse it with `x == 5` or `peek x = nums 5`.
+- **`CommandFactory.cs`**: now makes `int`, `real` and `=`.
+
+**Tests: 15 new, 64 in total.**
+- **`IntRealTests`** (11 tests): variables in drawing commands and in `pen colour,0,0`, `count = count + 1`, 7.9 becoming 7, and reals showing `.0`. It also covers the errors:
+  - declaring a variable twice → syntax error on line 2
+  - using an undeclared variable → syntax error
+  - an invalid name like `2x` → syntax error
+  - text stored in an int → runtime error
+- **`VariableExampleTests`** (4 tests): runs Duncan's 4 int and real example programs, copied exactly. The results match his screenshots: a red circle and a green rectangle, then **155.0** and **174.044086** in blue.
+
+Here: 0 warnings, and **all 64 tests pass**.
+
+## On your Mac (you're still on `feature2-boose-variables`)
+
+**1.** Download `f2_part2.zip` and `log_entries_35.md`, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f2_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings**, then **total: 64, failed: 0, succeeded: 64**.
+
+**2.** If that's what you see:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_35.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It must print **36**.
+```
+git add --dry-run . | wc -l
+```
+It must print **9**.
+
+**3.** If both numbers are right:
+```
+git add .
+```
+```
+git commit -m "Feature 2 part 2: int, real and assignment commands with unit tests and the int/real example programs"
+```
+```
+git push
+```
+
+If anything is different, **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push.
+
+[Attached: f2_part2.zip containing the files below, and log_entries_35.md]
+
+--- BOOSE/Commands/Int.cs ---
+```csharp
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// int name or int name = expression – declares a whole-number variable, e.g. int radius = 50.
+    /// Without an expression the variable starts at 0. A real value is cut down to its whole part.
+    /// </summary>
+    public class Int : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Int()
+        {
+            Value = 0;
+        }
+
+        /// <summary>
+        /// Keeps everything after "int" as one parameter (the name and the optional expression).
+        /// </summary>
+        /// <param name="ParameterList">The text after "int".</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks the declaration and adds the variable to the program (see <see cref="Evaluation.DeclareVariable"/>).
+        /// </summary>
+        /// <param name="parameter">The declaration as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            DeclareVariable(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+
+        /// <summary>
+        /// Gives the variable its starting value: the expression's value, or 0.
+        /// </summary>
+        public override void Execute()
+        {
+            SetValue(Expression.Length == 0 ? BooseValue.FromInt(0) : Program.Evaluate(Expression));
+        }
+
+        /// <summary>
+        /// Stores a value as a whole number (7.9 becomes 7).
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the value is not a number.</exception>
+        public override void SetValue(BooseValue value)
+        {
+            Value = value.AsInt();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Real.cs ---
+```csharp
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// real name or real name = expression – declares a variable that can hold a number with
+    /// a decimal part, e.g. real pi = 3.14159. Without an expression the variable starts at 0.0.
+    /// </summary>
+    public class Real : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Real()
+        {
+            Value = 0.0;
+        }
+
+        /// <summary>
+        /// Keeps everything after "real" as one parameter (the name and the optional expression).
+        /// </summary>
+        /// <param name="ParameterList">The text after "real".</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks the declaration and adds the variable to the program (see <see cref="Evaluation.DeclareVariable"/>).
+        /// </summary>
+        /// <param name="parameter">The declaration as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            DeclareVariable(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+
+        /// <summary>
+        /// Gives the variable its starting value: the expression's value, or 0.0.
+        /// </summary>
+        public override void Execute()
+        {
+            SetValue(Expression.Length == 0 ? BooseValue.FromReal(0.0) : Program.Evaluate(Expression));
+        }
+
+        /// <summary>
+        /// Stores a value as a real (5 becomes 5.0).
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the value is not a number.</exception>
+        public override void SetValue(BooseValue value)
+        {
+            Value = value.AsReal();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Assignment.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// name = expression – gives a declared variable a new value, e.g. width = 2 * radius.
+    /// The <see cref="BOOSEarchitecture.Parser"/> recognises these lines and asks the
+    /// <see cref="BOOSEarchitecture.CommandFactory"/> for the command "=", passing the whole line.
+    /// </summary>
+    public class Assignment : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Assignment()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole line ("width = 2 * radius") as one parameter.
+        /// </summary>
+        /// <param name="ParameterList">The whole assignment line.</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Splits the line at the first "=", and checks that the variable has been declared
+        /// and that the expression is correctly written.
+        /// </summary>
+        /// <param name="parameter">The whole line as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is no "=" or nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the variable has not been declared.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            int equals = text.IndexOf('=');
+            if (equals < 0)
+            {
+                throw new CommandException("An assignment needs \"=\", e.g. width = 2 * radius");
+            }
+
+            string name = text.Substring(0, equals).Trim();
+            string expression = text.Substring(equals + 1).Trim();
+            if (expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the assignment to \"{name}\"");
+            }
+
+            if (!Program.VariableExists(name))
+            {
+                throw new VarException($"Variable \"{name}\" has not been declared");
+            }
+
+            Program.ValidateExpression(expression);
+            VarName = name;
+            Expression = expression;
+        }
+
+        /// <summary>
+        /// Works out the expression and stores it in the variable (which converts it to int or real).
+        /// </summary>
+        public override void Execute()
+        {
+            Program.GetVariable(VarName).SetValue(Program.Evaluate(Expression));
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Evaluation.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for commands that hold or change a variable (int, real, array and
+    /// "name = expression"). The variable's current value is kept in <see cref="Value"/>.
+    /// </summary>
+    public abstract class Evaluation : Command, IEvaluation
+    {
+        /// <summary>Name of the variable, e.g. "total".</summary>
+        public string VarName { get; set; } = string.Empty;
+
+        /// <summary>Current value of the variable (an int or a double).</summary>
+        public object Value { get; set; } = 0;
+
+        /// <summary>The expression after the "=", e.g. "total + 1".</summary>
+        public string Expression { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Returns the variable's value so it can be used in an expression.
+        /// </summary>
+        /// <returns>The value.</returns>
+        /// <exception cref="VarException">Thrown if this kind of variable cannot be used in an expression.</exception>
+        public virtual BooseValue GetValue()
+        {
+            return BooseValue.FromObject(Value);
+        }
+
+        /// <summary>
+        /// Stores a new value in the variable. Derived classes convert it to their own type.
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="VarException">Thrown if the value cannot be stored in this variable.</exception>
+        public virtual void SetValue(BooseValue value)
+        {
+            throw new VarException($"\"{VarName}\" cannot be given a value");
+        }
+
+        /// <summary>
+        /// Splits the text after "int" or "real" into a name and an optional expression
+        /// ("radius = 50" gives "radius" and "50"; "width" gives "width" and ""), checks them,
+        /// and adds this variable to the program at compile time so that later lines can use it.
+        /// The expression is checked first, so "int x = x + 1" is an error when x is new.
+        /// </summary>
+        /// <param name="declaration">The text after the command word.</param>
+        /// <exception cref="CommandException">Thrown if the name is missing or "=" has nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or is already declared.</exception>
+        protected void DeclareVariable(string declaration)
+        {
+            string text = (declaration ?? string.Empty).Trim();
+            int equals = text.IndexOf('=');
+            string name = (equals < 0 ? text : text.Substring(0, equals)).Trim();
+            string expression = equals < 0 ? string.Empty : text.Substring(equals + 1).Trim();
+
+            if (name.Length == 0)
+            {
+                throw new CommandException($"{Name} needs a variable name, e.g. {Name} total = 0");
+            }
+
+            CheckVariableName(name);
+            if (equals >= 0 && expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the declaration of \"{name}\"");
+            }
+
+            if (Program.VariableExists(name))
+            {
+                throw new VarException($"Variable \"{name}\" has already been declared");
+            }
+
+            if (expression.Length > 0)
+            {
+                Program.ValidateExpression(expression);
+            }
+
+            VarName = name;
+            Expression = expression;
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
+        /// Checks that a variable name is allowed: it starts with a letter or _ and then has
+        /// only letters, digits or _.
+        /// </summary>
+        /// <param name="name">The name to check.</param>
+        /// <exception cref="VarException">Thrown if the name is not allowed.</exception>
+        protected static void CheckVariableName(string name)
+        {
+            bool valid = name.Length > 0
+                && (char.IsLetter(name[0]) || name[0] == '_')
+                && name.All(c => char.IsLetterOrDigit(c) || c == '_');
+            if (!valid)
+            {
+                throw new VarException($"\"{name}\" is not a valid variable name");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/Parser.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Turns BOOSE program text into a <see cref="StoredProgram"/>. Each line is split into
+    /// a command word and a parameter list, the <see cref="ICommandFactory"/> makes the
+    /// command object, and the command's Compile() checks its parameters and adds it to
+    /// the program. Syntax errors from every line are collected, so the user sees them all at once.
+    /// </summary>
+    public class Parser : IParser
+    {
+        /// <summary>
+        /// Matches an assignment line such as "width = 2*radius": a name, then "=" (but not "==").
+        /// </summary>
+        private static readonly Regex AssignmentPattern = new Regex(@"^[A-Za-z_]\w*\s*=(?!=)", RegexOptions.Compiled);
+
+        private readonly ICommandFactory factory;
+        private readonly StoredProgram program;
+        private readonly List<string> errors = new List<string>();
+
+        /// <summary>
+        /// Creates a parser that uses the given factory and adds commands to the given program.
+        /// </summary>
+        /// <param name="Factory">The factory that makes command objects.</param>
+        /// <param name="Program">The program to add the commands to.</param>
+        /// <exception cref="ArgumentNullException">Thrown if either argument is null.</exception>
+        public Parser(ICommandFactory Factory, StoredProgram Program)
+        {
+            factory = Factory ?? throw new ArgumentNullException(nameof(Factory));
+            program = Program ?? throw new ArgumentNullException(nameof(Program));
+        }
+
+        /// <summary>The line being parsed (1 for the first line).</summary>
+        public int CurrentLine { get; private set; }
+
+        /// <summary>Syntax errors found by the last call to <see cref="ParseProgram"/>.</summary>
+        public IReadOnlyList<string> Errors => errors;
+
+        /// <summary>
+        /// Parses one line, e.g. "moveto 100,150": makes the command, sets it up and compiles it
+        /// (which adds it to the program). A line such as "width = 2*radius" is an assignment:
+        /// the factory is asked for the command "=" and given the whole line.
+        /// </summary>
+        /// <param name="Line">One line of a BOOSE program.</param>
+        /// <returns>The new command.</returns>
+        /// <exception cref="ParserException">Thrown if the line is empty.</exception>
+        /// <exception cref="FactoryException">Thrown if the command word is not a BOOSE command.</exception>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual ICommand ParseCommand(string Line)
+        {
+            string line = CleanLine(Line);
+            if (line.Length == 0)
+            {
+                throw new ParserException("Empty line: there is no command to parse");
+            }
+
+            string commandWord;
+            string parameterList;
+            if (AssignmentPattern.IsMatch(line))
+            {
+                commandWord = "=";
+                parameterList = line;
+            }
+            else
+            {
+                int split = line.IndexOfAny(new[] { ' ', '\t' });
+                commandWord = split < 0 ? line : line.Substring(0, split);
+                parameterList = split < 0 ? string.Empty : line.Substring(split + 1).Trim();
+            }
+
+            ICommand command = factory.MakeCommand(commandWord);
+            if (command is Command c)
+            {
+                c.LineNumber = CurrentLine;
+            }
+
+            command.Set(program, parameterList);
+            command.Compile();
+            return command;
+        }
+
+        /// <summary>
+        /// Parses a whole program, one line at a time. Blank lines and comment lines
+        /// (starting with *) are skipped.
+        /// </summary>
+        /// <param name="program">The program text, with lines separated by new lines.</param>
+        /// <exception cref="ParserException">Thrown after the last line if any line had a syntax error;
+        /// the message lists every error with its line number, one per line.</exception>
+        public virtual void ParseProgram(string program)
+        {
+            errors.Clear();
+            string[] lines = (program ?? string.Empty).Replace("\r\n", "\n").Split('\n');
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                CurrentLine = i + 1;
+                string line = CleanLine(lines[i]);
+                if (line.Length == 0 || line.StartsWith('*'))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    ParseCommand(line);
+                }
+                catch (BOOSEException e)
+                {
+                    errors.Add($"Line {CurrentLine}: {e.Message}");
+                }
+            }
+
+            if (errors.Count > 0)
+            {
+                throw new ParserException(string.Join("\n", errors));
+            }
+        }
+
+        /// <summary>
+        /// Removes spaces, tabs and the invisible byte-order mark that some files start with.
+        /// </summary>
+        /// <param name="line">The raw line.</param>
+        /// <returns>The cleaned line.</returns>
+        private static string CleanLine(string line)
+        {
+            return (line ?? string.Empty).Replace("\uFEFF", string.Empty).Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IntRealTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Int"/>, <see cref="Real"/> and <see cref="Assignment"/> commands.
+    /// </summary>
+    [TestClass]
+    public sealed class IntRealTests
+    {
+        /// <summary>
+        /// Runs a program and returns the text of the last thing written.
+        /// </summary>
+        /// <param name="program">The program.</param>
+        /// <returns>The text of the last TextShape.</returns>
+        private static string LastWritten(string program)
+        {
+            Canvas canvas = TestHelper.Run(program);
+            return ((TextShape)canvas.Shapes[canvas.Shapes.Count - 1]).Text;
+        }
+
+        /// <summary>
+        /// An int variable can be used as a drawing parameter.
+        /// </summary>
+        [TestMethod]
+        public void Int_DeclaredWithValue_CanBeUsedInCommands()
+        {
+            Canvas canvas = TestHelper.Run("int radius = 50\nmoveto 100,100\ncircle radius");
+
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, Colour.Black), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// An int without a value starts at 0, and an assignment changes it.
+        /// </summary>
+        [TestMethod]
+        public void Int_WithoutValue_StartsAtZero_AndAssignmentChangesIt()
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            new Parser(new CommandFactory(), program).ParseProgram("int width\nint radius = 50\nwidth = 2*radius");
+
+            program.Run();
+
+            Assert.AreEqual("100", program.GetVarValue("width"));
+            Assert.AreEqual("50", program.GetVarValue("radius"));
+        }
+
+        /// <summary>
+        /// The factory makes Int, Real and Assignment objects for "int", "real" and "=".
+        /// </summary>
+        [TestMethod]
+        public void Factory_MakesVariableCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Int>(factory.MakeCommand("int"));
+            Assert.IsInstanceOfType<Real>(factory.MakeCommand("real"));
+            Assert.IsInstanceOfType<Assignment>(factory.MakeCommand("="));
+        }
+
+        /// <summary>
+        /// An assignment can use the variable's own value: count = count + 1.
+        /// </summary>
+        [TestMethod]
+        public void Assignment_UsesOwnValue()
+        {
+            Assert.AreEqual("2", LastWritten("int count = 1\ncount = count + 1\nwrite count"));
+        }
+
+        /// <summary>
+        /// A real value stored in an int is cut down to its whole part.
+        /// </summary>
+        [TestMethod]
+        public void Int_RealValue_IsCutDown()
+        {
+            Assert.AreEqual("7", LastWritten("int x = 7.9\nwrite x"));
+        }
+
+        /// <summary>
+        /// Reals keep their decimal part and are written with a decimal point.
+        /// </summary>
+        [TestMethod]
+        public void Real_Values_WrittenWithDecimalPoint()
+        {
+            Assert.AreEqual("155.0", LastWritten("real length = 15.5\nreal width = 10.0\nwrite length * width"));
+            Assert.AreEqual("5.0", LastWritten("real r = 5\nwrite r"));
+            Assert.AreEqual("0.0", LastWritten("real another\nwrite another"));
+        }
+
+        /// <summary>
+        /// Variables can be used for colours: pen colour,0,0.
+        /// </summary>
+        [TestMethod]
+        public void Int_UsedInPen_SetsColour()
+        {
+            Canvas canvas = TestHelper.Run("int colour = 255\npen colour,0,0");
+
+            Assert.AreEqual(new Colour(255, 0, 0), canvas.PenColour);
+        }
+
+        /// <summary>
+        /// Declaring the same variable twice is a syntax error on the second line.
+        /// </summary>
+        [TestMethod]
+        public void Int_DeclaredTwice_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x\nreal x"));
+
+            Assert.Contains("Line 2", e.Message);
+            Assert.Contains("already been declared", e.Message);
+        }
+
+        /// <summary>
+        /// Assigning to, or using, a variable that has not been declared is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void UndeclaredVariables_AreSyntaxErrors()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("total = 5"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x = y + 1"));
+
+            Assert.Contains("total", e1.Message);
+            Assert.Contains("\"y\"", e2.Message);
+        }
+
+        /// <summary>
+        /// A variable name must start with a letter or _.
+        /// </summary>
+        [TestMethod]
+        public void Int_InvalidName_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int 2x = 5"));
+
+            Assert.Contains("not a valid variable name", e.Message);
+        }
+
+        /// <summary>
+        /// Giving an int a text value compiles but is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void Int_TextValue_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("int x = \"abc\""));
+
+            Assert.Contains("line 1", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/VariableExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 2Variables example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class VariableExampleTests
+    {
+        /// <summary>The example program 2Variables/1restrictedInts.boose.</summary>
+        private const string RestrictedInts =
+            "*use of variables that won't violate restrictions\r\n" +
+            "int radius = 50\r\n" +
+            "int width\r\n" +
+            "width = 2*radius\r\n" +
+            "int height = 100\r\n" +
+            "int colour = 255\r\n" +
+            "pen colour,0,0\r\n" +
+            "moveto 100, 100\r\n" +
+            "circle radius\r\n" +
+            "pen 0,colour,0\r\n" +
+            "rect width, height\r\n";
+
+        /// <summary>The example program 2Variables/1unrestrictedInts.boose.</summary>
+        private const string UnrestrictedInts =
+            "*use of variables that will violate restrictions, need to run replace int class to get this to run\r\n" +
+            "int radius = 50\r\n" +
+            "int width\r\n" +
+            "int number\r\n" +
+            "width = 2*radius\r\n" +
+            "int height = 100\r\n" +
+            "int red = 255\r\n" +
+            "int green = 128\r\n" +
+            "pen red,0,0\r\n" +
+            "moveto 100, 100\r\n" +
+            "circle radius\r\n" +
+            "rect width, height\r\n" +
+            "pen red,0,0\r\n" +
+            "moveto 150, 150\r\n" +
+            "circle radius\r\n" +
+            "\r\n";
+
+        /// <summary>The example program 2Variables/2restrictedReals.boose.</summary>
+        private const string RestrictedReals =
+            "*demonstrate use of real values with no restriction violations\r\n" +
+            "pen 0,0,255\r\n" +
+            "real length = 15.5\r\n" +
+            "real width = 10.0\r\n" +
+            "write length * width";
+
+        /// <summary>The example program 2Variables/2unrestrictedReals.boose.</summary>
+        private const string UnrestrictedReals =
+            "*demonstrate use of real values which violates restrictions. You will need to replace the Real class to get this working\r\n" +
+            "pen 0,0,255\r\n" +
+            "real length = 15.5\r\n" +
+            "real width = 10.0\r\n" +
+            "real pi = 3.14159\r\n" +
+            "real radius = 27.7\r\n" +
+            "real circ = 2 * pi * radius\r\n" +
+            "real another\r\n" +
+            "real more\r\n" +
+            "moveto 100,100\r\n" +
+            "write length * width\r\n" +
+            "moveto 100,125\r\n" +
+            "write circ";
+
+        /// <summary>
+        /// 1restrictedInts draws a red circle of radius 50 and a green 100 x 100 rectangle at 100,100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedInts_DrawsRedCircleAndGreenRectangle()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedInts);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, new Colour(255, 0, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(100, 100, 100, 100, false, new Colour(0, 255, 0)), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedInts draws two red circles and a red rectangle.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedInts_DrawsTwoCirclesAndARectangle()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedInts);
+            var red = new Colour(255, 0, 0);
+
+            Assert.HasCount(3, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(100, 100, 100, 100, false, red), canvas.Shapes[1]);
+            Assert.AreEqual(new CircleShape(150, 150, 50, false, red), canvas.Shapes[2]);
+        }
+
+        /// <summary>
+        /// 2restrictedReals writes 155.0 in blue.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedReals_Writes155Point0()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedReals);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new TextShape(0, 0, "155.0", new Colour(0, 0, 255)), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedReals writes 155.0 and 174.044086, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedReals_WritesLikeTheScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedReals);
+            var blue = new Colour(0, 0, 255);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new TextShape(100, 100, "155.0", blue), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(100, 125, "174.044086", blue), canvas.Shapes[1]);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Int` and `Real` extend `Evaluation` (as in Dr Mullier's class tree). They keep everything after the command word as one parameter, and `CheckParameters()` calls `DeclareVariable()`.
+- `DeclareVariable()` (in Evaluation) splits "radius = 50" at the first "=", checks the name with `CheckVariableName()`, rejects a name that already exists (VarException), checks the expression with `ValidateExpression()` before the variable exists (so `int x = x + 1` is an error), then calls `Program.AddVariable(this)`. Because this happens at compile time, the later lines that use the variable pass their own compile-time checks.
+- At run time, `Execute()` evaluates the expression (or uses 0 / 0.0) and calls `SetValue()`. `Int.SetValue()` uses `AsInt()` (cuts reals down to whole numbers) and `Real.SetValue()` uses `AsReal()`. Text or true/false cannot be converted, so that is a run-time error.
+- `Assignment` gets the whole line, splits it at the first "=", checks that the variable already exists and that the expression is valid. `Execute()` evaluates the expression and calls `SetValue()` on the variable, so the variable's own type decides how the value is stored.
+- `Parser` uses the regular expression `^[A-Za-z_]\w*\s*=(?!=)`: a name at the start of the line followed by "=" but not "==". Only then does it ask the factory for the command "=". `peek x = nums 5` does not match because "peek" is followed by a space and "x", not "=".
+- `VariableExampleTests` contains Dr Mullier's four int/real programs exactly, with their \r\n line endings, and checks every shape, colour and written value.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Variables are added to the program when the line is compiled, not when it runs. This makes undeclared variables a syntax error (as in Dr Mullier's video), but it means a variable can be used on a later line even if the declaring line would never run (for example inside an if in Feature 3). That is the same in many simple interpreters, but it is a limitation.
+- Re-running a declaration (for example inside a loop in Feature 3) resets the variable to its starting value, which is what the BOOSE examples expect but should be checked in Feature 3.
+- Variable names are not checked against command names, so `int circle` is allowed. It cannot cause a wrong result, because the command word is always the first word of the line, but it could be confusing.
+- The factory key "=" for assignments is not a word a user would type, which keeps the Factory pattern for every command, including assignments.
+
+**Commit:** Feature 2 part 2: int, real and assignment commands with unit tests and the int/real example programs
+
+---

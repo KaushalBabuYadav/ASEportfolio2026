@@ -49,6 +49,12 @@ namespace BOOSE.BOOSEarchitecture
                     return new PenColour();
                 case "write":
                     return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
                 default:
                     return null;
             }

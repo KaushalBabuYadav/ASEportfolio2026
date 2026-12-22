@@ -40,6 +40,48 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
+        /// Splits the text after "int" or "real" into a name and an optional expression
+        /// ("radius = 50" gives "radius" and "50"; "width" gives "width" and ""), checks them,
+        /// and adds this variable to the program at compile time so that later lines can use it.
+        /// The expression is checked first, so "int x = x + 1" is an error when x is new.
+        /// </summary>
+        /// <param name="declaration">The text after the command word.</param>
+        /// <exception cref="CommandException">Thrown if the name is missing or "=" has nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or is already declared.</exception>
+        protected void DeclareVariable(string declaration)
+        {
+            string text = (declaration ?? string.Empty).Trim();
+            int equals = text.IndexOf('=');
+            string name = (equals < 0 ? text : text.Substring(0, equals)).Trim();
+            string expression = equals < 0 ? string.Empty : text.Substring(equals + 1).Trim();
+
+            if (name.Length == 0)
+            {
+                throw new CommandException($"{Name} needs a variable name, e.g. {Name} total = 0");
+            }
+
+            CheckVariableName(name);
+            if (equals >= 0 && expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the declaration of \"{name}\"");
+            }
+
+            if (Program.VariableExists(name))
+            {
+                throw new VarException($"Variable \"{name}\" has already been declared");
+            }
+
+            if (expression.Length > 0)
+            {
+                Program.ValidateExpression(expression);
+            }
+
+            VarName = name;
+            Expression = expression;
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
         /// Checks that a variable name is allowed: it starts with a letter or _ and then has
         /// only letters, digits or _.
         /// </summary>
