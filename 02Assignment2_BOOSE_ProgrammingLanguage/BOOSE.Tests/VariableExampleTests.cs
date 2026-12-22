@@ -66,6 +66,35 @@ namespace BOOSE.Tests
             "moveto 100,125\r\n" +
             "write circ";
 
+
+        /// <summary>The example program 2Variables/3restrictedArrays.boose.</summary>
+        private const string RestrictedArrays =
+            "int x = 0\r\n" +
+            "real y\r\n" +
+            "array int nums 10\r\n" +
+            "poke nums 5 = 99\r\n" +
+            "peek x = nums 5\r\n" +
+            "circle x\r\n" +
+            "array real prices 10\r\n" +
+            "poke prices 5 = 99.99\r\n" +
+            "peek y = prices 5\r\n" +
+            "write \"£\"+y";
+
+        /// <summary>The example program 2Variables/3unrestrictedArrays.boose.</summary>
+        private const string UnrestrictedArrays =
+            "*unrestricted array example, you will need to replace the Array class to get this to run.\r\n" +
+            "int x\r\n" +
+            "real y\r\n" +
+            "array int nums 10\r\n" +
+            "array real prices 10\r\n" +
+            "array real logs 10\r\n" +
+            "poke nums 5 = 99\r\n" +
+            "peek x = nums 5\r\n" +
+            "circle x\r\n" +
+            "poke prices 5 = 99.99\r\n" +
+            "peek y = prices 5\r\n" +
+            "write \"£\"+y";
+
         /// <summary>
         /// 1restrictedInts draws a red circle of radius 50 and a green 100 x 100 rectangle at 100,100.
         /// </summary>
@@ -118,6 +147,31 @@ namespace BOOSE.Tests
             Assert.HasCount(2, canvas.Shapes);
             Assert.AreEqual(new TextShape(100, 100, "155.0", blue), canvas.Shapes[0]);
             Assert.AreEqual(new TextShape(100, 125, "174.044086", blue), canvas.Shapes[1]);
+        }
+        /// <summary>
+        /// 3restrictedArrays draws a circle of radius 99 (peeked from nums) and writes £99.99 (peeked from prices).
+        /// </summary>
+        [TestMethod]
+        public void RestrictedArrays_DrawsCircle99AndWritesPrice()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedArrays);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 99, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(0, 0, "£99.99", Colour.Black), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 3unrestrictedArrays (three arrays) draws the same circle and writes the same price.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedArrays_DrawsCircle99AndWritesPrice()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedArrays);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 99, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(0, 0, "£99.99", Colour.Black), canvas.Shapes[1]);
         }
     }
 }

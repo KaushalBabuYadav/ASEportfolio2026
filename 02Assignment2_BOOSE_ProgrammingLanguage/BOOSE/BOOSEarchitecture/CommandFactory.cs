@@ -55,6 +55,12 @@ namespace BOOSE.BOOSEarchitecture
                     return new Real();
                 case "=":
                     return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
                 default:
                     return null;
             }

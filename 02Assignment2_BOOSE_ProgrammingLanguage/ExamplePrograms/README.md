@@ -7,3 +7,4 @@ https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they 
 | Folder | Feature |
 |---|---|
 | `1BasicDrawing` | Feature 1 – basic drawing commands |
+| `2Variables` | Feature 2 – int, real and array variables |

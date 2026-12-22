@@ -7634,3 +7634,1406 @@ namespace BOOSE.Tests
 **Commit:** Feature 2 part 2: int, real and assignment commands with unit tests and the int/real example programs
 
 ---
+
+### Entry 36 – 2026-12-22 12:50 – Branch: `feature2-boose-variables`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet build with no warnings; dotnet test "total: 64, failed: 0, succeeded: 64"; grep count 36; dry run 9; git commit "Feature 2 part 2…" (9 files changed, 1421 insertions, 4 deletions); git push "33a3617..f56a0c7"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit f56a0c7: all 8 files identical to its copies and 36 log headings. It wrote the array commands. The first build failed with 7 errors "'Array' does not contain a definition for 'Empty'" because the new class BOOSE.Commands.Array hides .NET's System.Array inside the BOOSE.Commands namespace; the AI changed `Array.Empty` to `System.Array.Empty` in the 5 older files that used it, rebuilt (0 warnings), ran all tests against its stand-in for MSTest (76 passed), copied Dr Mullier's six 2Variables programs into ExamplePrograms/2Variables, and compiled the app code against its Avalonia stand-in.
+
+**AI response (full):**
+````
+Part 2 is on GitHub, and I've checked it read-only: commit `f56a0c7`, all 8 files identical to mine, and 36 log headings.
+
+**Feature 2, part 3 of 3: arrays** (`f2_part3.zip`, 18 files)
+
+**New commands:**
+- **`array int nums 10`** or **`array real prices 10`**: slots 0 to 9, all starting at 0.
+- **`poke nums 5 = 99`**: stores a value in a slot.
+- **`peek x = nums 5`**: copies a slot into a variable.
+- The index and the value can be expressions, e.g. `poke nums i + 1 = i * 10`. `Peek` and `Poke` extend `Array`, as in Duncan's class design.
+
+**How errors are reported:**
+- An index outside the array is a **runtime** error: "Index 10 is outside array "nums" (0 to 9)".
+- These are **syntax** errors, caught before the program runs:
+  - an array that hasn't been declared
+  - `poke` into something that isn't an array
+  - `peek` into a variable that hasn't been declared
+  - `array string …` (the type must be `int` or `real`)
+- Using an array directly in an expression gives the message "use peek".
+
+**Other changes:**
+- **One fix of my own:** .NET has its own class called `Array`, so in 5 files I wrote `System.Array.Empty` in full. That's why `Command.cs`, `Int.cs`, `Real.cs`, `Assignment.cs` and `Write.cs` are in the zip too. Only that one line changed in each.
+- **`ExamplePrograms/2Variables`:** Duncan's 6 Variables programs, unchanged, so the **Load...** button can open them.
+- **Tests:** 12 new (10 in `ArrayTests`, plus Duncan's 2 array examples), **76 in total**.
+
+Here: 0 warnings, and all 76 tests pass.
+
+## On your Mac
+
+**1.** Download `f2_part3.zip`, then run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f2_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 76, failed: 0, succeeded: 76**. 📸 Take a screenshot.
+
+**2.** Start the app:
+```
+dotnet run --project BOOSEApp
+```
+
+**3. Test A.** Click **Load...**, then **Desktop → ASEportfolio2026 → 02Assignment2_BOOSE_ProgrammingLanguage → ExamplePrograms → 2Variables**. Open **`2unrestrictedReals.boose`** and click **Run**.
+You should see **155.0** and **174.044086** in blue. 📸 Take a screenshot.
+
+**4. Test B.** Click **Load...** again. Open **`3restrictedArrays.boose`** (same folder) and click **Run**.
+You should see a **black circle at the top-left corner** (only a quarter shows) and **£99.99**. 📸 Take a screenshot.
+
+Send me the 3 screenshots. **Don't commit yet.**
+
+[Attached: f2_part3.zip containing the files below]
+
+--- BOOSE/Commands/Array.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// array int name size or array real name size – declares an array with a fixed number
+    /// of slots, numbered from 0, e.g. array int nums 10 has slots 0 to 9. Every slot starts at 0.
+    /// Slots are read with peek and written with poke (<see cref="Peek"/> and <see cref="Poke"/>
+    /// extend this class, as in Dr Mullier's class design).
+    /// </summary>
+    public class Array : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Array()
+        {
+        }
+
+        /// <summary>True for an array of reals, false for an array of ints.</summary>
+        public bool IsReal { get; private set; }
+
+        /// <summary>The size as written in the program, e.g. "10".</summary>
+        public string SizeExpression { get; private set; } = string.Empty;
+
+        /// <summary>
+        /// Keeps everything after the command word as one parameter.
+        /// </summary>
+        /// <param name="ParameterList">The text after the command word.</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks "int|real name size" and adds the array to the program at compile time.
+        /// </summary>
+        /// <param name="parameter">The text after "array" as one item.</param>
+        /// <exception cref="CommandException">Thrown if a part is missing or the type is not int or real.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or already declared.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string[] parts = (parameter.Length == 0 ? string.Empty : parameter[0])
+                .Split((char[]?)null, 3, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 3)
+            {
+                throw new CommandException($"{Name} needs a type, a name and a size, e.g. {Name} int nums 10");
+            }
+
+            string type = parts[0].ToLowerInvariant();
+            if (type != "int" && type != "real")
+            {
+                throw new CommandException($"The array type must be int or real, not \"{parts[0]}\"");
+            }
+
+            CheckVariableName(parts[1]);
+            if (Program.VariableExists(parts[1]))
+            {
+                throw new VarException($"Variable \"{parts[1]}\" has already been declared");
+            }
+
+            Program.ValidateExpression(parts[2]);
+
+            IsReal = type == "real";
+            VarName = parts[1];
+            SizeExpression = parts[2];
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
+        /// Creates the array with every slot set to 0.
+        /// </summary>
+        /// <exception cref="VarException">Thrown if the size is less than 1.</exception>
+        public override void Execute()
+        {
+            int size = EvaluateInteger(SizeExpression);
+            if (size < 1)
+            {
+                throw new VarException($"The size of array \"{VarName}\" must be at least 1, not {size}");
+            }
+
+            Value = IsReal ? new double[size] : (object)new int[size];
+        }
+
+        /// <summary>
+        /// An array cannot be used directly in an expression; peek must be used to read a slot.
+        /// </summary>
+        /// <returns>Never returns.</returns>
+        /// <exception cref="VarException">Always thrown.</exception>
+        public override BooseValue GetValue()
+        {
+            throw new VarException($"\"{VarName}\" is an array: use peek to read one of its slots");
+        }
+
+        /// <summary>
+        /// Reads one slot.
+        /// </summary>
+        /// <param name="index">The slot number, from 0.</param>
+        /// <returns>The value in the slot.</returns>
+        /// <exception cref="VarException">Thrown if the index is outside the array or the array has not been created.</exception>
+        public BooseValue GetElement(int index)
+        {
+            CheckIndex(index);
+            return Value is double[] reals ? BooseValue.FromReal(reals[index]) : BooseValue.FromInt(((int[])Value)[index]);
+        }
+
+        /// <summary>
+        /// Writes one slot. A real stored in an int array is cut down to its whole part.
+        /// </summary>
+        /// <param name="index">The slot number, from 0.</param>
+        /// <param name="value">The value to store.</param>
+        /// <exception cref="VarException">Thrown if the index is outside the array or the array has not been created.</exception>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
+        public void SetElement(int index, BooseValue value)
+        {
+            CheckIndex(index);
+            if (Value is double[] reals)
+            {
+                reals[index] = value.AsReal();
+            }
+            else
+            {
+                ((int[])Value)[index] = value.AsInt();
+            }
+        }
+
+        /// <summary>
+        /// Finds the array with the given name, for peek and poke.
+        /// </summary>
+        /// <param name="arrayName">The array's name.</param>
+        /// <returns>The array.</returns>
+        /// <exception cref="VarException">Thrown if there is no variable with that name or it is not an array.</exception>
+        protected Array FindArray(string arrayName)
+        {
+            if (Program.GetVariable(arrayName) is not Array array)
+            {
+                throw new VarException($"\"{arrayName}\" is not an array");
+            }
+
+            return array;
+        }
+
+        /// <summary>
+        /// Splits "nums 5" into the array name and the index expression, and checks both at compile time.
+        /// </summary>
+        /// <param name="text">The text, e.g. "nums i + 1".</param>
+        /// <returns>The array name and the index expression.</returns>
+        /// <exception cref="CommandException">Thrown if the index is missing.</exception>
+        /// <exception cref="VarException">Thrown if the array has not been declared or is not an array.</exception>
+        protected (string ArrayName, string Index) CheckArrayAndIndex(string text)
+        {
+            string[] parts = text.Trim().Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 2)
+            {
+                throw new CommandException($"{Name} needs an array name and an index, e.g. nums 5");
+            }
+
+            if (!Program.VariableExists(parts[0]))
+            {
+                throw new VarException($"Array \"{parts[0]}\" has not been declared");
+            }
+
+            FindArray(parts[0]);
+            Program.ValidateExpression(parts[1]);
+            return (parts[0], parts[1]);
+        }
+
+        private void CheckIndex(int index)
+        {
+            int length = Value switch
+            {
+                int[] ints => ints.Length,
+                double[] reals => reals.Length,
+                _ => throw new VarException($"Array \"{VarName}\" has not been created yet")
+            };
+
+            if (index < 0 || index >= length)
+            {
+                throw new VarException($"Index {index} is outside array \"{VarName}\" (0 to {length - 1})");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Poke.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// poke arrayName index = value – stores a value in one slot of an array,
+    /// e.g. poke nums 5 = 99. The index and the value can be expressions.
+    /// </summary>
+    public class Poke : Array
+    {
+        private string arrayName = string.Empty;
+        private string indexExpression = string.Empty;
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Poke()
+        {
+        }
+
+        /// <summary>
+        /// Checks "arrayName index = value": the array must have been declared, and the
+        /// index and value must be correctly written expressions.
+        /// </summary>
+        /// <param name="parameter">The text after "poke" as one item.</param>
+        /// <exception cref="CommandException">Thrown if "=" or a part is missing.</exception>
+        /// <exception cref="VarException">Thrown if the array has not been declared or is not an array.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            int equals = text.IndexOf('=');
+            if (equals < 0 || text.Substring(equals + 1).Trim().Length == 0)
+            {
+                throw new CommandException($"{Name} needs \"array index = value\", e.g. {Name} nums 5 = 99");
+            }
+
+            (arrayName, indexExpression) = CheckArrayAndIndex(text.Substring(0, equals));
+            Expression = text.Substring(equals + 1).Trim();
+            Program.ValidateExpression(Expression);
+        }
+
+        /// <summary>
+        /// Works out the index and the value and stores the value in that slot.
+        /// </summary>
+        public override void Execute()
+        {
+            FindArray(arrayName).SetElement(EvaluateInteger(indexExpression), Program.Evaluate(Expression));
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Peek.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// peek variable = arrayName index – copies one slot of an array into a variable,
+    /// e.g. peek x = nums 5. The index can be an expression.
+    /// </summary>
+    public class Peek : Array
+    {
+        private string arrayName = string.Empty;
+        private string indexExpression = string.Empty;
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Peek()
+        {
+        }
+
+        /// <summary>
+        /// Checks "variable = arrayName index": the variable and the array must have been
+        /// declared, and the index must be a correctly written expression.
+        /// </summary>
+        /// <param name="parameter">The text after "peek" as one item.</param>
+        /// <exception cref="CommandException">Thrown if "=" or a part is missing.</exception>
+        /// <exception cref="VarException">Thrown if the variable or array has not been declared, or the variable is an array.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            int equals = text.IndexOf('=');
+            if (equals < 0)
+            {
+                throw new CommandException($"{Name} needs \"variable = array index\", e.g. {Name} x = nums 5");
+            }
+
+            string target = text.Substring(0, equals).Trim();
+            if (!Program.VariableExists(target))
+            {
+                throw new VarException($"Variable \"{target}\" has not been declared");
+            }
+
+            if (Program.GetVariable(target) is Array)
+            {
+                throw new VarException($"\"{target}\" is an array: peek needs an int or real variable to copy into");
+            }
+
+            (arrayName, indexExpression) = CheckArrayAndIndex(text.Substring(equals + 1));
+            VarName = target;
+        }
+
+        /// <summary>
+        /// Works out the index and copies that slot into the variable.
+        /// </summary>
+        public override void Execute()
+        {
+            Program.GetVariable(VarName).SetValue(FindArray(arrayName).GetElement(EvaluateInteger(indexExpression)));
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Command.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Abstract base class for all BOOSE commands (the Command design pattern: each line
+    /// of a program becomes an object that the <see cref="StoredProgram"/> can execute later).
+    /// It stores the command's parameter list, splits it into separate parameters,
+    /// checks them when the program is compiled, and adds itself to the program.
+    /// </summary>
+    public abstract class Command : ICommand
+    {
+        /// <summary>The program this command belongs to.</summary>
+        protected StoredProgram? program;
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        protected string parameterList = string.Empty;
+
+        /// <summary>The parameters after splitting at the commas, e.g. { "100", "150" }.</summary>
+        protected string[] parameters = System.Array.Empty<string>();
+
+        /// <summary>
+        /// Blank constructor; commands are made by a <see cref="CommandFactory"/>.
+        /// </summary>
+        protected Command()
+        {
+            Name = GetType().Name.ToLowerInvariant();
+        }
+
+        /// <summary>
+        /// The command word used in the program, e.g. "moveto" or "pen".
+        /// Set by the <see cref="CommandFactory"/>.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Line number of this command in the program text (1 for the first line).
+        /// Set by the <see cref="Parser"/> and used in error messages.
+        /// </summary>
+        public int LineNumber { get; set; }
+
+        /// <summary>The program this command belongs to.</summary>
+        /// <exception cref="CommandException">Thrown if Set() has not been called yet.</exception>
+        public StoredProgram Program
+        {
+            get => program ?? throw new CommandException($"{Name} has not been added to a program");
+            set => program = value;
+        }
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        public string ParameterList => parameterList;
+
+        /// <summary>The parameters after splitting at the commas.</summary>
+        public string[] Parameters
+        {
+            get => parameters;
+            set => parameters = value ?? System.Array.Empty<string>();
+        }
+
+        /// <summary>
+        /// Connects the command to its program and stores its parameter list.
+        /// </summary>
+        /// <param name="Program">The program this command belongs to.</param>
+        /// <param name="Params">The text after the command word, e.g. "100,150".</param>
+        public virtual void Set(StoredProgram Program, string Params)
+        {
+            program = Program;
+            parameterList = (Params ?? string.Empty).Trim();
+        }
+
+        /// <summary>
+        /// Splits the parameter list, checks the parameters (a syntax check, so errors are
+        /// found before the program runs) and adds this command to its program.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual void Compile()
+        {
+            ProcessParameters(parameterList);
+            CheckParameters(parameters);
+            Program.Add(this);
+        }
+
+        /// <summary>
+        /// Carries out the command. Derived commands override this to do their job.
+        /// </summary>
+        public abstract void Execute();
+
+        /// <summary>
+        /// Checks the parameters and throws a <see cref="CommandException"/> if they are wrong.
+        /// </summary>
+        /// <param name="parameter">The parameters after splitting.</param>
+        public abstract void CheckParameters(string[] parameter);
+
+        /// <summary>
+        /// Splits a comma-separated parameter list into separate, trimmed parameters
+        /// and stores them in <see cref="Parameters"/>. An empty list gives no parameters.
+        /// </summary>
+        /// <param name="ParameterList">The raw parameter list, e.g. "100, 150".</param>
+        /// <returns>The number of parameters.</returns>
+        public virtual int ProcessParameters(string ParameterList)
+        {
+            if (string.IsNullOrWhiteSpace(ParameterList))
+            {
+                parameters = System.Array.Empty<string>();
+            }
+            else
+            {
+                parameters = ParameterList.Split(',').Select(p => p.Trim()).ToArray();
+            }
+
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks at compile time that a parameter is a correctly written expression whose
+        /// variables have all been declared, e.g. "150", "radius" or "2 * radius".
+        /// </summary>
+        /// <param name="parameter">One parameter.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        protected virtual void CheckIntegerParameter(string parameter)
+        {
+            if (string.IsNullOrWhiteSpace(parameter))
+            {
+                throw new CommandException($"A parameter of {Name} is empty");
+            }
+
+            Program.ValidateExpression(parameter);
+        }
+
+        /// <summary>
+        /// Works out the whole-number value of a parameter when the command runs.
+        /// A real value is cut down to its whole part (7.9 becomes 7).
+        /// </summary>
+        /// <param name="parameter">One parameter, e.g. "150" or "2 * radius".</param>
+        /// <returns>Its value.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
+        protected virtual int EvaluateInteger(string parameter)
+        {
+            return Program.Evaluate(parameter).AsInt();
+        }
+
+        /// <summary>
+        /// The command as it would appear in a program, e.g. "moveto 100,150".
+        /// </summary>
+        /// <returns>The command word and its parameter list.</returns>
+        public override string ToString()
+        {
+            return $"{Name} {parameterList}".Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Int.cs ---
+```csharp
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// int name or int name = expression – declares a whole-number variable, e.g. int radius = 50.
+    /// Without an expression the variable starts at 0. A real value is cut down to its whole part.
+    /// </summary>
+    public class Int : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Int()
+        {
+            Value = 0;
+        }
+
+        /// <summary>
+        /// Keeps everything after "int" as one parameter (the name and the optional expression).
+        /// </summary>
+        /// <param name="ParameterList">The text after "int".</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks the declaration and adds the variable to the program (see <see cref="Evaluation.DeclareVariable"/>).
+        /// </summary>
+        /// <param name="parameter">The declaration as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            DeclareVariable(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+
+        /// <summary>
+        /// Gives the variable its starting value: the expression's value, or 0.
+        /// </summary>
+        public override void Execute()
+        {
+            SetValue(Expression.Length == 0 ? BooseValue.FromInt(0) : Program.Evaluate(Expression));
+        }
+
+        /// <summary>
+        /// Stores a value as a whole number (7.9 becomes 7).
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the value is not a number.</exception>
+        public override void SetValue(BooseValue value)
+        {
+            Value = value.AsInt();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Real.cs ---
+```csharp
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// real name or real name = expression – declares a variable that can hold a number with
+    /// a decimal part, e.g. real pi = 3.14159. Without an expression the variable starts at 0.0.
+    /// </summary>
+    public class Real : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Real()
+        {
+            Value = 0.0;
+        }
+
+        /// <summary>
+        /// Keeps everything after "real" as one parameter (the name and the optional expression).
+        /// </summary>
+        /// <param name="ParameterList">The text after "real".</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks the declaration and adds the variable to the program (see <see cref="Evaluation.DeclareVariable"/>).
+        /// </summary>
+        /// <param name="parameter">The declaration as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            DeclareVariable(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+
+        /// <summary>
+        /// Gives the variable its starting value: the expression's value, or 0.0.
+        /// </summary>
+        public override void Execute()
+        {
+            SetValue(Expression.Length == 0 ? BooseValue.FromReal(0.0) : Program.Evaluate(Expression));
+        }
+
+        /// <summary>
+        /// Stores a value as a real (5 becomes 5.0).
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the value is not a number.</exception>
+        public override void SetValue(BooseValue value)
+        {
+            Value = value.AsReal();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Assignment.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// name = expression – gives a declared variable a new value, e.g. width = 2 * radius.
+    /// The <see cref="BOOSEarchitecture.Parser"/> recognises these lines and asks the
+    /// <see cref="BOOSEarchitecture.CommandFactory"/> for the command "=", passing the whole line.
+    /// </summary>
+    public class Assignment : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Assignment()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole line ("width = 2 * radius") as one parameter.
+        /// </summary>
+        /// <param name="ParameterList">The whole assignment line.</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Splits the line at the first "=", and checks that the variable has been declared
+        /// and that the expression is correctly written.
+        /// </summary>
+        /// <param name="parameter">The whole line as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is no "=" or nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the variable has not been declared.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            int equals = text.IndexOf('=');
+            if (equals < 0)
+            {
+                throw new CommandException("An assignment needs \"=\", e.g. width = 2 * radius");
+            }
+
+            string name = text.Substring(0, equals).Trim();
+            string expression = text.Substring(equals + 1).Trim();
+            if (expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the assignment to \"{name}\"");
+            }
+
+            if (!Program.VariableExists(name))
+            {
+                throw new VarException($"Variable \"{name}\" has not been declared");
+            }
+
+            Program.ValidateExpression(expression);
+            VarName = name;
+            Expression = expression;
+        }
+
+        /// <summary>
+        /// Works out the expression and stores it in the variable (which converts it to int or real).
+        /// </summary>
+        public override void Execute()
+        {
+            Program.GetVariable(VarName).SetValue(Program.Evaluate(Expression));
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Write.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// write expression – writes the result of an expression at the pen position, in the pen colour,
+    /// e.g. write 42, write "Hello", write length * width, write "£" + y.
+    /// Everything after the command word is one expression, so commas inside text are kept.
+    /// </summary>
+    public class Write : CanvasCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Write()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole parameter list as one parameter instead of splitting it at the commas.
+        /// </summary>
+        /// <param name="ParameterList">The text after "write".</param>
+        /// <returns>1 if there is something to write, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList)
+                ? System.Array.Empty<string>()
+                : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks there is something to write and that it is a correctly written expression
+        /// whose variables have been declared.
+        /// </summary>
+        /// <param name="parameter">The parameter list as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is nothing after "write".</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            if (parameter.Length != 1)
+            {
+                throw new CommandException($"Invalid number of parameters in {Name}, should have something to write");
+            }
+
+            Program.ValidateExpression(parameter[0]);
+        }
+
+        /// <summary>
+        /// Works out the text and writes it on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            Canvas.WriteText(EvaluateText(parameters[0]));
+        }
+
+        /// <summary>
+        /// Works out the expression and returns it as text (reals always show a decimal point).
+        /// </summary>
+        /// <param name="text">The expression as written in the program.</param>
+        /// <returns>The text to write.</returns>
+        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        protected virtual string EvaluateText(string text)
+        {
+            return Program.EvaluateExpression(text);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ArrayTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="BOOSE.Commands.Array"/>, <see cref="Poke"/> and <see cref="Peek"/> commands.
+    /// </summary>
+    [TestClass]
+    public sealed class ArrayTests
+    {
+        /// <summary>
+        /// Runs a program and returns the text of the last thing written.
+        /// </summary>
+        /// <param name="program">The program.</param>
+        /// <returns>The text of the last TextShape.</returns>
+        private static string LastWritten(string program)
+        {
+            Canvas canvas = TestHelper.Run(program);
+            return ((TextShape)canvas.Shapes[canvas.Shapes.Count - 1]).Text;
+        }
+
+        /// <summary>
+        /// A value poked into an int array can be peeked back out.
+        /// </summary>
+        [TestMethod]
+        public void IntArray_PokeThenPeek_GivesTheValue()
+        {
+            Assert.AreEqual("99", LastWritten("int x\narray int nums 10\npoke nums 5 = 99\npeek x = nums 5\nwrite x"));
+        }
+
+        /// <summary>
+        /// Real arrays keep the decimal part: "£" + y gives £99.99, as in Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void RealArray_PokeThenPeek_KeepsDecimals()
+        {
+            Assert.AreEqual("£99.99", LastWritten("real y\narray real prices 10\npoke prices 5 = 99.99\npeek y = prices 5\nwrite \"£\"+y"));
+        }
+
+        /// <summary>
+        /// Every slot starts at 0.
+        /// </summary>
+        [TestMethod]
+        public void NewArray_SlotsStartAtZero()
+        {
+            Assert.AreEqual("0", LastWritten("int x = 7\narray int nums 3\npeek x = nums 2\nwrite x"));
+        }
+
+        /// <summary>
+        /// The index and the value can be expressions.
+        /// </summary>
+        [TestMethod]
+        public void IndexAndValue_CanBeExpressions()
+        {
+            Assert.AreEqual("20", LastWritten("int i = 2\nint x\narray int nums 5\npoke nums i + 1 = i * 10\npeek x = nums 3\nwrite x"));
+        }
+
+        /// <summary>
+        /// A real stored in an int array is cut down to its whole part.
+        /// </summary>
+        [TestMethod]
+        public void IntArray_RealValue_IsCutDown()
+        {
+            Assert.AreEqual("7", LastWritten("int x\narray int nums 2\npoke nums 0 = 7.9\npeek x = nums 0\nwrite x"));
+        }
+
+        /// <summary>
+        /// The factory makes Array, Poke and Peek objects.
+        /// </summary>
+        [TestMethod]
+        public void Factory_MakesArrayCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<BOOSE.Commands.Array>(factory.MakeCommand("array"));
+            Assert.IsInstanceOfType<Poke>(factory.MakeCommand("poke"));
+            Assert.IsInstanceOfType<Peek>(factory.MakeCommand("peek"));
+        }
+
+        /// <summary>
+        /// An index outside the array is a run-time error that names the line and the range.
+        /// </summary>
+        [TestMethod]
+        public void IndexOutsideArray_IsRuntimeError()
+        {
+            StoredProgramException e1 = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("array int nums 10\npoke nums 10 = 1"));
+            StoredProgramException e2 = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("int x\narray int nums 10\npeek x = nums -1"));
+
+            Assert.Contains("line 2", e1.Message);
+            Assert.Contains("0 to 9", e1.Message);
+            Assert.Contains("line 3", e2.Message);
+        }
+
+        /// <summary>
+        /// An array size of 0 is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void ArraySizeZero_IsRuntimeError()
+        {
+            Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("array int nums 0"));
+        }
+
+        /// <summary>
+        /// Using an array that has not been declared, poking into an int, peeking into an
+        /// undeclared variable and an unknown array type are all syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void WrongArrayCommands_AreSyntaxErrors()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run(
+                "poke nums 5 = 99\nint x\npoke x 1 = 5\npeek total = nums 1\narray string words 10"));
+
+            Assert.HasCount(4, e.Message.Split('\n'));
+            Assert.Contains("Line 1: Array \"nums\" has not been declared", e.Message);
+            Assert.Contains("Line 3: \"x\" is not an array", e.Message);
+            Assert.Contains("Line 4: Variable \"total\" has not been declared", e.Message);
+            Assert.Contains("Line 5: The array type must be int or real", e.Message);
+        }
+
+        /// <summary>
+        /// An array cannot be used directly in an expression (peek must be used), which is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void ArrayInExpression_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("array int nums 3\nwrite nums"));
+
+            Assert.Contains("use peek", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/VariableExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 2Variables example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class VariableExampleTests
+    {
+        /// <summary>The example program 2Variables/1restrictedInts.boose.</summary>
+        private const string RestrictedInts =
+            "*use of variables that won't violate restrictions\r\n" +
+            "int radius = 50\r\n" +
+            "int width\r\n" +
+            "width = 2*radius\r\n" +
+            "int height = 100\r\n" +
+            "int colour = 255\r\n" +
+            "pen colour,0,0\r\n" +
+            "moveto 100, 100\r\n" +
+            "circle radius\r\n" +
+            "pen 0,colour,0\r\n" +
+            "rect width, height\r\n";
+
+        /// <summary>The example program 2Variables/1unrestrictedInts.boose.</summary>
+        private const string UnrestrictedInts =
+            "*use of variables that will violate restrictions, need to run replace int class to get this to run\r\n" +
+            "int radius = 50\r\n" +
+            "int width\r\n" +
+            "int number\r\n" +
+            "width = 2*radius\r\n" +
+            "int height = 100\r\n" +
+            "int red = 255\r\n" +
+            "int green = 128\r\n" +
+            "pen red,0,0\r\n" +
+            "moveto 100, 100\r\n" +
+            "circle radius\r\n" +
+            "rect width, height\r\n" +
+            "pen red,0,0\r\n" +
+            "moveto 150, 150\r\n" +
+            "circle radius\r\n" +
+            "\r\n";
+
+        /// <summary>The example program 2Variables/2restrictedReals.boose.</summary>
+        private const string RestrictedReals =
+            "*demonstrate use of real values with no restriction violations\r\n" +
+            "pen 0,0,255\r\n" +
+            "real length = 15.5\r\n" +
+            "real width = 10.0\r\n" +
+            "write length * width";
+
+        /// <summary>The example program 2Variables/2unrestrictedReals.boose.</summary>
+        private const string UnrestrictedReals =
+            "*demonstrate use of real values which violates restrictions. You will need to replace the Real class to get this working\r\n" +
+            "pen 0,0,255\r\n" +
+            "real length = 15.5\r\n" +
+            "real width = 10.0\r\n" +
+            "real pi = 3.14159\r\n" +
+            "real radius = 27.7\r\n" +
+            "real circ = 2 * pi * radius\r\n" +
+            "real another\r\n" +
+            "real more\r\n" +
+            "moveto 100,100\r\n" +
+            "write length * width\r\n" +
+            "moveto 100,125\r\n" +
+            "write circ";
+
+
+        /// <summary>The example program 2Variables/3restrictedArrays.boose.</summary>
+        private const string RestrictedArrays =
+            "int x = 0\r\n" +
+            "real y\r\n" +
+            "array int nums 10\r\n" +
+            "poke nums 5 = 99\r\n" +
+            "peek x = nums 5\r\n" +
+            "circle x\r\n" +
+            "array real prices 10\r\n" +
+            "poke prices 5 = 99.99\r\n" +
+            "peek y = prices 5\r\n" +
+            "write \"£\"+y";
+
+        /// <summary>The example program 2Variables/3unrestrictedArrays.boose.</summary>
+        private const string UnrestrictedArrays =
+            "*unrestricted array example, you will need to replace the Array class to get this to run.\r\n" +
+            "int x\r\n" +
+            "real y\r\n" +
+            "array int nums 10\r\n" +
+            "array real prices 10\r\n" +
+            "array real logs 10\r\n" +
+            "poke nums 5 = 99\r\n" +
+            "peek x = nums 5\r\n" +
+            "circle x\r\n" +
+            "poke prices 5 = 99.99\r\n" +
+            "peek y = prices 5\r\n" +
+            "write \"£\"+y";
+
+        /// <summary>
+        /// 1restrictedInts draws a red circle of radius 50 and a green 100 x 100 rectangle at 100,100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedInts_DrawsRedCircleAndGreenRectangle()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedInts);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, new Colour(255, 0, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(100, 100, 100, 100, false, new Colour(0, 255, 0)), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedInts draws two red circles and a red rectangle.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedInts_DrawsTwoCirclesAndARectangle()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedInts);
+            var red = new Colour(255, 0, 0);
+
+            Assert.HasCount(3, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 100, 50, false, red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(100, 100, 100, 100, false, red), canvas.Shapes[1]);
+            Assert.AreEqual(new CircleShape(150, 150, 50, false, red), canvas.Shapes[2]);
+        }
+
+        /// <summary>
+        /// 2restrictedReals writes 155.0 in blue.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedReals_Writes155Point0()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedReals);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new TextShape(0, 0, "155.0", new Colour(0, 0, 255)), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedReals writes 155.0 and 174.044086, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedReals_WritesLikeTheScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedReals);
+            var blue = new Colour(0, 0, 255);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new TextShape(100, 100, "155.0", blue), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(100, 125, "174.044086", blue), canvas.Shapes[1]);
+        }
+        /// <summary>
+        /// 3restrictedArrays draws a circle of radius 99 (peeked from nums) and writes £99.99 (peeked from prices).
+        /// </summary>
+        [TestMethod]
+        public void RestrictedArrays_DrawsCircle99AndWritesPrice()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedArrays);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 99, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(0, 0, "£99.99", Colour.Black), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 3unrestrictedArrays (three arrays) draws the same circle and writes the same price.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedArrays_DrawsCircle99AndWritesPrice()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedArrays);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 99, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(0, 0, "£99.99", Colour.Black), canvas.Shapes[1]);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+| `2Variables` | Feature 2 – int, real and array variables |
+```
+
+--- ExamplePrograms/2Variables/1restrictedInts.boose ---
+```text
+*use of variables that won't violate restrictions
+int radius = 50
+int width
+width = 2*radius
+int height = 100
+int colour = 255
+pen colour,0,0
+moveto 100, 100
+circle radius
+pen 0,colour,0
+rect width, height
+```
+
+--- ExamplePrograms/2Variables/1unrestrictedInts.boose ---
+```text
+*use of variables that will violate restrictions, need to run replace int class to get this to run
+int radius = 50
+int width
+int number
+width = 2*radius
+int height = 100
+int red = 255
+int green = 128
+pen red,0,0
+moveto 100, 100
+circle radius
+rect width, height
+pen red,0,0
+moveto 150, 150
+circle radius
+```
+
+--- ExamplePrograms/2Variables/2restrictedReals.boose ---
+```text
+*demonstrate use of real values with no restriction violations
+pen 0,0,255
+real length = 15.5
+real width = 10.0
+write length * width
+```
+
+--- ExamplePrograms/2Variables/2unrestrictedReals.boose ---
+```text
+*demonstrate use of real values which violates restrictions. You will need to replace the Real class to get this working
+pen 0,0,255
+real length = 15.5
+real width = 10.0
+real pi = 3.14159
+real radius = 27.7
+real circ = 2 * pi * radius
+real another
+real more
+moveto 100,100
+write length * width
+moveto 100,125
+write circ
+```
+
+--- ExamplePrograms/2Variables/3restrictedArrays.boose ---
+```text
+int x = 0
+real y
+array int nums 10
+poke nums 5 = 99
+peek x = nums 5
+circle x
+array real prices 10
+poke prices 5 = 99.99
+peek y = prices 5
+write "£"+y
+```
+
+--- ExamplePrograms/2Variables/3unrestrictedArrays.boose ---
+```text
+*unrestricted array example, you will need to replace the Array class to get this to run.
+int x
+real y
+array int nums 10
+array real prices 10
+array real logs 10
+poke nums 5 = 99
+peek x = nums 5
+circle x
+poke prices 5 = 99.99
+peek y = prices 5
+write "£"+y
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Array` extends `Evaluation`. `CheckParameters()` splits "int nums 10" into a type, a name and a size expression (the size can be an expression, so it takes everything after the name), checks the type is int or real, checks the name and that it is new, validates the size, and adds the array to the program at compile time like int and real. `Execute()` evaluates the size (at least 1) and creates an `int[]` or `double[]`, so every slot starts at 0.
+- `GetElement()` and `SetElement()` check the index first (`CheckIndex()`), and convert the value to the array's type (`AsInt()` cuts reals down, `AsReal()`). `GetValue()` always throws a VarException, so an array name used directly in an expression gives the message "use peek".
+- `Poke` and `Peek` extend `Array` (as in Dr Mullier's class tree) and reuse `FindArray()` and `CheckArrayAndIndex()`. `Poke` splits "nums 5 = 99" at "=" into the array and index on the left and the value on the right. `Peek` splits "x = nums 5" into the target variable on the left and the array and index on the right; the target must be an int or real, not another array. At run time, `Poke` evaluates the index and value and calls `SetElement()`; `Peek` calls `GetElement()` and passes the result to the target's `SetValue()`.
+- `WrongArrayCommands_AreSyntaxErrors` puts four mistakes in one program and checks that all four are reported with the right line numbers, which also tests that the parser carries on after an error.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Calling the class `Array` follows Dr Mullier's design but clashes with .NET's `System.Array`. The AI only found this when the build failed, and fixing it changed five files that had nothing to do with arrays. Naming it `ArrayCommand` would have avoided this, but would not match the design in the BOOSE documentation.
+- Peek and Poke extend Array even though they are not arrays themselves (they never call `DeclareVariable()`), which is inheritance for code reuse rather than an "is a" relationship. It matches Dr Mullier's class tree, but composition (using a helper) would be cleaner.
+- An array used in an expression is only found at run time, not at compile time, because `ValidateExpression()` only checks that the name exists.
+
+**Commit:** Feature 2 part 3 (see Entry 39).
+
+---
+
+### Entry 37 – 2026-12-22 12:55 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the BOOSE app just after starting, with the start-up program in the box and the window title greyed out; nothing loaded yet]
+
+**AI response (full):**
+````
+The app has opened, but nothing is loaded yet: the box still shows the start-up program. The window title is also grey, which on a Mac means the window isn't active. A file window may already be open behind it.
+
+**Test A:**
+1. Click once anywhere on the BOOSE window to bring it to the front.
+2. Click **Load...**. A file window opens. If you don't see it, press **Cmd + Tab** to find it.
+3. In the file window, click **Desktop** on the left. Then double-click these folders, one at a time:
+   **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **2Variables**
+4. Click **`2unrestrictedReals.boose`** once, then click **Open**.
+5. The program box should now start with `*demonstrate use of real values...`. Click **Run**.
+
+You should see **155.0** and **174.044086** in blue. 📸 Take a screenshot.
+
+Also send me the screenshot of the terminal showing **`dotnet test`** (total: 76).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI noticed from the grey title bar that the window was not active.
+
+---
+
+### Entry 38 – 2026-12-22 12:57 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 2unrestrictedReals.boose loaded and run – "155.0" and "174.044086" in blue; message "Program ran successfully: 12 commands, 2 shapes drawn."]
+
+**AI response (full):**
+````
+Test A passed. It shows **155.0** and **174.044086** in blue, the same numbers as Duncan's screenshot, and the message reads "Program ran successfully: 12 commands, 2 shapes drawn."
+
+**Test B:**
+1. Click **Load...**. The file window should open in the same **2Variables** folder.
+2. Click **`3restrictedArrays.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see a **black quarter-circle in the top-left corner** and **£99.99** written in the top-left. 📸 Take a screenshot.
+
+After that, please also send the terminal screenshot showing **`dotnet test`** (total: 76). You can scroll up in the terminal to find it.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues: the values match Dr Mullier's 2unrestrictedReals.png exactly.
+
+---
+
+### Entry 39 – 2026-12-22 12:58 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 3restrictedArrays.boose loaded and run – a black quarter-circle of radius 99 in the top-left corner and "£99.99" in the top-left; message "Program ran successfully: 10 commands, 2 shapes drawn."]
+
+**AI response (full):**
+````
+Test B passed too. The app drew the quarter-circle (radius 99, taken from the array with `peek`) and wrote **£99.99** in the top-left. The message says "10 commands, 2 shapes drawn". Both match Duncan's screenshot.
+
+Now I'll write the log entries for part 3 and these tests (Entries 36–39).
+
+[Attached: log_entries_36_39.md]
+
+The rest of this reply gave me the commit steps for part 3: close the app, run `dotnet test` again and check total 76, add log_entries_36_39.md and check there are 40 headings, check with `git add --dry-run . | wc -l` that 19 files will be committed, then commit "Feature 2 part 3: arrays (array, poke, peek) with unit tests and the 2Variables example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. Both app tests show that arrays, peek, poke, reals and text joined with + work in the real app, not only in the unit tests. The circle is black because our default pen colour is black; in Dr Mullier's 3unrestrictedArrays.png it is red, so his default pen colour seems to be different.
+
+**Commit:** Feature 2 part 3: arrays (array, poke, peek) with unit tests and the 2Variables example programs
+
+---

@@ -23,7 +23,7 @@ namespace BOOSE.Commands
         /// <returns>1 if there is any text, otherwise 0.</returns>
         public override int ProcessParameters(string ParameterList)
         {
-            parameters = string.IsNullOrWhiteSpace(ParameterList) ? Array.Empty<string>() : new[] { ParameterList.Trim() };
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
             return parameters.Length;
         }
 

@@ -24,7 +24,7 @@ namespace BOOSE.Commands
         public override int ProcessParameters(string ParameterList)
         {
             parameters = string.IsNullOrWhiteSpace(ParameterList)
-                ? Array.Empty<string>()
+                ? System.Array.Empty<string>()
                 : new[] { ParameterList.Trim() };
             return parameters.Length;
         }

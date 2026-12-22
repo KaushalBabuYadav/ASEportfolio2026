@@ -19,7 +19,7 @@ namespace BOOSE.Commands
         protected string parameterList = string.Empty;
 
         /// <summary>The parameters after splitting at the commas, e.g. { "100", "150" }.</summary>
-        protected string[] parameters = Array.Empty<string>();
+        protected string[] parameters = System.Array.Empty<string>();
 
         /// <summary>
         /// Blank constructor; commands are made by a <see cref="CommandFactory"/>.
@@ -56,7 +56,7 @@ namespace BOOSE.Commands
         public string[] Parameters
         {
             get => parameters;
-            set => parameters = value ?? Array.Empty<string>();
+            set => parameters = value ?? System.Array.Empty<string>();
         }
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace BOOSE.Commands
         {
             if (string.IsNullOrWhiteSpace(ParameterList))
             {
-                parameters = Array.Empty<string>();
+                parameters = System.Array.Empty<string>();
             }
             else
             {
