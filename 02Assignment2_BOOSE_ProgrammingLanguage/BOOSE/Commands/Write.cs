@@ -1,13 +1,11 @@
-using System.Globalization;
 using BOOSE.Exceptions;
 
 namespace BOOSE.Commands
 {
     /// <summary>
-    /// write text – writes text at the pen position, in the pen colour.
-    /// Everything after the command word is one parameter, so commas are kept.
-    /// Text in double quotes is written without the quotes; a number is written as it is.
-    /// (Writing the result of expressions such as write "£" + y is added in Feature 2.)
+    /// write expression – writes the result of an expression at the pen position, in the pen colour,
+    /// e.g. write 42, write "Hello", write length * width, write "£" + y.
+    /// Everything after the command word is one expression, so commas inside text are kept.
     /// </summary>
     public class Write : CanvasCommand
     {
@@ -32,7 +30,8 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
-        /// Checks there is something to write.
+        /// Checks there is something to write and that it is a correctly written expression
+        /// whose variables have been declared.
         /// </summary>
         /// <param name="parameter">The parameter list as one item.</param>
         /// <exception cref="CommandException">Thrown if there is nothing after "write".</exception>
@@ -42,6 +41,8 @@ namespace BOOSE.Commands
             {
                 throw new CommandException($"Invalid number of parameters in {Name}, should have something to write");
             }
+
+            Program.ValidateExpression(parameter[0]);
         }
 
         /// <summary>
@@ -53,25 +54,13 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
-        /// Turns the parameter into the text to show: quoted text loses its quotes,
-        /// a number stays as it is, and anything else is worked out by the program
-        /// (in Feature 1 that is a variable name).
+        /// Works out the expression and returns it as text (reals always show a decimal point).
         /// </summary>
-        /// <param name="text">The parameter as written in the program.</param>
+        /// <param name="text">The expression as written in the program.</param>
         /// <returns>The text to write.</returns>
         /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
         protected virtual string EvaluateText(string text)
         {
-            if (text.Length >= 2 && text.StartsWith('"') && text.EndsWith('"'))
-            {
-                return text.Substring(1, text.Length - 2);
-            }
-
-            if (double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
-            {
-                return text;
-            }
-
             return Program.EvaluateExpression(text);
         }
     }

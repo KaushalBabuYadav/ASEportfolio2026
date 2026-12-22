@@ -45,5 +45,42 @@ namespace BOOSE.Tests
 
             Assert.Contains("write", e.Message);
         }
+
+        /// <summary>
+        /// write works out expressions: arithmetic, reals with a decimal point, and text joined with +.
+        /// </summary>
+        [TestMethod]
+        public void Write_Expressions_WritesTheResult()
+        {
+            Canvas canvas = TestHelper.Run("write 2 + 3 * 4\nwrite 15.5 * 10.0\nwrite \"£\" + 99.99");
+
+            Assert.HasCount(3, canvas.Shapes);
+            Assert.AreEqual("14", ((TextShape)canvas.Shapes[0]).Text);
+            Assert.AreEqual("155.0", ((TextShape)canvas.Shapes[1]).Text);
+            Assert.AreEqual("£99.99", ((TextShape)canvas.Shapes[2]).Text);
+        }
+
+        /// <summary>
+        /// write with a name that is not a declared variable is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Write_UndeclaredVariable_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("write total"));
+
+            Assert.Contains("total", e.Message);
+            Assert.Contains("not been declared", e.Message);
+        }
+
+        /// <summary>
+        /// write 10 / 0 compiles but is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void Write_DivisionByZero_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("write 10 / 0"));
+
+            Assert.Contains("line 1", e.Message);
+        }
     }
 }

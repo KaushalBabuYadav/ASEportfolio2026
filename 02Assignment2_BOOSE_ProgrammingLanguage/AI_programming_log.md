@@ -4775,3 +4775,1970 @@ The rest of this reply gave me the commit steps for part 4: close the app, add l
 **Commit:** Feature 1 part 4: app draws BOOSE programs (CanvasView, Run with syntax and runtime errors, Load and Clear) and BasicDrawing example programs
 
 ---
+
+### Entry 28 – 2026-12-21 13:03 – Branch: `feature1-basic-drawing-commands (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: grep count 28; dry run 6; git commit "Feature 1 part 4…" (6 files changed, 971 insertions, 37 deletions); git push "22ad954..9e16f62"]
+**AI actions:** The AI fetched my repo (read-only) and checked commit 9e16f62: the 5 files are identical to its copies, the log has 28 headings, and the branch is 4 commits ahead of main.
+
+**AI response (full):**
+````
+Part 4 is on GitHub. I checked it read-only:
+- **Commit:** `9e16f62`, with all 5 files identical to mine.
+- **AI log:** 28 headings.
+- **Branch:** `feature1-basic-drawing-commands` now has 4 commits on top of main (50 files in total).
+
+**Now the pull request for Feature 1.** Please stop at step 7 and send me a screenshot. In Component 1 the two message boxes got swapped every time, so I want to check them before you merge.
+
+1. Open this page in your browser:
+   **https://github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature1-basic-drawing-commands**
+2. At the top it should say **base: main ← compare: feature1-basic-drawing-commands**, with a green "**Able to merge**" message.
+3. Click the green **Create pull request** button.
+4. In the **Title** box, delete what's there and type:
+   ```
+   Feature 1 Basic Drawing Commands
+   ```
+5. In the big **Description** box, paste this:
+   ```
+   Feature 1: BOOSE basic drawing commands.
+   - Part 1: BOOSE interfaces and exceptions, core engine (Command, StoredProgram, Parser, CommandFactory, Canvas)
+   - Part 2: moveto, drawto + pen position unit tests
+   - Part 3: circle, rect, pen/pencolour, write + multi-line program tests
+   - Part 4: app draws programs, shows syntax and runtime errors, Load and Clear, BasicDrawing examples
+   38 unit tests pass. Both BasicDrawing example programs run.
+   ```
+6. Click **Create pull request** (the green button under the boxes).
+7. On the next page, click the green **Merge pull request** button. **Two boxes appear. STOP here: don't click "Confirm merge" yet.**
+
+📸 Send me a screenshot of those two boxes. I'll tell you exactly what goes in each one.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked the commit on GitHub before starting the pull request.
+
+---
+
+### Entry 29 – 2026-12-21 13:05 – Branch: `feature1-basic-drawing-commands (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: GitHub "Comparing changes" – base: main ← compare: feature1-basic-drawing-commands, "Able to merge", 4 commits, 50 files changed]
+
+**AI response (full):**
+````
+This page is correct:
+- **Branches:** base main ← compare feature1-basic-drawing-commands.
+- **Able to merge:** yes.
+- **Content:** 4 commits, 50 files changed.
+
+Now:
+
+1. Click the green **Create pull request** button (on the right).
+2. A form opens. In the **Title** box at the top, delete what's there and type:
+   ```
+   Feature 1 Basic Drawing Commands
+   ```
+3. Click in the big box below it (**Add a description**) and paste this:
+   ```
+   Feature 1: BOOSE basic drawing commands.
+   - Part 1: BOOSE interfaces and exceptions, core engine (Command, StoredProgram, Parser, CommandFactory, Canvas)
+   - Part 2: moveto, drawto + pen position unit tests
+   - Part 3: circle, rect, pen/pencolour, write + multi-line program tests
+   - Part 4: app draws programs, shows syntax and runtime errors, Load and Clear, BasicDrawing examples
+   38 unit tests pass. Both BasicDrawing example programs run.
+   ```
+4. 📸 Take a screenshot **before** clicking the green **Create pull request** button under the boxes, so I can check the title.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 30 – 2026-12-21 13:05 – Branch: `feature1-basic-drawing-commands (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: "Open a pull request" form with the title "Feature 1 Basic Drawing Commands" and the description filled in]
+
+**AI response (full):**
+````
+The title and the description are both correct.
+
+1. Click the green **Create pull request** button at the bottom right. Click the main part of the button, not the small arrow ▾ next to it.
+2. The pull request page opens. Scroll down until you see the green **Merge pull request** button, and click it.
+3. Two boxes appear: a short one at the top and a bigger one below it.
+
+**STOP there. Don't click "Confirm merge" yet.** 📸 Send me a screenshot of the two boxes.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The warning about the small arrow matters, because it can change the pull request into a draft.
+
+---
+
+### Entry 31 – 2026-12-21 13:06 – Branch: `feature1-basic-drawing-commands (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #5 merge form – Commit message "Merge pull request #5 from KaushalBabuYadav/feature1-basic-drawing-commands", Extended description "Feature 1 Basic Drawing Commands"]
+
+**AI response (full):**
+````
+Pull request **#5** is open. These are the same two boxes as in Component 1. The top box is the one that becomes the merge message, so it needs your feature name. Swap them:
+
+1. Click in the top box (**Commit message**), select everything (**Cmd + A**), and type:
+   ```
+   Feature 1 Basic Drawing Commands
+   ```
+2. Click in the big box (**Extended description**), select everything (**Cmd + A**), and type:
+   ```
+   Merge pull request #5 from KaushalBabuYadav/feature1-basic-drawing-commands
+   ```
+3. Check the boxes again:
+   - The top box should say **Feature 1 Basic Drawing Commands**.
+   - The big box should say **Merge pull request #5 from…**
+4. Click **Confirm merge**.
+
+The page should turn purple and say **Merged**. 📸 Send me a screenshot, and I'll check `main` on GitHub.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** Useful: the same box order caused problems in all four Component 1 merges, and checking it before confirming means the merge commit on main has the feature title.
+
+---
+
+### Entry 32 – 2026-12-21 13:08 – Branch: `main (no code)`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #5 "Merged" – KaushalBabuYadav merged commit 46a6736 into main; "Pull request successfully merged and closed" with a Delete branch button]
+**AI actions:** The AI fetched my repo (read-only): main = 46a6736 "Feature 1 Basic Drawing Commands" with the body "Merge pull request #5 from KaushalBabuYadav/feature1-basic-drawing-commands", and `git diff origin/main origin/feature1-basic-drawing-commands` is empty.
+
+**AI response (full):**
+````
+**Feature 1 is finished and merged.** I've checked `main` on GitHub, read-only:
+- **Merge commit:** `46a6736`. Its message is **"Feature 1 Basic Drawing Commands"**, with "Merge pull request #5 from KaushalBabuYadav/feature1-basic-drawing-commands" underneath, so the boxes were the right way round this time.
+- **Contents:** `main` now contains exactly what was on the feature branch.
+
+**Don't click "Delete branch".** We kept every branch in Component 1, and the branches show your history.
+
+**Where you are now:**
+
+| Part | Status |
+|---|---|
+| Step 0: setup | ✅ |
+| **Feature 1: drawing commands** | ✅ merged (PR #5), 38 tests |
+| Feature 2: variables (`int`, `real`, expressions, `write "£" + y`, arrays) | next |
+| Feature 3: `if`, `while`, `for` | |
+| Feature 4: methods | |
+| Feature 5: extra feature | |
+| Docs website, README, demo, hand-in | |
+
+The log entries for the pull request steps (Entries 28–32) will go into the first Feature 2 commit.
+
+You've done a lot today. Do you want to start **Feature 2** now, or take a break? Just say **"start feature 2"** when you're ready. Everything is saved in the handover note in your ASE project.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked the merge commit message and that main has exactly the same files as the feature branch.
+
+---
+
+### Entry 33 – 2026-12-21 13:09 – Branch: `main (no code)`
+
+**Prompt:**
+```
+I NEED BREAK!
+```
+
+
+**AI response (full):**
+````
+That's a good point to stop. Everything is saved:
+- **GitHub:** Feature 1 is merged into `main` (commit `46a6736`), and every branch is kept.
+- **Your project:** the handover note in your ASE project says exactly where we stopped and what comes next.
+- **Your Mac:** there's nothing left to commit, so you can close VS Code and the BOOSE app.
+
+When you're back, just say **"start feature 2"**. I'll check GitHub first, then we'll begin with variables (`int`, `real`, expressions and `write "£" + y`).
+
+You have two weeks until the 5 January deadline, and Feature 1 is already done.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 34 – 2026-12-22 12:36 – Branch: `feature2-boose-variables`
+
+**Prompt:**
+```
+start feature 2
+```
+
+**AI actions:** The AI checked my repo (read-only; main still at 46a6736) and its own workspace, chose the branch name feature2-boose-variables because Component 1 already has feature2-visualising-star-chart, and read Dr Mullier's six 2Variables example programs, his three screenshots (1unrestrictedInts.png, 2unrestrictedReals.png, 3unrestrictedArrays.png) and the variables, arrays and expressions sections of the BOOSE guide. It wrote the expression engine, connected it to StoredProgram, Command and Write, built the library (0 warnings) and ran all tests against its stand-in for MSTest. One Feature 1 test failed (see the critique), it fixed its code, and then 49 of 49 passed.
+
+**AI response (full):**
+````
+Everything is as we left it: `main` is at `46a6736`, and my workspace still has all the files. Component 1 already used names like `feature2-...`, so the new branch will be called `feature2-boose-variables`.
+
+I've read all 6 of Duncan's Variables examples and his 3 screenshots. They show exactly what's needed:
+- **Ints:** `int radius = 50`, `int width`, `width = 2*radius`, `pen colour,0,0`, `circle radius`.
+- **Reals:** `write length * width` shows **155.0**, and `2 * pi * radius` shows **174.044086**. So reals always show a decimal point.
+- **Arrays:** `array int nums 10`, `poke nums 5 = 99`, `peek x = nums 5`, then `write "£"+y` shows **£99.99**.
+
+**Feature 2 in 3 parts:**
+1. **The expression engine** (this part). It works out things like `2 * pi * radius` and `"£" + y`.
+2. `int`, `real`, and assignment (`width = 2*radius`).
+3. Arrays (`array`, `poke`, `peek`), plus Duncan's 6 Variables examples.
+
+**Part 1** (`f2_part1.zip`, 12 files)
+- **New folder `BOOSE/Expressions`:**
+  - The **tokenizer** splits `2*pi*radius` into pieces.
+  - The **parser** builds a tree that gets the order right (`*` before `+`, brackets first).
+  - The **tree nodes** work out the answer. This is the **Interpreter design pattern**, a third pattern for the marks.
+  - **`BooseValue`** holds the result (int, real, text or true/false). It also formats reals like Duncan's: `155.0`, `174.044086`.
+- **New exception `ExpressionException`**, added under Duncan's `StoredProgramException`. He said in the video that we can add to his exception classes.
+- **`StoredProgram`:**
+  - `EvaluateExpression` now really works out expressions, and each expression is only parsed once.
+  - `ValidateExpression` checks, before running, that every variable used has been declared. That makes an undeclared variable a **syntax error**.
+- **`Command` and `Write`:** every number parameter, and `write`, now accepts an expression. For example, `circle 10 * 5` and `write "£" + 99.99` work.
+- **Tests:** 11 new (`ExpressionTests` plus additions to `WriteTests` and `CircleTests`), 49 in total.
+
+**I caught one mistake of mine before sending.** I had changed a missing variable to throw `VarException`, and one of the Feature 1 tests failed. Duncan's `IStoredProgram` says `GetVarValue` must throw a **StoredProgramException**, so I fixed my code to follow his interface. The test stays as it was.
+
+Here the build has 0 warnings and **49 tests pass**.
+
+## On your Mac
+
+**1.** Make the new branch from `main`. Run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+git checkout main
+```
+```
+git pull
+```
+```
+git checkout -b feature2-boose-variables
+```
+
+**2.** Download `f2_part1.zip` and `log_entries_28_34.md`, then run:
+```
+unzip -o ~/Downloads/f2_part1.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 49, failed: 0, succeeded: 49**.
+
+**3.** If that's what you see:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+cat ~/Downloads/log_entries_28_34.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+This must print **35**.
+```
+git add --dry-run . | wc -l
+```
+This must print **13**: the 12 files plus the log.
+
+**4.** If both numbers are right:
+```
+git add .
+```
+```
+git commit -m "Feature 2 part 1: expression engine (tokenizer, parser, Interpreter pattern), ExpressionException, expressions in commands and write"
+```
+```
+git push -u origin feature2-boose-variables
+```
+
+If anything is different, **stop** and send me a screenshot. Otherwise, send a screenshot of the test summary and the push.
+
+[Attached: f2_part1.zip containing the files below, and log_entries_28_34.md]
+
+--- BOOSE/Exceptions/ExpressionException.cs ---
+```csharp
+namespace BOOSE.Exceptions
+{
+    /// <summary>
+    /// Thrown when an expression is wrong, e.g. "2 +" (nothing after the +), a missing ")",
+    /// dividing by zero, or adding a number to true/false.
+    /// Added to the BOOSE exception hierarchy for Feature 2; it extends <see cref="StoredProgramException"/>
+    /// because working out expressions is the stored program's job.
+    /// </summary>
+    /// <seealso cref="StoredProgramException" />
+    public class ExpressionException : StoredProgramException
+    {
+        /// <summary>
+        /// Creates a new ExpressionException with a message describing the problem.
+        /// </summary>
+        /// <param name="msg">Message describing the problem.</param>
+        public ExpressionException(string msg) : base(msg)
+        {
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/BooseValue.cs ---
+```csharp
+using System.Globalization;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>The kinds of value a BOOSE expression can produce.</summary>
+    public enum ValueKind
+    {
+        /// <summary>A whole number (int).</summary>
+        Int,
+
+        /// <summary>A number with a decimal part (real).</summary>
+        Real,
+
+        /// <summary>Text, e.g. "£".</summary>
+        Text,
+
+        /// <summary>true or false, from a comparison such as x &lt; 10.</summary>
+        Bool
+    }
+
+    /// <summary>
+    /// The result of working out a BOOSE expression: an int, a real, some text or true/false.
+    /// </summary>
+    public readonly struct BooseValue : IEquatable<BooseValue>
+    {
+        private readonly int intValue;
+        private readonly double realValue;
+        private readonly string? textValue;
+        private readonly bool boolValue;
+
+        private BooseValue(ValueKind kind, int i, double d, string? s, bool b)
+        {
+            Kind = kind;
+            intValue = i;
+            realValue = d;
+            textValue = s;
+            boolValue = b;
+        }
+
+        /// <summary>What kind of value this is.</summary>
+        public ValueKind Kind { get; }
+
+        /// <summary>True for an int or a real.</summary>
+        public bool IsNumber => Kind == ValueKind.Int || Kind == ValueKind.Real;
+
+        /// <summary>Makes an int value.</summary>
+        /// <param name="value">The whole number.</param>
+        /// <returns>The value.</returns>
+        public static BooseValue FromInt(int value) => new BooseValue(ValueKind.Int, value, 0, null, false);
+
+        /// <summary>Makes a real value.</summary>
+        /// <param name="value">The number.</param>
+        /// <returns>The value.</returns>
+        public static BooseValue FromReal(double value) => new BooseValue(ValueKind.Real, 0, value, null, false);
+
+        /// <summary>Makes a text value.</summary>
+        /// <param name="value">The text.</param>
+        /// <returns>The value.</returns>
+        public static BooseValue FromText(string value) => new BooseValue(ValueKind.Text, 0, 0, value ?? string.Empty, false);
+
+        /// <summary>Makes a true/false value.</summary>
+        /// <param name="value">true or false.</param>
+        /// <returns>The value.</returns>
+        public static BooseValue FromBool(bool value) => new BooseValue(ValueKind.Bool, 0, 0, null, value);
+
+        /// <summary>
+        /// Converts a stored variable value (an int or a double) into a BooseValue.
+        /// </summary>
+        /// <param name="value">The stored value.</param>
+        /// <returns>The BooseValue.</returns>
+        /// <exception cref="ExpressionException">Thrown for any other type.</exception>
+        public static BooseValue FromObject(object? value)
+        {
+            return value switch
+            {
+                int i => FromInt(i),
+                double d => FromReal(d),
+                string s => FromText(s),
+                bool b => FromBool(b),
+                _ => throw new ExpressionException($"A value of type {value?.GetType().Name ?? "null"} cannot be used in an expression")
+            };
+        }
+
+        /// <summary>
+        /// The value as a double. Works for ints and reals.
+        /// </summary>
+        /// <returns>The number.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
+        public double AsReal()
+        {
+            return Kind switch
+            {
+                ValueKind.Int => intValue,
+                ValueKind.Real => realValue,
+                _ => throw new ExpressionException($"{Describe()} is not a number")
+            };
+        }
+
+        /// <summary>
+        /// The value as a whole number. A real is cut down to its whole part (7.9 becomes 7).
+        /// </summary>
+        /// <returns>The whole number.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number or is too big for an int.</exception>
+        public int AsInt()
+        {
+            if (Kind == ValueKind.Int)
+            {
+                return intValue;
+            }
+
+            double d = AsReal();
+            if (double.IsNaN(d) || d > int.MaxValue || d < int.MinValue)
+            {
+                throw new ExpressionException($"{Describe()} is too big for an int");
+            }
+
+            return (int)d;
+        }
+
+        /// <summary>
+        /// The value as true/false.
+        /// </summary>
+        /// <returns>The boolean.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is not true/false.</exception>
+        public bool AsBool()
+        {
+            if (Kind != ValueKind.Bool)
+            {
+                throw new ExpressionException($"{Describe()} is not true or false");
+            }
+
+            return boolValue;
+        }
+
+        /// <summary>
+        /// The value as BOOSE shows it: ints as they are (50), reals always with a decimal
+        /// point and at most 10 decimal places (155.0, 174.044086), text as it is, and true/false.
+        /// </summary>
+        /// <returns>The text form.</returns>
+        public override string ToString()
+        {
+            return Kind switch
+            {
+                ValueKind.Int => intValue.ToString(CultureInfo.InvariantCulture),
+                ValueKind.Real => FormatReal(realValue),
+                ValueKind.Text => textValue ?? string.Empty,
+                _ => boolValue ? "true" : "false"
+            };
+        }
+
+        /// <summary>
+        /// Formats a real so that it always has a decimal point, e.g. 155 → "155.0", 99.99 → "99.99".
+        /// </summary>
+        /// <param name="value">The number.</param>
+        /// <returns>The formatted number.</returns>
+        public static string FormatReal(double value)
+        {
+            return value.ToString("0.0#########", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// Checks whether two values are the same kind and the same value.
+        /// </summary>
+        /// <param name="other">The other value.</param>
+        /// <returns>True if they are equal.</returns>
+        public bool Equals(BooseValue other)
+        {
+            return Kind == other.Kind && ToString() == other.ToString();
+        }
+
+        /// <summary>
+        /// Checks whether an object is an equal BooseValue.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <returns>True if equal.</returns>
+        public override bool Equals(object? obj) => obj is BooseValue other && Equals(other);
+
+        /// <summary>
+        /// Hash code based on the kind and the text form.
+        /// </summary>
+        /// <returns>The hash code.</returns>
+        public override int GetHashCode() => HashCode.Combine(Kind, ToString());
+
+        /// <summary>Describes the value for error messages, e.g. "the text \"£\"".</summary>
+        /// <returns>The description.</returns>
+        private string Describe()
+        {
+            return Kind == ValueKind.Text ? $"the text \"{textValue}\"" : $"the value {ToString()}";
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/Token.cs ---
+```csharp
+using System.Globalization;
+using System.Text;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>The kinds of token in a BOOSE expression.</summary>
+    public enum TokenType
+    {
+        /// <summary>A number such as 50 or 15.5.</summary>
+        Number,
+
+        /// <summary>Text in double quotes, such as "£".</summary>
+        Text,
+
+        /// <summary>A variable name such as radius.</summary>
+        Name,
+
+        /// <summary>An operator such as + or &lt;=.</summary>
+        Operator,
+
+        /// <summary>An opening bracket.</summary>
+        LeftBracket,
+
+        /// <summary>A closing bracket.</summary>
+        RightBracket,
+
+        /// <summary>The end of the expression.</summary>
+        End
+    }
+
+    /// <summary>
+    /// One piece of an expression: a number, some text, a name, an operator or a bracket.
+    /// </summary>
+    /// <param name="Type">What kind of token it is.</param>
+    /// <param name="Text">The characters of the token as written.</param>
+    public readonly record struct Token(TokenType Type, string Text);
+
+    /// <summary>
+    /// Splits an expression such as 2*pi*radius into tokens: 2, *, pi, *, radius.
+    /// </summary>
+    public static class Tokenizer
+    {
+        private static readonly string[] TwoCharOperators = { "<=", ">=", "==", "!=", "<>", "&&", "||" };
+        private const string OneCharOperators = "+-*/%<>=!";
+
+        /// <summary>
+        /// Splits the expression into tokens, ending with an <see cref="TokenType.End"/> token.
+        /// </summary>
+        /// <param name="expression">The expression, e.g. "\"£\" + y".</param>
+        /// <returns>The tokens.</returns>
+        /// <exception cref="ExpressionException">Thrown for a character that cannot be used, or text with no closing quote.</exception>
+        public static List<Token> Tokenize(string expression)
+        {
+            var tokens = new List<Token>();
+            string s = expression ?? string.Empty;
+            int i = 0;
+
+            while (i < s.Length)
+            {
+                char c = s[i];
+
+                if (char.IsWhiteSpace(c))
+                {
+                    i++;
+                }
+                else if (char.IsDigit(c) || (c == '.' && i + 1 < s.Length && char.IsDigit(s[i + 1])))
+                {
+                    int start = i;
+                    while (i < s.Length && (char.IsDigit(s[i]) || s[i] == '.'))
+                    {
+                        i++;
+                    }
+
+                    string number = s.Substring(start, i - start);
+                    if (!double.TryParse(number, NumberStyles.Float, CultureInfo.InvariantCulture, out _))
+                    {
+                        throw new ExpressionException($"\"{number}\" is not a valid number");
+                    }
+
+                    tokens.Add(new Token(TokenType.Number, number));
+                }
+                else if (char.IsLetter(c) || c == '_')
+                {
+                    int start = i;
+                    while (i < s.Length && (char.IsLetterOrDigit(s[i]) || s[i] == '_'))
+                    {
+                        i++;
+                    }
+
+                    tokens.Add(new Token(TokenType.Name, s.Substring(start, i - start)));
+                }
+                else if (c == '"')
+                {
+                    int end = s.IndexOf('"', i + 1);
+                    if (end < 0)
+                    {
+                        throw new ExpressionException("Text is missing its closing \"");
+                    }
+
+                    tokens.Add(new Token(TokenType.Text, s.Substring(i + 1, end - i - 1)));
+                    i = end + 1;
+                }
+                else if (c == '(')
+                {
+                    tokens.Add(new Token(TokenType.LeftBracket, "("));
+                    i++;
+                }
+                else if (c == ')')
+                {
+                    tokens.Add(new Token(TokenType.RightBracket, ")"));
+                    i++;
+                }
+                else
+                {
+                    string? two = i + 1 < s.Length ? s.Substring(i, 2) : null;
+                    if (two != null && TwoCharOperators.Contains(two))
+                    {
+                        tokens.Add(new Token(TokenType.Operator, two));
+                        i += 2;
+                    }
+                    else if (OneCharOperators.Contains(c))
+                    {
+                        tokens.Add(new Token(TokenType.Operator, c.ToString()));
+                        i++;
+                    }
+                    else
+                    {
+                        throw new ExpressionException($"The character '{c}' cannot be used in an expression");
+                    }
+                }
+            }
+
+            tokens.Add(new Token(TokenType.End, string.Empty));
+            return tokens;
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/ExpressionNodes.cs ---
+```csharp
+using System.Globalization;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>
+    /// A part of a parsed expression (the Interpreter design pattern: each kind of part
+    /// knows how to work out its own value). For example, 2 * radius becomes a
+    /// <see cref="BinaryNode"/> with a <see cref="NumberNode"/> on the left and a
+    /// <see cref="VariableNode"/> on the right.
+    /// </summary>
+    public abstract class ExpressionNode
+    {
+        /// <summary>
+        /// Works out the value of this part of the expression.
+        /// </summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The value.</returns>
+        public abstract BooseValue Evaluate(Func<string, BooseValue> lookup);
+
+        /// <summary>
+        /// Adds the names of all variables used in this part to the list.
+        /// </summary>
+        /// <param name="names">The list to add to.</param>
+        public abstract void CollectVariables(List<string> names);
+    }
+
+    /// <summary>A number written in the expression, e.g. 50 or 15.5.</summary>
+    public sealed class NumberNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>
+        /// Creates the node. Numbers with a decimal point are reals, others are ints.
+        /// </summary>
+        /// <param name="text">The number as written.</param>
+        /// <exception cref="ExpressionException">Thrown if a whole number is too big for an int.</exception>
+        public NumberNode(string text)
+        {
+            if (text.Contains('.'))
+            {
+                value = BooseValue.FromReal(double.Parse(text, CultureInfo.InvariantCulture));
+            }
+            else if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int i))
+            {
+                value = BooseValue.FromInt(i);
+            }
+            else
+            {
+                throw new ExpressionException($"{text} is too big for an int");
+            }
+        }
+
+        /// <summary>Returns the number.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The number.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>A number uses no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
+    /// <summary>Text written in double quotes, e.g. "£".</summary>
+    public sealed class TextNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="text">The text without its quotes.</param>
+        public TextNode(string text)
+        {
+            value = BooseValue.FromText(text);
+        }
+
+        /// <summary>Returns the text.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The text.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>Text uses no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
+    /// <summary>A variable name, e.g. radius.</summary>
+    public sealed class VariableNode : ExpressionNode
+    {
+        /// <summary>Creates the node.</summary>
+        /// <param name="name">The variable name.</param>
+        public VariableNode(string name)
+        {
+            Name = name;
+        }
+
+        /// <summary>The variable name.</summary>
+        public string Name { get; }
+
+        /// <summary>Gets the variable's current value.</summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The value.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => lookup(Name);
+
+        /// <summary>Adds this variable's name.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names) => names.Add(Name);
+    }
+
+    /// <summary>An operator with one value after it: -x or !x.</summary>
+    public sealed class UnaryNode : ExpressionNode
+    {
+        private readonly string op;
+        private readonly ExpressionNode operand;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="op">The operator: -, + or !.</param>
+        /// <param name="operand">The value it applies to.</param>
+        public UnaryNode(string op, ExpressionNode operand)
+        {
+            this.op = op;
+            this.operand = operand;
+        }
+
+        /// <summary>Works out -x, +x or !x.</summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is the wrong kind.</exception>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup)
+        {
+            BooseValue v = operand.Evaluate(lookup);
+            switch (op)
+            {
+                case "!":
+                    return BooseValue.FromBool(!v.AsBool());
+                case "+":
+                    v.AsReal();
+                    return v;
+                default:
+                    return v.Kind == ValueKind.Int
+                        ? BooseValue.FromInt(checked(-v.AsInt()))
+                        : BooseValue.FromReal(-v.AsReal());
+            }
+        }
+
+        /// <summary>Adds the variables used by the operand.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names) => operand.CollectVariables(names);
+    }
+
+    /// <summary>
+    /// An operator between two values, e.g. 2 * radius, "£" + y, x &lt; 10, a &amp;&amp; b.
+    /// </summary>
+    public sealed class BinaryNode : ExpressionNode
+    {
+        private readonly string op;
+        private readonly ExpressionNode left;
+        private readonly ExpressionNode right;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="op">The operator.</param>
+        /// <param name="left">The value on the left.</param>
+        /// <param name="right">The value on the right.</param>
+        public BinaryNode(string op, ExpressionNode left, ExpressionNode right)
+        {
+            this.op = op;
+            this.left = left;
+            this.right = right;
+        }
+
+        /// <summary>
+        /// Works out the result. Rules: + with text joins text ("£" + 99.99 is "£99.99");
+        /// int with int gives an int (7 / 2 is 3); anything with a real gives a real;
+        /// comparisons give true/false; dividing by zero is an error.
+        /// </summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown for division by zero, an int that becomes too big, or values of the wrong kind.</exception>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup)
+        {
+            if (op == "&&")
+            {
+                return BooseValue.FromBool(left.Evaluate(lookup).AsBool() && right.Evaluate(lookup).AsBool());
+            }
+
+            if (op == "||")
+            {
+                return BooseValue.FromBool(left.Evaluate(lookup).AsBool() || right.Evaluate(lookup).AsBool());
+            }
+
+            BooseValue a = left.Evaluate(lookup);
+            BooseValue b = right.Evaluate(lookup);
+
+            if (op == "+" && (a.Kind == ValueKind.Text || b.Kind == ValueKind.Text))
+            {
+                return BooseValue.FromText(a.ToString() + b.ToString());
+            }
+
+            switch (op)
+            {
+                case "=":
+                case "==":
+                    return BooseValue.FromBool(AreEqual(a, b));
+                case "!=":
+                case "<>":
+                    return BooseValue.FromBool(!AreEqual(a, b));
+                case "<":
+                    return BooseValue.FromBool(a.AsReal() < b.AsReal());
+                case ">":
+                    return BooseValue.FromBool(a.AsReal() > b.AsReal());
+                case "<=":
+                    return BooseValue.FromBool(a.AsReal() <= b.AsReal());
+                case ">=":
+                    return BooseValue.FromBool(a.AsReal() >= b.AsReal());
+            }
+
+            if (a.Kind == ValueKind.Int && b.Kind == ValueKind.Int)
+            {
+                return BooseValue.FromInt(IntArithmetic(a.AsInt(), b.AsInt()));
+            }
+
+            return BooseValue.FromReal(RealArithmetic(a.AsReal(), b.AsReal()));
+        }
+
+        /// <summary>Adds the variables used on both sides.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names)
+        {
+            left.CollectVariables(names);
+            right.CollectVariables(names);
+        }
+
+        private int IntArithmetic(int a, int b)
+        {
+            try
+            {
+                switch (op)
+                {
+                    case "+": return checked(a + b);
+                    case "-": return checked(a - b);
+                    case "*": return checked(a * b);
+                    case "/":
+                        if (b == 0)
+                        {
+                            throw new ExpressionException("Division by zero");
+                        }
+
+                        return a / b;
+                    case "%":
+                        if (b == 0)
+                        {
+                            throw new ExpressionException("Division by zero");
+                        }
+
+                        return a % b;
+                    default:
+                        throw new ExpressionException($"Unknown operator {op}");
+                }
+            }
+            catch (OverflowException)
+            {
+                throw new ExpressionException($"The result of {a} {op} {b} is too big for an int");
+            }
+        }
+
+        private double RealArithmetic(double a, double b)
+        {
+            switch (op)
+            {
+                case "+": return a + b;
+                case "-": return a - b;
+                case "*": return a * b;
+                case "/":
+                    if (b == 0)
+                    {
+                        throw new ExpressionException("Division by zero");
+                    }
+
+                    return a / b;
+                case "%":
+                    if (b == 0)
+                    {
+                        throw new ExpressionException("Division by zero");
+                    }
+
+                    return a % b;
+                default:
+                    throw new ExpressionException($"Unknown operator {op}");
+            }
+        }
+
+        private static bool AreEqual(BooseValue a, BooseValue b)
+        {
+            if (a.IsNumber && b.IsNumber)
+            {
+                return a.AsReal() == b.AsReal();
+            }
+
+            return a.Kind == b.Kind && a.ToString() == b.ToString();
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/ExpressionParser.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>
+    /// Turns expression text into a tree of <see cref="ExpressionNode"/> objects, using
+    /// recursive descent. Operator precedence, from lowest to highest:
+    /// || ; &amp;&amp; ; comparisons (= == != &lt;&gt; &lt; &gt; &lt;= &gt;=) ; + - ; * / % ;
+    /// unary - + ! ; numbers, "text", names and ( brackets ).
+    /// </summary>
+    public sealed class ExpressionParser
+    {
+        private readonly List<Token> tokens;
+        private int position;
+
+        private ExpressionParser(List<Token> tokens)
+        {
+            this.tokens = tokens;
+        }
+
+        /// <summary>
+        /// Parses a whole expression.
+        /// </summary>
+        /// <param name="expression">The expression, e.g. "2 * pi * radius".</param>
+        /// <returns>The root of the expression tree.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is empty or badly formed.</exception>
+        public static ExpressionNode Parse(string expression)
+        {
+            if (string.IsNullOrWhiteSpace(expression))
+            {
+                throw new ExpressionException("The expression is empty");
+            }
+
+            var parser = new ExpressionParser(Tokenizer.Tokenize(expression));
+            ExpressionNode root = parser.ParseOr();
+            if (parser.Current.Type != TokenType.End)
+            {
+                throw new ExpressionException($"Unexpected \"{parser.Current.Text}\" in \"{expression.Trim()}\"");
+            }
+
+            return root;
+        }
+
+        private Token Current => tokens[position];
+
+        private bool IsOperator(params string[] ops)
+        {
+            return Current.Type == TokenType.Operator && ops.Contains(Current.Text);
+        }
+
+        private ExpressionNode ParseOr()
+        {
+            ExpressionNode node = ParseAnd();
+            while (IsOperator("||"))
+            {
+                position++;
+                node = new BinaryNode("||", node, ParseAnd());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseAnd()
+        {
+            ExpressionNode node = ParseComparison();
+            while (IsOperator("&&"))
+            {
+                position++;
+                node = new BinaryNode("&&", node, ParseComparison());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseComparison()
+        {
+            ExpressionNode node = ParseAdditive();
+            while (IsOperator("=", "==", "!=", "<>", "<", ">", "<=", ">="))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseAdditive());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseAdditive()
+        {
+            ExpressionNode node = ParseMultiplicative();
+            while (IsOperator("+", "-"))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseMultiplicative());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseMultiplicative()
+        {
+            ExpressionNode node = ParseUnary();
+            while (IsOperator("*", "/", "%"))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseUnary());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseUnary()
+        {
+            if (IsOperator("-", "+", "!"))
+            {
+                string op = Current.Text;
+                position++;
+                return new UnaryNode(op, ParseUnary());
+            }
+
+            return ParsePrimary();
+        }
+
+        private ExpressionNode ParsePrimary()
+        {
+            Token token = Current;
+            switch (token.Type)
+            {
+                case TokenType.Number:
+                    position++;
+                    return new NumberNode(token.Text);
+                case TokenType.Text:
+                    position++;
+                    return new TextNode(token.Text);
+                case TokenType.Name:
+                    position++;
+                    return new VariableNode(token.Text);
+                case TokenType.LeftBracket:
+                    position++;
+                    ExpressionNode inside = ParseOr();
+                    if (Current.Type != TokenType.RightBracket)
+                    {
+                        throw new ExpressionException("Missing \")\"");
+                    }
+
+                    position++;
+                    return inside;
+                case TokenType.End:
+                    throw new ExpressionException("The expression ends too early");
+                default:
+                    throw new ExpressionException($"Unexpected \"{token.Text}\"");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/StoredProgram.cs ---
+```csharp
+using System.Collections;
+using System.Globalization;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// A compiled BOOSE program: the list of <see cref="Command"/> objects made by the
+    /// <see cref="Parser"/>, a program counter (PC) pointing at the next command, the
+    /// program's variables, and the canvas it draws on. <see cref="Run"/> executes the commands.
+    /// </summary>
+    public class StoredProgram : IStoredProgram, IEnumerable<Command>
+    {
+        private readonly List<Command> commands = new List<Command>();
+        private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+        private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
+
+        /// <summary>
+        /// Creates an empty program that draws on the given canvas.
+        /// </summary>
+        /// <param name="canvas">The canvas the program's drawing commands use.</param>
+        /// <exception cref="ArgumentNullException">Thrown if canvas is null.</exception>
+        public StoredProgram(ICanvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>The canvas the program draws on.</summary>
+        public ICanvas Canvas { get; }
+
+        /// <summary>Program counter: the index of the next command to execute.</summary>
+        public virtual int PC { get; set; }
+
+        /// <summary>Number of commands in the program.</summary>
+        public int Count => commands.Count;
+
+        /// <summary>
+        /// Gets the command at the given index.
+        /// </summary>
+        /// <param name="index">Index from 0.</param>
+        /// <returns>The command.</returns>
+        public Command this[int index] => commands[index];
+
+        /// <summary>
+        /// Adds a command to the end of the program.
+        /// </summary>
+        /// <param name="C">The command to add.</param>
+        /// <returns>The index at which it was added.</returns>
+        public virtual int Add(Command C)
+        {
+            commands.Add(C);
+            return commands.Count - 1;
+        }
+
+        /// <summary>
+        /// Adds (or replaces) a variable.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        public virtual void AddVariable(Evaluation Variable)
+        {
+            variables[Variable.VarName] = Variable;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool VariableExists(string varName)
+        {
+            return variables.ContainsKey(varName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the variable (the Int, Real or array command that declared it) with this name.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>The variable.</returns>
+        /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
+        public virtual Evaluation GetVariable(string varName)
+        {
+            if (!variables.TryGetValue(varName.Trim(), out Evaluation? variable))
+            {
+                throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return variable;
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string, e.g. "50" or "155.0".
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value as text.</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist, as IStoredProgram requires.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!VariableExists(varName))
+            {
+                throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return GetVariable(varName).GetValue().ToString();
+        }
+
+        /// <summary>
+        /// Returns true if the text is something to work out (not just a literal number).
+        /// </summary>
+        /// <param name="expression">The text to test.</param>
+        /// <returns>True if it is an expression.</returns>
+        public virtual bool IsExpression(string expression)
+        {
+            return !double.TryParse(expression.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the result as text, e.g. "2 * radius" gives "100".
+        /// </summary>
+        /// <param name="Exp">The expression.</param>
+        /// <returns>The result as text.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual string EvaluateExpression(string Exp)
+        {
+            return Evaluate(Exp).ToString();
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the typed result (int, real, text or true/false).
+        /// Each expression is parsed once and the tree is kept, so loops do not parse it again.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual BooseValue Evaluate(string expression)
+        {
+            return GetParsed(expression).Evaluate(name => GetVariable(name).GetValue());
+        }
+
+        /// <summary>
+        /// Checks an expression at compile time: it must be correctly written and every
+        /// variable it uses must already have been declared. Nothing is worked out.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        public virtual void ValidateExpression(string expression)
+        {
+            var names = new List<string>();
+            GetParsed(expression).CollectVariables(names);
+            foreach (string name in names)
+            {
+                if (!VariableExists(name))
+                {
+                    throw new VarException($"Variable \"{name}\" has not been declared");
+                }
+            }
+        }
+
+        private ExpressionNode GetParsed(string expression)
+        {
+            string key = (expression ?? string.Empty).Trim();
+            if (!parsedExpressions.TryGetValue(key, out ExpressionNode? node))
+            {
+                node = ExpressionParser.Parse(key);
+                parsedExpressions[key] = node;
+            }
+
+            return node;
+        }
+
+        /// <summary>
+        /// Sets the program counter back to the first command.
+        /// </summary>
+        public virtual void ResetProgram()
+        {
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns true if there are commands left to execute.
+        /// </summary>
+        /// <returns>True if the program counter has not reached the end.</returns>
+        public virtual bool Commandsleft()
+        {
+            return PC < commands.Count;
+        }
+
+        /// <summary>
+        /// Runs the program from the first command to the end. If a command fails, the
+        /// program stops and a <see cref="StoredProgramException"/> reports the line number
+        /// and the problem (a run-time error).
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time.</exception>
+        public virtual void Run()
+        {
+            ResetProgram();
+            while (Commandsleft())
+            {
+                Command command = commands[PC];
+                PC++;
+                try
+                {
+                    command.Execute();
+                }
+                catch (BOOSEException e)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes all commands and variables and resets the program counter.
+        /// </summary>
+        public virtual void Clear()
+        {
+            commands.Clear();
+            variables.Clear();
+            parsedExpressions.Clear();
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns an enumerator over the commands in order.
+        /// </summary>
+        /// <returns>The enumerator.</returns>
+        public IEnumerator<Command> GetEnumerator()
+        {
+            return commands.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Command.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Abstract base class for all BOOSE commands (the Command design pattern: each line
+    /// of a program becomes an object that the <see cref="StoredProgram"/> can execute later).
+    /// It stores the command's parameter list, splits it into separate parameters,
+    /// checks them when the program is compiled, and adds itself to the program.
+    /// </summary>
+    public abstract class Command : ICommand
+    {
+        /// <summary>The program this command belongs to.</summary>
+        protected StoredProgram? program;
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        protected string parameterList = string.Empty;
+
+        /// <summary>The parameters after splitting at the commas, e.g. { "100", "150" }.</summary>
+        protected string[] parameters = Array.Empty<string>();
+
+        /// <summary>
+        /// Blank constructor; commands are made by a <see cref="CommandFactory"/>.
+        /// </summary>
+        protected Command()
+        {
+            Name = GetType().Name.ToLowerInvariant();
+        }
+
+        /// <summary>
+        /// The command word used in the program, e.g. "moveto" or "pen".
+        /// Set by the <see cref="CommandFactory"/>.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Line number of this command in the program text (1 for the first line).
+        /// Set by the <see cref="Parser"/> and used in error messages.
+        /// </summary>
+        public int LineNumber { get; set; }
+
+        /// <summary>The program this command belongs to.</summary>
+        /// <exception cref="CommandException">Thrown if Set() has not been called yet.</exception>
+        public StoredProgram Program
+        {
+            get => program ?? throw new CommandException($"{Name} has not been added to a program");
+            set => program = value;
+        }
+
+        /// <summary>The raw parameter list, e.g. "100,150".</summary>
+        public string ParameterList => parameterList;
+
+        /// <summary>The parameters after splitting at the commas.</summary>
+        public string[] Parameters
+        {
+            get => parameters;
+            set => parameters = value ?? Array.Empty<string>();
+        }
+
+        /// <summary>
+        /// Connects the command to its program and stores its parameter list.
+        /// </summary>
+        /// <param name="Program">The program this command belongs to.</param>
+        /// <param name="Params">The text after the command word, e.g. "100,150".</param>
+        public virtual void Set(StoredProgram Program, string Params)
+        {
+            program = Program;
+            parameterList = (Params ?? string.Empty).Trim();
+        }
+
+        /// <summary>
+        /// Splits the parameter list, checks the parameters (a syntax check, so errors are
+        /// found before the program runs) and adds this command to its program.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual void Compile()
+        {
+            ProcessParameters(parameterList);
+            CheckParameters(parameters);
+            Program.Add(this);
+        }
+
+        /// <summary>
+        /// Carries out the command. Derived commands override this to do their job.
+        /// </summary>
+        public abstract void Execute();
+
+        /// <summary>
+        /// Checks the parameters and throws a <see cref="CommandException"/> if they are wrong.
+        /// </summary>
+        /// <param name="parameter">The parameters after splitting.</param>
+        public abstract void CheckParameters(string[] parameter);
+
+        /// <summary>
+        /// Splits a comma-separated parameter list into separate, trimmed parameters
+        /// and stores them in <see cref="Parameters"/>. An empty list gives no parameters.
+        /// </summary>
+        /// <param name="ParameterList">The raw parameter list, e.g. "100, 150".</param>
+        /// <returns>The number of parameters.</returns>
+        public virtual int ProcessParameters(string ParameterList)
+        {
+            if (string.IsNullOrWhiteSpace(ParameterList))
+            {
+                parameters = Array.Empty<string>();
+            }
+            else
+            {
+                parameters = ParameterList.Split(',').Select(p => p.Trim()).ToArray();
+            }
+
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks at compile time that a parameter is a correctly written expression whose
+        /// variables have all been declared, e.g. "150", "radius" or "2 * radius".
+        /// </summary>
+        /// <param name="parameter">One parameter.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        protected virtual void CheckIntegerParameter(string parameter)
+        {
+            if (string.IsNullOrWhiteSpace(parameter))
+            {
+                throw new CommandException($"A parameter of {Name} is empty");
+            }
+
+            Program.ValidateExpression(parameter);
+        }
+
+        /// <summary>
+        /// Works out the whole-number value of a parameter when the command runs.
+        /// A real value is cut down to its whole part (7.9 becomes 7).
+        /// </summary>
+        /// <param name="parameter">One parameter, e.g. "150" or "2 * radius".</param>
+        /// <returns>Its value.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
+        protected virtual int EvaluateInteger(string parameter)
+        {
+            return Program.Evaluate(parameter).AsInt();
+        }
+
+        /// <summary>
+        /// The command as it would appear in a program, e.g. "moveto 100,150".
+        /// </summary>
+        /// <returns>The command word and its parameter list.</returns>
+        public override string ToString()
+        {
+            return $"{Name} {parameterList}".Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Evaluation.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for commands that hold or change a variable (int, real, array and
+    /// "name = expression"). The variable's current value is kept in <see cref="Value"/>.
+    /// </summary>
+    public abstract class Evaluation : Command, IEvaluation
+    {
+        /// <summary>Name of the variable, e.g. "total".</summary>
+        public string VarName { get; set; } = string.Empty;
+
+        /// <summary>Current value of the variable (an int or a double).</summary>
+        public object Value { get; set; } = 0;
+
+        /// <summary>The expression after the "=", e.g. "total + 1".</summary>
+        public string Expression { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Returns the variable's value so it can be used in an expression.
+        /// </summary>
+        /// <returns>The value.</returns>
+        /// <exception cref="VarException">Thrown if this kind of variable cannot be used in an expression.</exception>
+        public virtual BooseValue GetValue()
+        {
+            return BooseValue.FromObject(Value);
+        }
+
+        /// <summary>
+        /// Stores a new value in the variable. Derived classes convert it to their own type.
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="VarException">Thrown if the value cannot be stored in this variable.</exception>
+        public virtual void SetValue(BooseValue value)
+        {
+            throw new VarException($"\"{VarName}\" cannot be given a value");
+        }
+
+        /// <summary>
+        /// Checks that a variable name is allowed: it starts with a letter or _ and then has
+        /// only letters, digits or _.
+        /// </summary>
+        /// <param name="name">The name to check.</param>
+        /// <exception cref="VarException">Thrown if the name is not allowed.</exception>
+        protected static void CheckVariableName(string name)
+        {
+            bool valid = name.Length > 0
+                && (char.IsLetter(name[0]) || name[0] == '_')
+                && name.All(c => char.IsLetterOrDigit(c) || c == '_');
+            if (!valid)
+            {
+                throw new VarException($"\"{name}\" is not a valid variable name");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Write.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// write expression – writes the result of an expression at the pen position, in the pen colour,
+    /// e.g. write 42, write "Hello", write length * width, write "£" + y.
+    /// Everything after the command word is one expression, so commas inside text are kept.
+    /// </summary>
+    public class Write : CanvasCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Write()
+        {
+        }
+
+        /// <summary>
+        /// Keeps the whole parameter list as one parameter instead of splitting it at the commas.
+        /// </summary>
+        /// <param name="ParameterList">The text after "write".</param>
+        /// <returns>1 if there is something to write, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList)
+                ? Array.Empty<string>()
+                : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks there is something to write and that it is a correctly written expression
+        /// whose variables have been declared.
+        /// </summary>
+        /// <param name="parameter">The parameter list as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is nothing after "write".</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            if (parameter.Length != 1)
+            {
+                throw new CommandException($"Invalid number of parameters in {Name}, should have something to write");
+            }
+
+            Program.ValidateExpression(parameter[0]);
+        }
+
+        /// <summary>
+        /// Works out the text and writes it on the canvas.
+        /// </summary>
+        public override void Execute()
+        {
+            Canvas.WriteText(EvaluateText(parameters[0]));
+        }
+
+        /// <summary>
+        /// Works out the expression and returns it as text (reals always show a decimal point).
+        /// </summary>
+        /// <param name="text">The expression as written in the program.</param>
+        /// <returns>The text to write.</returns>
+        /// <exception cref="StoredProgramException">Thrown if it cannot be worked out.</exception>
+        protected virtual string EvaluateText(string text)
+        {
+            return Program.EvaluateExpression(text);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ExpressionTests.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the expression engine (<see cref="ExpressionParser"/>, the expression
+    /// nodes and <see cref="BooseValue"/>), without a program.
+    /// </summary>
+    [TestClass]
+    public sealed class ExpressionTests
+    {
+        /// <summary>
+        /// Works out an expression where a, b and pi are variables with fixed values.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result as BOOSE shows it.</returns>
+        private static string Eval(string expression)
+        {
+            var variables = new Dictionary<string, BooseValue>
+            {
+                ["a"] = BooseValue.FromInt(7),
+                ["b"] = BooseValue.FromInt(2),
+                ["pi"] = BooseValue.FromReal(3.14159)
+            };
+
+            return ExpressionParser.Parse(expression).Evaluate(name => variables[name]).ToString();
+        }
+
+        /// <summary>
+        /// * and / are done before + and -, and brackets change the order.
+        /// </summary>
+        [TestMethod]
+        public void Precedence_MultiplyBeforeAdd_AndBrackets()
+        {
+            Assert.AreEqual("14", Eval("2 + 3 * 4"));
+            Assert.AreEqual("20", Eval("(2 + 3) * 4"));
+            Assert.AreEqual("1", Eval("10 - 6 - 3"));
+        }
+
+        /// <summary>
+        /// int with int gives an int (7 / 2 is 3); a real anywhere gives a real.
+        /// </summary>
+        [TestMethod]
+        public void IntAndReal_Arithmetic()
+        {
+            Assert.AreEqual("3", Eval("a / b"));
+            Assert.AreEqual("1", Eval("a % b"));
+            Assert.AreEqual("3.5", Eval("7.0 / 2"));
+            Assert.AreEqual("-5", Eval("-a + b"));
+        }
+
+        /// <summary>
+        /// Reals always show a decimal point and at most 10 decimal places, as in
+        /// Dr Mullier's 2unrestrictedReals example (155.0 and 174.044086).
+        /// </summary>
+        [TestMethod]
+        public void Reals_FormattedLikeTheExamples()
+        {
+            Assert.AreEqual("155.0", Eval("15.5 * 10.0"));
+            Assert.AreEqual("174.044086", Eval("2 * pi * 27.7"));
+        }
+
+        /// <summary>
+        /// + with text joins the text and the value, e.g. "£" + 99.99 gives £99.99.
+        /// </summary>
+        [TestMethod]
+        public void Text_PlusJoinsText()
+        {
+            Assert.AreEqual("£99.99", Eval("\"£\" + 99.99"));
+            Assert.AreEqual("a is 7", Eval("\"a is \" + a"));
+        }
+
+        /// <summary>
+        /// Comparisons give true or false; = and == both mean "equal to".
+        /// </summary>
+        [TestMethod]
+        public void Comparisons_GiveTrueOrFalse()
+        {
+            Assert.AreEqual("true", Eval("a > b"));
+            Assert.AreEqual("false", Eval("a < b"));
+            Assert.AreEqual("true", Eval("a = 7"));
+            Assert.AreEqual("true", Eval("b == 2.0"));
+            Assert.AreEqual("true", Eval("a <> b && b <= 2"));
+        }
+
+        /// <summary>
+        /// Dividing by zero is an ExpressionException.
+        /// </summary>
+        [TestMethod]
+        public void DivisionByZero_ThrowsExpressionException()
+        {
+            ExpressionException e = Assert.ThrowsExactly<ExpressionException>(() => Eval("a / 0"));
+
+            Assert.Contains("zero", e.Message);
+        }
+
+        /// <summary>
+        /// Badly written expressions are ExpressionExceptions.
+        /// </summary>
+        [TestMethod]
+        public void BadlyWrittenExpressions_ThrowExpressionException()
+        {
+            Assert.ThrowsExactly<ExpressionException>(() => ExpressionParser.Parse("2 +"));
+            Assert.ThrowsExactly<ExpressionException>(() => ExpressionParser.Parse("(2 + 3"));
+            Assert.ThrowsExactly<ExpressionException>(() => ExpressionParser.Parse("2 3"));
+            Assert.ThrowsExactly<ExpressionException>(() => ExpressionParser.Parse("\"no end"));
+            Assert.ThrowsExactly<ExpressionException>(() => ExpressionParser.Parse("2 # 3"));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/WriteTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Write"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class WriteTests
+    {
+        /// <summary>
+        /// write with quoted text writes the text, without the quotes and keeping commas, at the pen position.
+        /// </summary>
+        [TestMethod]
+        public void Write_QuotedText_WritesTextAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 20,30\npen 0,255,0\nwrite \"Hello, BOOSE\"");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new TextShape(20, 30, "Hello, BOOSE", new Colour(0, 255, 0)), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// write with a number writes the number.
+        /// </summary>
+        [TestMethod]
+        public void Write_Number_WritesTheNumber()
+        {
+            Canvas canvas = TestHelper.Run("write 42");
+
+            Assert.IsInstanceOfType<TextShape>(canvas.Shapes[0]);
+            Assert.AreEqual("42", ((TextShape)canvas.Shapes[0]).Text);
+        }
+
+        /// <summary>
+        /// write with nothing after it is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Write_Nothing_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("write"));
+
+            Assert.Contains("write", e.Message);
+        }
+
+        /// <summary>
+        /// write works out expressions: arithmetic, reals with a decimal point, and text joined with +.
+        /// </summary>
+        [TestMethod]
+        public void Write_Expressions_WritesTheResult()
+        {
+            Canvas canvas = TestHelper.Run("write 2 + 3 * 4\nwrite 15.5 * 10.0\nwrite \"£\" + 99.99");
+
+            Assert.HasCount(3, canvas.Shapes);
+            Assert.AreEqual("14", ((TextShape)canvas.Shapes[0]).Text);
+            Assert.AreEqual("155.0", ((TextShape)canvas.Shapes[1]).Text);
+            Assert.AreEqual("£99.99", ((TextShape)canvas.Shapes[2]).Text);
+        }
+
+        /// <summary>
+        /// write with a name that is not a declared variable is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Write_UndeclaredVariable_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("write total"));
+
+            Assert.Contains("total", e.Message);
+            Assert.Contains("not been declared", e.Message);
+        }
+
+        /// <summary>
+        /// write 10 / 0 compiles but is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void Write_DivisionByZero_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("write 10 / 0"));
+
+            Assert.Contains("line 1", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CircleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="Circle"/> command.
+    /// </summary>
+    [TestClass]
+    public sealed class CircleTests
+    {
+        /// <summary>
+        /// circle draws an outline circle centred on the pen position and does not move the pen.
+        /// </summary>
+        [TestMethod]
+        public void Circle_DrawsOutlineCircleAtPenPosition()
+        {
+            Canvas canvas = TestHelper.Run("moveto 100,150\ncircle 50");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(100, 150, 50, false, Colour.Black), canvas.Shapes[0]);
+            Assert.AreEqual(100, canvas.Xpos);
+            Assert.AreEqual(150, canvas.Ypos);
+        }
+
+        /// <summary>
+        /// circle with two parameters is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Circle_WrongNumberOfParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10,20"));
+
+            Assert.Contains("circle", e.Message);
+            Assert.Contains("should have 1", e.Message);
+        }
+
+        /// <summary>
+        /// circle 0 passes the syntax check but is a run-time error that gives the line number.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ZeroRadius_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(
+                () => TestHelper.Run("moveto 10,10\ncircle 0"));
+
+            Assert.Contains("line 2", e.Message);
+            Assert.Contains("radius", e.Message);
+        }
+
+        /// <summary>
+        /// The radius can be an expression; a real is cut down to its whole part.
+        /// </summary>
+        [TestMethod]
+        public void Circle_ExpressionRadius_IsWorkedOut()
+        {
+            Canvas canvas = TestHelper.Run("circle 10 * 5\ncircle 7.9");
+
+            Assert.AreEqual(50, ((CircleShape)canvas.Shapes[0]).Radius);
+            Assert.AreEqual(7, ((CircleShape)canvas.Shapes[1]).Radius);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- *Tokenizer* (`Token.cs`): walks through the expression one character at a time and makes tokens: numbers (`15.5`), names (`radius`), text in quotes (`"£"`), operators (one or two characters such as `*`, `<=`, `&&`) and brackets. Unknown characters and text without a closing quote are ExpressionExceptions.
+- *ExpressionParser* (recursive descent): one method per precedence level, from `ParseOr` (lowest) down to `ParsePrimary` (numbers, text, names, brackets). Each method calls the next one, so `*` binds tighter than `+`, and loops for operators of the same level, so `10 - 6 - 3` is worked out left to right. The result is a tree of nodes.
+- *Expression nodes* (Interpreter pattern): `NumberNode`, `TextNode`, `VariableNode`, `UnaryNode` and `BinaryNode` each have `Evaluate()`, which works out their value (a `VariableNode` asks a lookup function for the variable's value), and `CollectVariables()`, which lists the variable names used. `BinaryNode` holds the type rules: text with `+` joins; int with int stays an int (with `checked` arithmetic so overflow is an error); any real gives a real; comparisons give true/false; division by zero is an error.
+- *BooseValue*: a small struct holding an int, real, text or bool with its `Kind`. `ToString()` formats reals with the pattern `0.0#########`, so they always have a decimal point and at most 10 decimal places, which matches Dr Mullier's 155.0 and 174.044086.
+- *StoredProgram*: `Evaluate()` parses an expression once (kept in a dictionary) and evaluates the tree, looking variables up with `GetVariable()`. `ValidateExpression()` parses the expression and checks that every variable name in it has been declared; commands call it at compile time, so an undeclared variable is reported as a syntax error before anything runs. `GetVarValue()` throws a StoredProgramException for a missing variable, as IStoredProgram requires. `Run()` now wraps every BOOSEException with the line number.
+- *Command*: `CheckIntegerParameter()` now validates the expression, and `EvaluateInteger()` evaluates it and converts the result to an int (a real is cut down to its whole part). `Write` now validates and evaluates its whole parameter as one expression.
+- *Evaluation*: gets `GetValue()`, `SetValue()` and `CheckVariableName()`, ready for int, real and arrays in parts 2 and 3.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- The AI first made a missing variable in `GetVarValue()` throw VarException. The existing Feature 1 test `GetVarValue_MissingVariable_ThrowsStoredProgramException` failed, the AI checked Dr Mullier's IStoredProgram, which says it must throw a StoredProgramException, and changed the code instead of the test. This shows why tests written earlier are useful.
+- Integer division (7 / 2 = 3) follows C#. BOOSE's own rule is not stated in the guide or the examples, so this is an assumption.
+- Reals are cut down (not rounded) when used where a whole number is needed, e.g. `circle 7.9` draws radius 7. This is also an assumption.
+- The engine already supports comparisons and `&&`/`||`, which are not used until Feature 3 (if and while), so part of this commit is ahead of the feature it belongs to.
+
+**Commit:** Feature 2 part 1: expression engine (tokenizer, parser, Interpreter pattern), ExpressionException, expressions in commands and write
+
+---
