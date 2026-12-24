@@ -11415,3 +11415,748 @@ The rest of this reply gave me the commit steps for part 1: close the app, add l
 **Commit:** Feature 3 part 1: if, else and end if with boolean variables, block matching, unit tests and the if example programs
 
 ---
+
+### Entry 49 – 2026-12-24 13:23 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: terminal tab titled "dotnet" – the app was still running, and the cd, cat, grep and git add --dry-run lines I had typed were shown but had not run]
+
+**AI response (full):**
+````
+Nothing has run yet. The app is still running in that terminal (the tab title says **dotnet**), so the lines you typed are just waiting.
+
+**1. Stop the app.** Click inside the terminal, then press **Control + C** (Control, not Cmd). You should get a normal prompt ending in `%`, and the BOOSE window should close.
+
+**2. Check the log before adding anything:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+- If it says **40**, the log entries haven't been added yet. Run this, then run the `grep` line again. It should now say **49**:
+```
+cat ~/Downloads/log_entries_40_48.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+- If it already says **49**, the entries are already in the log. Don't run `cat` again, or they'll be added twice.
+
+**3. Check the file count:**
+```
+git add --dry-run . | wc -l
+```
+It should say **20**.
+
+📸 Send me a screenshot showing **49** and **20** before you commit.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI saw from the tab title that the app was still running. Its advice to check the count before running `cat` was right, but its claim that "nothing has run yet" turned out to be wrong: the waiting lines ran as soon as the app closed (see Entry 50). It should have warned me earlier to close the app before typing more commands.
+
+---
+
+### Entry 50 – 2026-12-24 13:24 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: the waiting lines ran when the app closed (grep 49, dry run 20); then I checked again (49) and ran the cat line again]
+
+**AI response (full):**
+````
+The log entries have been added twice. The waiting lines ran when the app closed, which added them once and gave you 49 and 20, both correct. Then the last `cat` command added them a second time, so the log now has **58** headings.
+
+The fix is quick. First reset the log to the last committed version (40 headings), then add the entries once. Run these **one at a time**:
+
+```
+git restore 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **40**. Then:
+```
+cat ~/Downloads/log_entries_40_48.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **49**. Then:
+```
+git add --dry-run . | wc -l
+```
+That should say **20**.
+
+📸 Send me a screenshot showing **40**, **49** and **20**. Don't commit yet.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI spotted that the second `cat` had added the nine entries again, and fixed it safely: `git restore` puts the log back to the last committed version (40 headings), so the entries could be added exactly once. This mistake came from my running the same command twice, but the AI's instructions in Entry 49 made it easy to do.
+
+---
+
+### Entry 51 – 2026-12-24 13:25 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git restore, grep 40, cat once, grep 49, git add --dry-run 20]
+
+**AI response (full):**
+````
+Everything checks out: the log went back to **40**, then to **49** after adding the entries once, and **20** files are ready. Now commit and push. Run these **one at a time**, and wait for each one to finish before typing the next:
+
+```
+git add .
+```
+```
+git commit -m "Feature 3 part 1: if, else and end if with boolean variables, block matching, unit tests and the if example programs"
+```
+```
+git push -u origin feature3-boose-ifs-and-loops
+```
+
+📸 Send me a screenshot of the terminal. I'll check the commit on GitHub and then send part 2 (`while`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. All three numbers were checked before committing.
+
+---
+
+### Entry 52 – 2026-12-24 13:26 – Branch: `feature3-boose-ifs-and-loops`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git commit "[feature3-boose-ifs-and-loops bd95e7d] Feature 3 part 1…" (20 files changed, 3354 insertions, 9 deletions); git push -u origin "* [new branch] feature3-boose-ifs-and-loops -> feature3-boose-ifs-and-loops"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit bd95e7d: its parent is main (5d6ebc0), all 19 files are identical to its copies, the log has 49 headings, and the log is byte-for-byte the old log plus log_entries_40_48.md (so the double `cat` was fully undone). It took the while code it had already written and tested, made the part 2 zip (7 files), unzipped it on top of my pushed branch and ran all the tests there (108 passed, no warnings).
+
+**AI response (full):**
+````
+**Part 1 is on GitHub.** I checked it read-only:
+- Commit `bd95e7d` is on `feature3-boose-ifs-and-loops`, and it comes straight after `main` (`5d6ebc0`).
+- All 19 files are identical to mine.
+- The log has **49** headings, each entry once. It matches the old log plus `log_entries_40_48.md` byte for byte, so the double `cat` was fully undone.
+
+## Part 2: `while` (`f3_part2.zip`, 7 files)
+
+**What it adds:**
+- **`while height > 50` … `end while`.** The condition is tested before every pass, so if it's false at the start the loop doesn't run at all.
+- **How it works:** `While` reuses the part 1 classes. It is a `CompoundCommand`, and when its condition is false it jumps past `end while`. At `end while`, `End` calls `EndReached()`, which sends the program counter back to the `while` to test the condition again. `End` itself didn't need to change.
+- **Loops inside loops work**, and so do ifs inside loops, as in Duncan's `2unrestrictedWhiles`.
+- **Safety stop:** a loop that never ends (e.g. `while x < 1` with `x` never changing) is stopped after 100,000 steps with a runtime error, so the app doesn't freeze.
+- **Examples:** Duncan's 2 while programs are in `ExamplePrograms/3IfsAndLoops`, unchanged.
+- **Tests:** 8 new (6 in `WhileTests`, plus Duncan's 2 while examples checked against his screenshot), **108 in total**.
+
+I unzipped it on top of your pushed branch and ran the tests: no warnings, and all 108 pass.
+
+## On your Mac
+
+**1. Download `f3_part2.zip`, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f3_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 108, failed: 0, succeeded: 108**. 📸 Take a screenshot.
+
+**2. Test the app:**
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...**, then go to **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`2unrestrictedWhiles.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **4 pink circles, 3 blue circles and 4 green squares**, the same as Duncan's while screenshot. 📸 Take a screenshot.
+
+**3. Close the BOOSE window** (the red button at the top left) **before typing anything else in the terminal.** Last time, the commands you typed while the app was open were held back and then all ran at once when it closed.
+
+Don't commit yet. I'll send the log entries and the commit commands after your screenshots.
+
+[Attached: f3_part2.zip containing the files below]
+
+--- BOOSE/Commands/While.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// while condition – runs the lines up to the matching "end while" again and again
+    /// while the condition is true. The condition is tested before each pass, so if it is
+    /// false at the start the lines do not run at all.
+    /// </summary>
+    public sealed class While : CompoundCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public While()
+        {
+        }
+
+        /// <summary>A while is closed by "end while".</summary>
+        public override string BlockType => "while";
+
+        /// <summary>
+        /// Tests the condition. If it is false, jumps past the end while.
+        /// </summary>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the condition does not give true or false.</exception>
+        public override void Execute()
+        {
+            if (!TestCondition())
+            {
+                JumpPastEnd();
+            }
+        }
+
+        /// <summary>
+        /// At the end while, goes back to the while so its condition is tested again.
+        /// </summary>
+        public override void EndReached()
+        {
+            Program.PC = Position;
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                case "while":
+                    return new While();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/WhileTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for while and end while, and for the step limit that stops loops that never end.
+    /// </summary>
+    [TestClass]
+    public sealed class WhileTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// The lines inside the while run until the condition is false.
+        /// </summary>
+        [TestMethod]
+        public void While_RunsUntilConditionIsFalse()
+        {
+            Canvas canvas = TestHelper.Run("int r = 10\nwhile r <= 40\ncircle r\nr = r + 10\nend while\ncircle 99");
+
+            Assert.AreEqual("10,20,30,40,99", Radii(canvas));
+        }
+
+        /// <summary>
+        /// When the condition is false at the start, the lines inside never run.
+        /// </summary>
+        [TestMethod]
+        public void While_FalseAtStart_RunsZeroTimes()
+        {
+            Canvas canvas = TestHelper.Run("int r = 50\nwhile r < 10\ncircle r\nr = r + 1\nend while\ncircle 99");
+
+            Assert.AreEqual("99", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A while can be inside another while (3 x 2 = 6 circles).
+        /// </summary>
+        [TestMethod]
+        public void NestedWhiles_RunInnerLoopEachTime()
+        {
+            Canvas canvas = TestHelper.Run(
+                "int i = 1\nint j = 0\n" +
+                "while i <= 3\n" +
+                "  j = 1\n" +
+                "  while j <= 2\ncircle i * 10 + j\nj = j + 1\nend while\n" +
+                "  i = i + 1\n" +
+                "end while");
+
+            Assert.AreEqual("11,12,21,22,31,32", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A loop that never ends is stopped with a run-time error instead of freezing the app.
+        /// </summary>
+        [TestMethod]
+        public void While_NeverEnding_IsStoppedByStepLimit()
+        {
+            var program = new StoredProgram(new Canvas()) { MaxSteps = 1000 };
+            new Parser(new CommandFactory(), program).ParseProgram("int x = 0\nwhile x < 1\nx = 0\nend while");
+
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => program.Run());
+
+            Assert.Contains("stopped after 1000 steps", e.Message);
+            Assert.Contains("loop that never ends", e.Message);
+        }
+
+        /// <summary>
+        /// A while with no end while, and an end while with no while, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void While_BadlyMatched_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x = 1\nwhile x < 5\nx = x + 1"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10\nend while"));
+
+            Assert.Contains("Line 2: This while has no \"end while\"", e1.Message);
+            Assert.Contains("Line 2: \"end while\" has no matching while", e2.Message);
+        }
+
+        /// <summary>
+        /// An if inside a while must be ended before the end while.
+        /// </summary>
+        [TestMethod]
+        public void EndWhile_InsideOpenIf_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x = 1\nwhile x < 5\nif x > 2\nx = x + 1\nend while\nend if"));
+
+            Assert.Contains("Line 5: \"end while\" does not match the if on line 3", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfsAndLoopsExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 3IfsAndLoops example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class IfsAndLoopsExampleTests
+    {
+        /// <summary>The example program 3IfsAndLoops/1restrictedIfs.boose.</summary>
+        private const string RestrictedIfs =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "*change the value of width to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tpen 255,0,0\r\n" +
+            "\tcircle 20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/1unrestrictedIfs.boose.</summary>
+        private const string UnrestrictedIfs =
+            "*example of an if statement which will violate restrictions, you will need to replace the If class.\r\n" +
+            "*change the value of control to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tif control < 5\r\n" +
+            "\t\tpen 255,0,0\r\n" +
+            "\telse\r\n" +
+            "\t\tpen 0,0,255\r\n" +
+            "\tend if\r\n" +
+            "\tcircle 20\r\n" +
+            "\trect 20,20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "\trect 100,100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/2restriclesWhiles.boose.</summary>
+        private const string RestrictedWhiles =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 100\r\n" +
+            "pen 255,128,0\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 25,25\r\n" +
+            "rect 100,100";
+
+        /// <summary>The example program 3IfsAndLoops/2unrestrictedWhiles.boose.</summary>
+        private const string UnrestrictedWhiles =
+            "*example of a while statement which will violate restrictions, you will need to replace the While class.\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 150\r\n" +
+            "pen 255,128,128\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "\tif height < 100\r\n" +
+            "\t\tpen 0,128,255\r\n" +
+            "\tend if\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 50,50\r\n" +
+            "height = 50\r\n" +
+            "while height > 10\r\n" +
+            "\trect height, height\r\n" +
+            "\theight = height - 10\r\n" +
+            "end while\r\n";
+
+        private static readonly Colour Red = new Colour(255, 0, 0);
+        private static readonly Colour Green = new Colour(0, 255, 0);
+        private static readonly Colour Blue = new Colour(0, 0, 255);
+
+        /// <summary>
+        /// Lists the radius of every circle drawn with the given colour, e.g. "10,30,50".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <param name="colour">The colour to look for.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas, Colour colour)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Where(c => c.Colour == colour).Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// 1restrictedIfs: control is 50, so the else part draws a green circle of radius 100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedIfs_RunsElsePart()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedIfs);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 50 draws a green circle and square of size 100,
+        /// matching Dr Mullier's first screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control50_DrawsGreenCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 100, 100, false, Green), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 5 runs the else of the nested if: a blue circle and
+        /// square of size 20, matching Dr Mullier's second screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control5_DrawsBlueCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 5"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Blue), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Blue), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 3 runs the true part of the nested if: red.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control3_DrawsRedCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 3"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Red), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 2restriclesWhiles draws orange circles of radius 100, 85, 70 and 55, then a green square.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedWhiles_DrawsFourCirclesAndASquare()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedWhiles);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("100,85,70,55", Radii(canvas, new Colour(255, 128, 0)));
+            Assert.AreEqual(new CircleShape(100, 100, 100, false, new Colour(255, 128, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(25, 25, 100, 100, false, Green), canvas.Shapes[4]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedWhiles: four pink circles, then (after height drops below 100) three blue
+        /// circles, then four green squares, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedWhiles_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedWhiles);
+
+            Assert.HasCount(11, canvas.Shapes);
+            Assert.AreEqual("150,135,120,105", Radii(canvas, new Colour(255, 128, 128)));
+            Assert.AreEqual("90,75,60", Radii(canvas, new Colour(0, 128, 255)));
+            Assert.AreEqual(
+                "50,40,30,20",
+                string.Join(",", canvas.Shapes.OfType<RectShape>().Where(r => r.X == 50 && r.Y == 50 && r.Colour == Green).Select(r => r.Width)));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/3IfsAndLoops/2restriclesWhiles.boose ---
+```text
+*example of an if statement which won't violate restrictions
+moveto 100,100
+int width = 9
+int height = 100
+pen 255,128,0
+while height > 50
+	circle height
+	height = height - 15
+end while
+pen 0,255,0
+moveto 25,25
+rect 100,100
+```
+
+--- ExamplePrograms/3IfsAndLoops/2unrestrictedWhiles.boose ---
+```text
+*example of a while statement which will violate restrictions, you will need to replace the While class.
+moveto 100,100
+int width = 9
+int height = 150
+pen 255,128,128
+while height > 50
+	circle height
+	height = height - 15
+	if height < 100
+		pen 0,128,255
+	end if
+end while
+pen 0,255,0
+moveto 50,50
+height = 50
+while height > 10
+	rect height, height
+	height = height - 10
+end while
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `While` is a `CompoundCommand`, so it gets the condition checking and block linking from part 1 for free: at compile time it is pushed onto the block stack, and the `end while` that pops it stores its position in `EndPosition`.
+- `While.Execute()` tests the condition; if it is false it jumps to the command after `end while`. When the body has run and the program reaches `end while`, `End.Execute()` calls `While.EndReached()`, which sets the program counter back to the while itself, so the condition is tested again. `End` did not change at all, which shows the `EndReached()` hook from part 1 working as planned.
+- `While_NeverEnding_IsStoppedByStepLimit` sets `MaxSteps` to 1000 on its own program, so the test is fast but still proves that a loop that never ends gives a run-time error.
+- `EndWhile_InsideOpenIf_IsSyntaxError` checks that blocks must be closed in order: an `end while` while an if is still open is reported at the right line.
+- `UnrestrictedWhiles_MatchesScreenshot` checks Dr Mullier's example: 4 pink circles (150, 135, 120, 105), 3 blue circles (90, 75, 60) after the if inside the loop changes the pen, and 4 green squares (50, 40, 30, 20).
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Each pass through a while runs two extra commands (the while and the end), so the 100,000-step limit counts them too; a loop with a short body hits the limit after about 33,000 passes, not 100,000.
+- The example test finds the squares by their position (50,50) and colour, so it would still pass if extra shapes were drawn elsewhere; the total count (11) makes up for this.
+- The while code was written at the same time as part 1 and only split off afterwards, so this commit shows a finished step rather than the real order the code was written in.
+
+**Commit:** Feature 3 part 2 (see Entry 54).
+
+---
+
+### Entry 53 – 2026-12-24 13:29 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f3_part2.zip (7 files), dotnet build succeeded, dotnet test "total: 108, failed: 0, succeeded: 108"; VS Code shows 7 changes]
+
+**AI response (full):**
+````
+The build has no warnings and **all 108 tests pass**. VS Code shows **7** changed files, which matches the 7 files in the zip.
+
+Now test the app:
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...**. Go to **Desktop** → **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`2unrestrictedWhiles.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **4 pink circles, 3 blue circles and 4 green squares** in the top-left. 📸 Take a screenshot.
+
+When you've taken the screenshot, **close the BOOSE window** with the red button at the top left. Do this before you type anything else in the terminal.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 54 – 2026-12-24 13:31 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 2unrestrictedWhiles.boose loaded and run – 4 pink circles, 3 blue circles and 4 green squares; message "Program ran successfully: 18 commands, 11 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: 4 pink circles, 3 blue circles and 4 green squares, the same as Duncan's while screenshot. "18 commands, 11 shapes" is right: 18 lines that are not comments, and 7 circles + 4 squares.
+
+[Attached: log_entries_49_54.md]
+
+The rest of this reply gave me the commit steps for part 2: close the app, add log_entries_49_54.md to the log and check there are 55 headings, check with `git add --dry-run . | wc -l` that 8 files will be committed, then commit "Feature 3 part 2: while and end while with unit tests and the while example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The drawing matches Dr Mullier's 2unrestrictedWhiles.png, including the pen changing colour inside the loop.
+
+**Commit:** Feature 3 part 2: while and end while with unit tests and the while example programs
+
+---

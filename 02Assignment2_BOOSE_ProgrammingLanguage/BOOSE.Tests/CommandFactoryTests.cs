@@ -24,7 +24,7 @@ namespace BOOSE.Tests
         }
 
         /// <summary>
-        /// The factory makes the Feature 3 commands (boolean, if, else, end) and sets their names.
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while) and sets their names.
         /// </summary>
         [TestMethod]
         public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
@@ -35,7 +35,8 @@ namespace BOOSE.Tests
             Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
             Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
             Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
-            Assert.AreEqual("else", ((Command)factory.MakeCommand(" Else ")).Name);
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
         }
     }
 }
