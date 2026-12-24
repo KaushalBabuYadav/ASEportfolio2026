@@ -17,6 +17,7 @@ namespace BOOSE.BOOSEarchitecture
         private readonly List<Command> commands = new List<Command>();
         private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
         private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
+        private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
 
         /// <summary>
         /// Creates an empty program that draws on the given canvas.
@@ -33,6 +34,12 @@ namespace BOOSE.BOOSEarchitecture
 
         /// <summary>Program counter: the index of the next command to execute.</summary>
         public virtual int PC { get; set; }
+
+        /// <summary>
+        /// The most commands <see cref="Run"/> will carry out before it stops the program,
+        /// so a loop that never ends cannot freeze the app. 100,000 by default.
+        /// </summary>
+        public int MaxSteps { get; set; } = 100_000;
 
         /// <summary>Number of commands in the program.</summary>
         public int Count => commands.Count;
@@ -174,6 +181,46 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
+        /// Pushes a block command (if, else, while or for) onto the block stack at compile
+        /// time, so the "end" that closes it can find it.
+        /// </summary>
+        /// <param name="Com">The block command.</param>
+        public virtual void Push(ConditionalCommand Com)
+        {
+            blocks.Push(Com);
+        }
+
+        /// <summary>
+        /// Takes the innermost open block off the block stack.
+        /// </summary>
+        /// <returns>The block command.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no open block, i.e. an end without an if, while or for.</exception>
+        public virtual ConditionalCommand Pop()
+        {
+            if (blocks.Count == 0)
+            {
+                throw new StoredProgramException("There is no if, while or for to end");
+            }
+
+            return blocks.Pop();
+        }
+
+        /// <summary>
+        /// Returns the innermost open block without taking it off the stack.
+        /// </summary>
+        /// <returns>The block command, or null if no block is open.</returns>
+        public virtual ConditionalCommand? PeekBlock()
+        {
+            return blocks.Count == 0 ? null : blocks.Peek();
+        }
+
+        /// <summary>
+        /// The blocks that have been opened but not ended, the first one opened first.
+        /// The parser reports each one as a syntax error after the last line.
+        /// </summary>
+        public IReadOnlyList<ConditionalCommand> OpenBlocks => blocks.Reverse().ToList();
+
+        /// <summary>
         /// Sets the program counter back to the first command.
         /// </summary>
         public virtual void ResetProgram()
@@ -191,17 +238,26 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Runs the program from the first command to the end. If a command fails, the
-        /// program stops and a <see cref="StoredProgramException"/> reports the line number
-        /// and the problem (a run-time error).
+        /// Runs the program from the first command to the end. Commands such as if and while
+        /// can change the program counter to jump. If a command fails, the program stops and
+        /// a <see cref="StoredProgramException"/> reports the line number and the problem
+        /// (a run-time error). The program is also stopped after <see cref="MaxSteps"/>
+        /// commands, because it probably has a loop that never ends.
         /// </summary>
-        /// <exception cref="StoredProgramException">Thrown when a command fails at run time.</exception>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time or the program runs too long.</exception>
         public virtual void Run()
         {
             ResetProgram();
+            int steps = 0;
             while (Commandsleft())
             {
                 Command command = commands[PC];
+                steps++;
+                if (steps > MaxSteps)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): the program was stopped after {MaxSteps} steps, it may have a loop that never ends");
+                }
+
                 PC++;
                 try
                 {
@@ -215,13 +271,14 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Removes all commands and variables and resets the program counter.
+        /// Removes all commands, variables and open blocks and resets the program counter.
         /// </summary>
         public virtual void Clear()
         {
             commands.Clear();
             variables.Clear();
             parsedExpressions.Clear();
+            blocks.Clear();
             PC = 0;
         }
 

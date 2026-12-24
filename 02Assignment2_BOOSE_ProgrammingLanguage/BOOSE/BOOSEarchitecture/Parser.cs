@@ -88,8 +88,8 @@ namespace BOOSE.BOOSEarchitecture
         /// (starting with *) are skipped.
         /// </summary>
         /// <param name="program">The program text, with lines separated by new lines.</param>
-        /// <exception cref="ParserException">Thrown after the last line if any line had a syntax error;
-        /// the message lists every error with its line number, one per line.</exception>
+        /// <exception cref="ParserException">Thrown after the last line if any line had a syntax error
+        /// or an if, while or for has no end; the message lists every error with its line number, one per line.</exception>
         public virtual void ParseProgram(string program)
         {
             errors.Clear();
@@ -112,6 +112,11 @@ namespace BOOSE.BOOSEarchitecture
                 {
                     errors.Add($"Line {CurrentLine}: {e.Message}");
                 }
+            }
+
+            foreach (ConditionalCommand block in this.program.OpenBlocks)
+            {
+                errors.Add($"Line {block.OpeningLine}: This {block.BlockType} has no \"end {block.BlockType}\"");
             }
 
             if (errors.Count > 0)

@@ -9037,3 +9037,4016 @@ The rest of this reply gave me the commit steps for part 3: close the app, run `
 **Commit:** Feature 2 part 3: arrays (array, poke, peek) with unit tests and the 2Variables example programs
 
 ---
+
+### Entry 40 – 2026-12-22 13:01 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet test "total: 76, failed: 0, succeeded: 76"; grep count 40; git add --dry-run . | wc -l gives 19]
+
+**AI response (summary – the chat app shortened this part of the conversation, so the exact wording was not kept):**
+The AI confirmed that the numbers were right (76 tests, 40 log headings, 19 files) and gave me the commit commands one at a time: `git add .`, then `git commit -m "Feature 2 part 3: arrays (array, poke, peek) with unit tests and the 2Variables example programs"`, then `git push`, and asked for a screenshot of the push.
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked all three numbers before telling me to commit.
+
+---
+
+### Entry 41 – 2026-12-22 13:03 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit and git push output, "f56a0c7..a2ca311  feature2-boose-variables -> feature2-boose-variables"]
+
+**AI response (summary – the chat app shortened this part of the conversation, so the exact wording was not kept):**
+The AI fetched my repo (read-only) and checked commit a2ca311: all 18 files identical to its copies and 40 log headings. It then gave me the pull request steps: open github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature2-boose-variables, click "Create pull request", use the title "Feature 2 BOOSE Variables" and a short description of the three parts, click "Create pull request" and send a screenshot.
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked the push on GitHub itself instead of relying on my terminal output.
+
+---
+
+### Entry 42 – 2026-12-22 13:05 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #6 "Feature 2 BOOSE Variables" open, with the green "Merge pull request" button]
+
+**AI response (summary – the chat app shortened this part of the conversation, so the exact wording was not kept):**
+The AI told me to click "Merge pull request", then put "Feature 2 BOOSE Variables" in the top "Commit message" box and "Merge pull request #6 from KaushalBabuYadav/feature2-boose-variables" in the "Extended description" box (the same pattern as PR #5), and send a screenshot before confirming.
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. Asking for a screenshot before confirming meant the merge message could be checked first, because it cannot be changed afterwards.
+
+---
+
+### Entry 43 – 2026-12-22 13:06 – Branch: `feature2-boose-variables` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the merge form with "Feature 2 BOOSE Variables" in the commit message box and "Merge pull request #6 from KaushalBabuYadav/feature2-boose-variables" in the extended description]
+
+**AI response (summary – the chat app shortened this part of the conversation, so the exact wording was not kept):**
+The AI said both boxes were correct, then: "Click Confirm merge. The page should turn purple and say Merged. Send me a screenshot, and I'll check main on GitHub. Don't click 'Delete branch'."
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. Keeping the branch keeps the history of each feature visible for marking.
+
+---
+
+### Entry 44 – 2026-12-22 13:07 – Branch: `main` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #6 "Feature 2 BOOSE Variables" showing the purple "Merged" label]
+
+**AI response (full):**
+````
+**Feature 2 is merged.** I checked `main` on GitHub (read-only):
+- **Merge commit:** `5d6ebc0`. Its message is "Feature 2 BOOSE Variables", with "Merge pull request #6 from KaushalBabuYadav/feature2-boose-variables" underneath, so the boxes were the right way round.
+- **Contents:** `main` now matches the feature branch exactly.
+
+**Where you are now:**
+
+| Part | Status |
+|---|---|
+| Step 0: setup | ✅ |
+| Feature 1: drawing commands | ✅ PR #5 |
+| **Feature 2: variables, expressions, arrays** | ✅ **PR #6**, 76 tests |
+| Feature 3: `if`/`else`, `while`, `for` | next |
+| Feature 4: methods | |
+| Feature 5: extra feature (agree it with Duncan) | |
+| Docs website, README, demo, hand-in | |
+
+The expression engine already handles comparisons like `x < 10` and `x = 1`, so Feature 3 has a head start.
+
+The log entries for today's commit and pull request steps (Entries 40–44) will go into the first Feature 3 commit.
+
+Do you want to continue with **Feature 3** now, or take a break? Say **"start feature 3"** when you're ready. Everything is saved in the handover note in your ASE project.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked on GitHub that main is merge commit 5d6ebc0 with the right message and that main is identical to the branch, and it saved its notes in the handover note before replying.
+
+---
+
+### Entry 45 – 2026-12-22 13:09 – Branch: `main` (no code)
+
+**Prompt:**
+```
+I NEED BREAK NOW
+```
+
+
+**AI response (full):**
+````
+Good time for a break. Everything is saved:
+- **GitHub:** Feature 2 is merged into `main` (commit `5d6ebc0`). Both feature branches are kept.
+- **Your Mac:** nothing is waiting to be committed, so you can close VS Code.
+- **ASE project:** the handover note records exactly where we stopped.
+
+You've finished 2 of the 5 features in two days. There are 76 tests, and all of Duncan's Drawing and Variables examples work. You still have two weeks until the deadline on 5 January.
+
+When you're back, say **"start feature 3"**. I'll check GitHub first, then we'll begin `if`, `while` and `for`.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The reply was short and confirmed that nothing was left uncommitted.
+
+---
+
+### Entry 46 – 2026-12-24 13:00 – Branch: `feature3-boose-ifs-and-loops`
+
+**Prompt:**
+```
+LETS START AND TILL NOW HOW MANY COMMITS HAVE WE DONE?
+```
+
+**AI actions:** The AI fetched my repo (read-only): main was still 5d6ebc0, Assignment 2 has 10 commits on main (8 normal commits and 2 pull request merges), the whole repo has 37, and no branch has commits that are not in main. It read Dr Mullier's six 3IfsAndLoops programs and his four screenshots, and his documentation pages for Boolean, ConditionalCommand, CompoundCommand, If, Else, End, While, For and StoredProgram (Push/Pop). It wrote all of Feature 3 (if, else, end, while, for, boolean) and checked that every example program draws what the screenshots show (122 tests), then split the work into three commits; this one is the if/else part. One build warning (an XML comment pointing to a method that does not exist on that class) and one badly formed XML comment ("&&" in a test comment) were fixed. It also found that `ParseProgram(string program)` has a parameter with the same name as the `program` field, so the new code uses `this.program`. It built the zip, unzipped it onto a copy of main and ran the tests there (100 passed), and compiled the app code against its Avalonia stand-in.
+
+**AI response (full):**
+````
+**Commits so far** (I checked GitHub just now, read-only):
+- **Assignment 2 has 10 commits on `main`:**
+  - **8** you made from your Mac: Step 0, 4 for Feature 1 and 3 for Feature 2.
+  - **2** merge commits from pull requests #5 and #6.
+- **Whole repo, including Assignment 1: 37 commits.**
+- Every branch is merged into `main`, so nothing is left over.
+
+**Feature 3 plan:** 3 commits, then pull request #7.
+1. **if / else / end if** ← now
+2. **while**
+3. **for**
+
+I've read all 6 of Duncan's IfsAndLoops programs and his 4 screenshots.
+
+## Part 1: `if` / `else` / `end if` (`f3_part1.zip`, 19 files)
+
+**What it adds:**
+- **`if control < 10` … `else` … `end if`.** The `else` is optional, and ifs can go inside other ifs, as in Duncan's `1unrestrictedIfs`.
+- **True/false variables:** `boolean big = radius > 50`, plus the words `true` and `false`.
+- **The class tree follows Duncan's docs:**
+  - `Boolean`
+  - → `ConditionalCommand`
+  - → `CompoundCommand`
+  - → `If`, `Else`, `End`
+- **Block matching uses a stack, as in Duncan's `Push`/`Pop`.** When the program is compiled, each `end` finds its own `if`. When it runs, `if` jumps by changing the program counter.
+
+**Syntax errors (nothing runs):**
+- an `if` with no `end if`
+- an `end if` with no `if`
+- two `else`s in one `if`
+- `end while` used to close an `if`
+- an `if` with no condition
+
+**Runtime error:** a condition that isn't true or false, e.g. `if x + 1`.
+
+**Safety stop:** a program is stopped after 100,000 steps, so a loop that never ends (possible from part 2) can't freeze the app.
+
+**Examples:** Duncan's 2 if programs, unchanged, are in `ExamplePrograms/3IfsAndLoops`.
+
+**Tests:** 24 new, **100 in total**. Here: 0 warnings, and all 100 pass.
+
+## On your Mac
+
+**1. Make the new branch.** Run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+git checkout main
+```
+```
+git pull
+```
+```
+git checkout -b feature3-boose-ifs-and-loops
+```
+
+**2. Download `f3_part1.zip`, then run these one at a time:**
+```
+unzip -o ~/Downloads/f3_part1.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 100, failed: 0, succeeded: 100**. 📸 Take a screenshot.
+
+**3. Test the app:**
+```
+dotnet run --project BOOSEApp
+```
+Then:
+1. Click **Load...** and open these folders: **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`1unrestrictedIfs.boose`**, then click **Open**.
+3. Click **Run**.
+
+You should see a **green quarter-circle inside a green square** in the top-left corner, the same as Duncan's first screenshot. 📸 Take a screenshot.
+
+**Don't commit yet.** I'll send the log entries and the commit commands after your screenshots.
+
+(One note: the assignment brief says the final submission is **11 Jan 2027, 12pm**. We'll still aim for your target of 5 Jan.)
+
+[Attached: f3_part1.zip containing the files below]
+
+--- BOOSE/Commands/Boolean.cs ---
+```csharp
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// boolean name or boolean name = expression – declares a true/false variable,
+    /// e.g. boolean big = radius > 50. Without an expression the variable starts as false.
+    /// It is also the base class of <see cref="ConditionalCommand"/> (if, while and for),
+    /// which keep the true/false result of their condition in <see cref="BoolValue"/>.
+    /// </summary>
+    public class Boolean : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Boolean()
+        {
+            Value = false;
+        }
+
+        /// <summary>The current value as a C# bool.</summary>
+        public bool BoolValue
+        {
+            get => Value is bool b && b;
+            set => Value = value;
+        }
+
+        /// <summary>
+        /// Keeps everything after "boolean" as one parameter (the name and the optional expression).
+        /// </summary>
+        /// <param name="ParameterList">The text after "boolean".</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks the declaration and adds the variable to the program (see <see cref="Evaluation.DeclareVariable"/>).
+        /// </summary>
+        /// <param name="parameter">The declaration as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            DeclareVariable(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+
+        /// <summary>
+        /// Gives the variable its starting value: the expression's value, or false.
+        /// </summary>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the expression is not true or false.</exception>
+        public override void Execute()
+        {
+            SetValue(Expression.Length == 0 ? BooseValue.FromBool(false) : Program.Evaluate(Expression));
+        }
+
+        /// <summary>
+        /// Stores a true/false value. Numbers and text are not allowed.
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the value is not true or false.</exception>
+        public override void SetValue(BooseValue value)
+        {
+            BoolValue = value.AsBool();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/ConditionalCommand.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for the commands that start or belong to a block of lines: if, else,
+    /// while, for and end. It extends <see cref="Boolean"/> because the result of the
+    /// block's condition is a true/false value (kept in <see cref="Boolean.BoolValue"/>).
+    /// <para>
+    /// At compile time each command records its <see cref="Position"/> in the program, and
+    /// blocks are matched with a stack in the <see cref="StoredProgram"/>: if, while and for
+    /// are pushed, and "end" pops the block it closes and tells it where the end is
+    /// (<see cref="EndPosition"/>). At run time the commands change the program counter
+    /// (PC) to jump past a block or back to its start.
+    /// </para>
+    /// </summary>
+    public abstract class ConditionalCommand : Boolean
+    {
+        /// <summary>Index of this command in the program (0 for the first command).</summary>
+        public int Position { get; protected set; }
+
+        /// <summary>
+        /// Index of the command that closes this block (its "end", or the "else" of an if).
+        /// Set at compile time when that command is reached.
+        /// </summary>
+        public int EndPosition { get; set; } = -1;
+
+        /// <summary>The result of the condition the last time it was tested.</summary>
+        public bool Condition
+        {
+            get => BoolValue;
+            protected set => BoolValue = value;
+        }
+
+        /// <summary>
+        /// The word that must follow "end" to close this block: "if", "while" or "for".
+        /// </summary>
+        public abstract string BlockType { get; }
+
+        /// <summary>
+        /// The line number of the command that opened this block, used in error messages
+        /// (for an else it is the line of its if).
+        /// </summary>
+        public virtual int OpeningLine => LineNumber;
+
+        /// <summary>
+        /// Keeps everything after the command word as one parameter, because a condition
+        /// such as "height > 50" or a for line such as "count = 1 to 10" has no commas.
+        /// </summary>
+        /// <param name="ParameterList">The text after the command word.</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Adds the command to the program, links it into the block structure and then
+        /// checks its parameters. The command is linked before its parameters are checked,
+        /// so a mistake in a condition does not also cause a confusing "end" error later.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        /// <exception cref="StoredProgramException">Thrown if the block structure is wrong.</exception>
+        public override void Compile()
+        {
+            ProcessParameters(parameterList);
+            Position = Program.Add(this);
+            LinkBlock();
+            CheckParameters(parameters);
+        }
+
+        /// <summary>
+        /// Links this command into the block structure at compile time. By default the
+        /// command starts a new block, so it is pushed onto the program's block stack.
+        /// </summary>
+        protected virtual void LinkBlock()
+        {
+            Program.Push(this);
+        }
+
+        /// <summary>
+        /// Called at compile time by the command that closes this block (an end, or an else
+        /// for an if). Records where the block finishes so the block can jump there when it runs.
+        /// </summary>
+        /// <param name="closer">The command that closes this block.</param>
+        public virtual void Close(ConditionalCommand closer)
+        {
+            EndPosition = closer.Position;
+        }
+
+        /// <summary>
+        /// Called at run time when the "end" of this block is reached. By default nothing
+        /// happens and the program carries on after the end (used by if).
+        /// </summary>
+        public virtual void EndReached()
+        {
+        }
+
+        /// <summary>
+        /// Checks at compile time that a condition is present and correctly written,
+        /// and that every variable it uses has been declared.
+        /// </summary>
+        /// <param name="condition">The condition, e.g. "height > 50".</param>
+        /// <exception cref="CommandException">Thrown if there is no condition.</exception>
+        /// <exception cref="ExpressionException">Thrown if the condition is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        protected void CheckCondition(string condition)
+        {
+            if (string.IsNullOrWhiteSpace(condition))
+            {
+                throw new CommandException($"{Name} needs a condition, e.g. {Name} height > 50");
+            }
+
+            Program.ValidateExpression(condition);
+            Expression = condition.Trim();
+        }
+
+        /// <summary>
+        /// Works out the condition at run time and stores the result in <see cref="Condition"/>.
+        /// </summary>
+        /// <returns>True if the condition is true.</returns>
+        /// <exception cref="ExpressionException">Thrown if the condition does not give true or false.</exception>
+        protected bool TestCondition()
+        {
+            BooseValue result = Program.Evaluate(Expression);
+            if (result.Kind != ValueKind.Bool)
+            {
+                throw new ExpressionException($"The condition \"{Expression}\" gives {result}, not true or false");
+            }
+
+            Condition = result.AsBool();
+            return Condition;
+        }
+
+        /// <summary>
+        /// Moves the program counter so the next command run is the one after this
+        /// block's end (or after the else of an if).
+        /// </summary>
+        protected void JumpPastEnd()
+        {
+            Program.PC = EndPosition + 1;
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/CompoundCommand.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for the block commands that are written as a command word and a condition
+    /// (if, while), and for the commands that close a block (else, end). It adds
+    /// <see cref="CorrespondingCommand"/>, the other half of the block: for an else it is
+    /// its if, and for an end it is the if, else, while or for that the end closes.
+    /// </summary>
+    public abstract class CompoundCommand : ConditionalCommand
+    {
+        /// <summary>
+        /// The command at the other end of the block (set at compile time), or null.
+        /// </summary>
+        public ConditionalCommand? CorrespondingCommand { get; protected set; }
+
+        /// <summary>
+        /// Checks the condition (see <see cref="ConditionalCommand.CheckCondition"/>).
+        /// </summary>
+        /// <param name="parameter">The condition as one item.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+            CheckCondition(parameter.Length == 0 ? string.Empty : parameter[0]);
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/If.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// if condition – runs the lines up to the matching "else" or "end if" only when the
+    /// condition is true. If there is an else, the lines between else and end if run
+    /// only when the condition is false. Ifs can be nested inside ifs and loops.
+    /// </summary>
+    public sealed class If : CompoundCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public If()
+        {
+        }
+
+        /// <summary>An if is closed by "end if".</summary>
+        public override string BlockType => "if";
+
+        /// <summary>The else of this if, or null if it has none.</summary>
+        public Else? ElseCommand { get; private set; }
+
+        /// <summary>
+        /// Called at compile time by an else: the if's true part now ends at the else.
+        /// </summary>
+        /// <param name="elseCommand">The else of this if.</param>
+        public void AddElse(Else elseCommand)
+        {
+            ElseCommand = elseCommand;
+            Close(elseCommand);
+        }
+
+        /// <summary>
+        /// Tests the condition. If it is false, jumps past the else (or past the end if).
+        /// </summary>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the condition does not give true or false.</exception>
+        public override void Execute()
+        {
+            if (!TestCondition())
+            {
+                JumpPastEnd();
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Else.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// else – the start of the lines of an if that run when its condition is false.
+    /// At compile time the else takes the place of its if on the block stack, so the
+    /// "end if" closes the else. When the true part of the if has run and the program
+    /// reaches the else, it jumps past the end if.
+    /// </summary>
+    public sealed class Else : CompoundCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Else()
+        {
+        }
+
+        /// <summary>An else is closed by "end if".</summary>
+        public override string BlockType => "if";
+
+        /// <summary>
+        /// Finds the if this else belongs to (it must be the innermost open block and must
+        /// not already have an else), takes it off the block stack and puts this else on.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if there is no if for this else.</exception>
+        protected override void LinkBlock()
+        {
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open == null)
+            {
+                throw new StoredProgramException("else has no matching if");
+            }
+
+            if (open is Else)
+            {
+                throw new StoredProgramException($"The if on line {open.OpeningLine} already has an else on line {open.LineNumber}");
+            }
+
+            if (open is not If ifCommand)
+            {
+                throw new StoredProgramException($"else must be inside an if, but the {open.BlockType} on line {open.OpeningLine} has not been ended");
+            }
+
+            Program.Pop();
+            ifCommand.AddElse(this);
+            CorrespondingCommand = ifCommand;
+            Program.Push(this);
+        }
+
+        /// <summary>The line of the if this else belongs to.</summary>
+        public override int OpeningLine => CorrespondingCommand?.LineNumber ?? LineNumber;
+
+        /// <summary>
+        /// Checks that else has nothing after it.
+        /// </summary>
+        /// <param name="parameter">The parameters (there should be none).</param>
+        /// <exception cref="CommandException">Thrown if there is anything after else.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            if (parameter.Length != 0)
+            {
+                throw new CommandException($"else does not take parameters, but found \"{parameter[0]}\"");
+            }
+        }
+
+        /// <summary>
+        /// Reached only after the true part of the if has run, so jumps past the end if.
+        /// </summary>
+        public override void Execute()
+        {
+            JumpPastEnd();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/End.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// end if, end while or end for – closes the innermost open block. At compile time it
+    /// checks that the word after "end" matches that block and tells the block where it ends.
+    /// At run time it lets the block decide what happens next (see
+    /// <see cref="ConditionalCommand.EndReached"/>): an if carries on, a while goes back to
+    /// test its condition again and a for counts on to its next value.
+    /// </summary>
+    public sealed class End : CompoundCommand
+    {
+        /// <summary>The words that can follow "end".</summary>
+        private static readonly string[] BlockWords = { "if", "while", "for" };
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public End()
+        {
+        }
+
+        /// <summary>The word after "end", e.g. "if". Empty until compiled.</summary>
+        public override string BlockType => parameterList.ToLowerInvariant();
+
+        /// <summary>
+        /// Checks the word after "end", finds the block it closes (the innermost open block),
+        /// takes that block off the block stack and tells it where it ends.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if "end" is not followed by if, while or for.</exception>
+        /// <exception cref="StoredProgramException">Thrown if there is no matching block.</exception>
+        protected override void LinkBlock()
+        {
+            string word = BlockType;
+            if (System.Array.IndexOf(BlockWords, word) < 0)
+            {
+                throw new CommandException("end must be followed by if, while or for, e.g. end if");
+            }
+
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open == null)
+            {
+                throw new StoredProgramException($"\"end {word}\" has no matching {word}");
+            }
+
+            if (open.BlockType != word)
+            {
+                throw new StoredProgramException($"\"end {word}\" does not match the {open.BlockType} on line {open.OpeningLine}");
+            }
+
+            Program.Pop();
+            open.Close(this);
+            CorrespondingCommand = open;
+        }
+
+        /// <summary>
+        /// Nothing more to check: the word after end was checked when the block was linked.
+        /// </summary>
+        /// <param name="parameter">The word after end.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+        }
+
+        /// <summary>
+        /// Tells the block this end closes that its end has been reached.
+        /// </summary>
+        public override void Execute()
+        {
+            CorrespondingCommand?.EndReached();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Evaluation.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for commands that hold or change a variable (int, real, array and
+    /// "name = expression"). The variable's current value is kept in <see cref="Value"/>.
+    /// </summary>
+    public abstract class Evaluation : Command, IEvaluation
+    {
+        /// <summary>Name of the variable, e.g. "total".</summary>
+        public string VarName { get; set; } = string.Empty;
+
+        /// <summary>Current value of the variable (an int or a double).</summary>
+        public object Value { get; set; } = 0;
+
+        /// <summary>The expression after the "=", e.g. "total + 1".</summary>
+        public string Expression { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Returns the variable's value so it can be used in an expression.
+        /// </summary>
+        /// <returns>The value.</returns>
+        /// <exception cref="VarException">Thrown if this kind of variable cannot be used in an expression.</exception>
+        public virtual BooseValue GetValue()
+        {
+            return BooseValue.FromObject(Value);
+        }
+
+        /// <summary>
+        /// Stores a new value in the variable. Derived classes convert it to their own type.
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="VarException">Thrown if the value cannot be stored in this variable.</exception>
+        public virtual void SetValue(BooseValue value)
+        {
+            throw new VarException($"\"{VarName}\" cannot be given a value");
+        }
+
+        /// <summary>
+        /// Splits the text after "int" or "real" into a name and an optional expression
+        /// ("radius = 50" gives "radius" and "50"; "width" gives "width" and ""), checks them,
+        /// and adds this variable to the program at compile time so that later lines can use it.
+        /// The expression is checked first, so "int x = x + 1" is an error when x is new.
+        /// </summary>
+        /// <param name="declaration">The text after the command word.</param>
+        /// <exception cref="CommandException">Thrown if the name is missing or "=" has nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or is already declared.</exception>
+        protected void DeclareVariable(string declaration)
+        {
+            string text = (declaration ?? string.Empty).Trim();
+            int equals = text.IndexOf('=');
+            string name = (equals < 0 ? text : text.Substring(0, equals)).Trim();
+            string expression = equals < 0 ? string.Empty : text.Substring(equals + 1).Trim();
+
+            if (name.Length == 0)
+            {
+                throw new CommandException($"{Name} needs a variable name, e.g. {Name} total = 0");
+            }
+
+            CheckVariableName(name);
+            if (equals >= 0 && expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the declaration of \"{name}\"");
+            }
+
+            if (Program.VariableExists(name))
+            {
+                throw new VarException($"Variable \"{name}\" has already been declared");
+            }
+
+            if (expression.Length > 0)
+            {
+                Program.ValidateExpression(expression);
+            }
+
+            VarName = name;
+            Expression = expression;
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
+        /// Checks that a variable name is allowed: it starts with a letter or _, then has
+        /// only letters, digits or _, and it is not the word true or false.
+        /// </summary>
+        /// <param name="name">The name to check.</param>
+        /// <exception cref="VarException">Thrown if the name is not allowed.</exception>
+        protected static void CheckVariableName(string name)
+        {
+            bool valid = name.Length > 0
+                && (char.IsLetter(name[0]) || name[0] == '_')
+                && name.All(c => char.IsLetterOrDigit(c) || c == '_');
+            if (!valid)
+            {
+                throw new VarException($"\"{name}\" is not a valid variable name");
+            }
+
+            if (name.Equals("true", StringComparison.OrdinalIgnoreCase) || name.Equals("false", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new VarException($"\"{name}\" cannot be a variable name because it means true or false");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/ExpressionNodes.cs ---
+```csharp
+using System.Globalization;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>
+    /// A part of a parsed expression (the Interpreter design pattern: each kind of part
+    /// knows how to work out its own value). For example, 2 * radius becomes a
+    /// <see cref="BinaryNode"/> with a <see cref="NumberNode"/> on the left and a
+    /// <see cref="VariableNode"/> on the right.
+    /// </summary>
+    public abstract class ExpressionNode
+    {
+        /// <summary>
+        /// Works out the value of this part of the expression.
+        /// </summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The value.</returns>
+        public abstract BooseValue Evaluate(Func<string, BooseValue> lookup);
+
+        /// <summary>
+        /// Adds the names of all variables used in this part to the list.
+        /// </summary>
+        /// <param name="names">The list to add to.</param>
+        public abstract void CollectVariables(List<string> names);
+    }
+
+    /// <summary>A number written in the expression, e.g. 50 or 15.5.</summary>
+    public sealed class NumberNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>
+        /// Creates the node. Numbers with a decimal point are reals, others are ints.
+        /// </summary>
+        /// <param name="text">The number as written.</param>
+        /// <exception cref="ExpressionException">Thrown if a whole number is too big for an int.</exception>
+        public NumberNode(string text)
+        {
+            if (text.Contains('.'))
+            {
+                value = BooseValue.FromReal(double.Parse(text, CultureInfo.InvariantCulture));
+            }
+            else if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int i))
+            {
+                value = BooseValue.FromInt(i);
+            }
+            else
+            {
+                throw new ExpressionException($"{text} is too big for an int");
+            }
+        }
+
+        /// <summary>Returns the number.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The number.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>A number uses no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
+    /// <summary>Text written in double quotes, e.g. "£".</summary>
+    public sealed class TextNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="text">The text without its quotes.</param>
+        public TextNode(string text)
+        {
+            value = BooseValue.FromText(text);
+        }
+
+        /// <summary>Returns the text.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The text.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>Text uses no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
+    /// <summary>The words true and false.</summary>
+    public sealed class BoolNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="value">True or false.</param>
+        public BoolNode(bool value)
+        {
+            this.value = BooseValue.FromBool(value);
+        }
+
+        /// <summary>Returns true or false.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The value.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>true and false use no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
+    /// <summary>A variable name, e.g. radius.</summary>
+    public sealed class VariableNode : ExpressionNode
+    {
+        /// <summary>Creates the node.</summary>
+        /// <param name="name">The variable name.</param>
+        public VariableNode(string name)
+        {
+            Name = name;
+        }
+
+        /// <summary>The variable name.</summary>
+        public string Name { get; }
+
+        /// <summary>Gets the variable's current value.</summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The value.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => lookup(Name);
+
+        /// <summary>Adds this variable's name.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names) => names.Add(Name);
+    }
+
+    /// <summary>An operator with one value after it: -x or !x.</summary>
+    public sealed class UnaryNode : ExpressionNode
+    {
+        private readonly string op;
+        private readonly ExpressionNode operand;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="op">The operator: -, + or !.</param>
+        /// <param name="operand">The value it applies to.</param>
+        public UnaryNode(string op, ExpressionNode operand)
+        {
+            this.op = op;
+            this.operand = operand;
+        }
+
+        /// <summary>Works out -x, +x or !x.</summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the value is the wrong kind.</exception>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup)
+        {
+            BooseValue v = operand.Evaluate(lookup);
+            switch (op)
+            {
+                case "!":
+                    return BooseValue.FromBool(!v.AsBool());
+                case "+":
+                    v.AsReal();
+                    return v;
+                default:
+                    return v.Kind == ValueKind.Int
+                        ? BooseValue.FromInt(checked(-v.AsInt()))
+                        : BooseValue.FromReal(-v.AsReal());
+            }
+        }
+
+        /// <summary>Adds the variables used by the operand.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names) => operand.CollectVariables(names);
+    }
+
+    /// <summary>
+    /// An operator between two values, e.g. 2 * radius, "£" + y, x &lt; 10, a &amp;&amp; b.
+    /// </summary>
+    public sealed class BinaryNode : ExpressionNode
+    {
+        private readonly string op;
+        private readonly ExpressionNode left;
+        private readonly ExpressionNode right;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="op">The operator.</param>
+        /// <param name="left">The value on the left.</param>
+        /// <param name="right">The value on the right.</param>
+        public BinaryNode(string op, ExpressionNode left, ExpressionNode right)
+        {
+            this.op = op;
+            this.left = left;
+            this.right = right;
+        }
+
+        /// <summary>
+        /// Works out the result. Rules: + with text joins text ("£" + 99.99 is "£99.99");
+        /// int with int gives an int (7 / 2 is 3); anything with a real gives a real;
+        /// comparisons give true/false; dividing by zero is an error.
+        /// </summary>
+        /// <param name="lookup">Gives the value of a variable from its name.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown for division by zero, an int that becomes too big, or values of the wrong kind.</exception>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup)
+        {
+            if (op == "&&")
+            {
+                return BooseValue.FromBool(left.Evaluate(lookup).AsBool() && right.Evaluate(lookup).AsBool());
+            }
+
+            if (op == "||")
+            {
+                return BooseValue.FromBool(left.Evaluate(lookup).AsBool() || right.Evaluate(lookup).AsBool());
+            }
+
+            BooseValue a = left.Evaluate(lookup);
+            BooseValue b = right.Evaluate(lookup);
+
+            if (op == "+" && (a.Kind == ValueKind.Text || b.Kind == ValueKind.Text))
+            {
+                return BooseValue.FromText(a.ToString() + b.ToString());
+            }
+
+            switch (op)
+            {
+                case "=":
+                case "==":
+                    return BooseValue.FromBool(AreEqual(a, b));
+                case "!=":
+                case "<>":
+                    return BooseValue.FromBool(!AreEqual(a, b));
+                case "<":
+                    return BooseValue.FromBool(a.AsReal() < b.AsReal());
+                case ">":
+                    return BooseValue.FromBool(a.AsReal() > b.AsReal());
+                case "<=":
+                    return BooseValue.FromBool(a.AsReal() <= b.AsReal());
+                case ">=":
+                    return BooseValue.FromBool(a.AsReal() >= b.AsReal());
+            }
+
+            if (a.Kind == ValueKind.Int && b.Kind == ValueKind.Int)
+            {
+                return BooseValue.FromInt(IntArithmetic(a.AsInt(), b.AsInt()));
+            }
+
+            return BooseValue.FromReal(RealArithmetic(a.AsReal(), b.AsReal()));
+        }
+
+        /// <summary>Adds the variables used on both sides.</summary>
+        /// <param name="names">The list to add to.</param>
+        public override void CollectVariables(List<string> names)
+        {
+            left.CollectVariables(names);
+            right.CollectVariables(names);
+        }
+
+        private int IntArithmetic(int a, int b)
+        {
+            try
+            {
+                switch (op)
+                {
+                    case "+": return checked(a + b);
+                    case "-": return checked(a - b);
+                    case "*": return checked(a * b);
+                    case "/":
+                        if (b == 0)
+                        {
+                            throw new ExpressionException("Division by zero");
+                        }
+
+                        return a / b;
+                    case "%":
+                        if (b == 0)
+                        {
+                            throw new ExpressionException("Division by zero");
+                        }
+
+                        return a % b;
+                    default:
+                        throw new ExpressionException($"Unknown operator {op}");
+                }
+            }
+            catch (OverflowException)
+            {
+                throw new ExpressionException($"The result of {a} {op} {b} is too big for an int");
+            }
+        }
+
+        private double RealArithmetic(double a, double b)
+        {
+            switch (op)
+            {
+                case "+": return a + b;
+                case "-": return a - b;
+                case "*": return a * b;
+                case "/":
+                    if (b == 0)
+                    {
+                        throw new ExpressionException("Division by zero");
+                    }
+
+                    return a / b;
+                case "%":
+                    if (b == 0)
+                    {
+                        throw new ExpressionException("Division by zero");
+                    }
+
+                    return a % b;
+                default:
+                    throw new ExpressionException($"Unknown operator {op}");
+            }
+        }
+
+        private static bool AreEqual(BooseValue a, BooseValue b)
+        {
+            if (a.IsNumber && b.IsNumber)
+            {
+                return a.AsReal() == b.AsReal();
+            }
+
+            return a.Kind == b.Kind && a.ToString() == b.ToString();
+        }
+    }
+}
+```
+
+--- BOOSE/Expressions/ExpressionParser.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Expressions
+{
+    /// <summary>
+    /// Turns expression text into a tree of <see cref="ExpressionNode"/> objects, using
+    /// recursive descent. Operator precedence, from lowest to highest:
+    /// || ; &amp;&amp; ; comparisons (= == != &lt;&gt; &lt; &gt; &lt;= &gt;=) ; + - ; * / % ;
+    /// unary - + ! ; numbers, "text", names and ( brackets ).
+    /// </summary>
+    public sealed class ExpressionParser
+    {
+        private readonly List<Token> tokens;
+        private int position;
+
+        private ExpressionParser(List<Token> tokens)
+        {
+            this.tokens = tokens;
+        }
+
+        /// <summary>
+        /// Parses a whole expression.
+        /// </summary>
+        /// <param name="expression">The expression, e.g. "2 * pi * radius".</param>
+        /// <returns>The root of the expression tree.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is empty or badly formed.</exception>
+        public static ExpressionNode Parse(string expression)
+        {
+            if (string.IsNullOrWhiteSpace(expression))
+            {
+                throw new ExpressionException("The expression is empty");
+            }
+
+            var parser = new ExpressionParser(Tokenizer.Tokenize(expression));
+            ExpressionNode root = parser.ParseOr();
+            if (parser.Current.Type != TokenType.End)
+            {
+                throw new ExpressionException($"Unexpected \"{parser.Current.Text}\" in \"{expression.Trim()}\"");
+            }
+
+            return root;
+        }
+
+        private Token Current => tokens[position];
+
+        private bool IsOperator(params string[] ops)
+        {
+            return Current.Type == TokenType.Operator && ops.Contains(Current.Text);
+        }
+
+        private ExpressionNode ParseOr()
+        {
+            ExpressionNode node = ParseAnd();
+            while (IsOperator("||"))
+            {
+                position++;
+                node = new BinaryNode("||", node, ParseAnd());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseAnd()
+        {
+            ExpressionNode node = ParseComparison();
+            while (IsOperator("&&"))
+            {
+                position++;
+                node = new BinaryNode("&&", node, ParseComparison());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseComparison()
+        {
+            ExpressionNode node = ParseAdditive();
+            while (IsOperator("=", "==", "!=", "<>", "<", ">", "<=", ">="))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseAdditive());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseAdditive()
+        {
+            ExpressionNode node = ParseMultiplicative();
+            while (IsOperator("+", "-"))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseMultiplicative());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseMultiplicative()
+        {
+            ExpressionNode node = ParseUnary();
+            while (IsOperator("*", "/", "%"))
+            {
+                string op = Current.Text;
+                position++;
+                node = new BinaryNode(op, node, ParseUnary());
+            }
+
+            return node;
+        }
+
+        private ExpressionNode ParseUnary()
+        {
+            if (IsOperator("-", "+", "!"))
+            {
+                string op = Current.Text;
+                position++;
+                return new UnaryNode(op, ParseUnary());
+            }
+
+            return ParsePrimary();
+        }
+
+        private ExpressionNode ParsePrimary()
+        {
+            Token token = Current;
+            switch (token.Type)
+            {
+                case TokenType.Number:
+                    position++;
+                    return new NumberNode(token.Text);
+                case TokenType.Text:
+                    position++;
+                    return new TextNode(token.Text);
+                case TokenType.Name:
+                    position++;
+                    if (token.Text.Equals("true", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new BoolNode(true);
+                    }
+
+                    if (token.Text.Equals("false", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new BoolNode(false);
+                    }
+
+                    return new VariableNode(token.Text);
+                case TokenType.LeftBracket:
+                    position++;
+                    ExpressionNode inside = ParseOr();
+                    if (Current.Type != TokenType.RightBracket)
+                    {
+                        throw new ExpressionException("Missing \")\"");
+                    }
+
+                    position++;
+                    return inside;
+                case TokenType.End:
+                    throw new ExpressionException("The expression ends too early");
+                default:
+                    throw new ExpressionException($"Unexpected \"{token.Text}\"");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/StoredProgram.cs ---
+```csharp
+using System.Collections;
+using System.Globalization;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// A compiled BOOSE program: the list of <see cref="Command"/> objects made by the
+    /// <see cref="Parser"/>, a program counter (PC) pointing at the next command, the
+    /// program's variables, and the canvas it draws on. <see cref="Run"/> executes the commands.
+    /// </summary>
+    public class StoredProgram : IStoredProgram, IEnumerable<Command>
+    {
+        private readonly List<Command> commands = new List<Command>();
+        private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+        private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
+        private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
+
+        /// <summary>
+        /// Creates an empty program that draws on the given canvas.
+        /// </summary>
+        /// <param name="canvas">The canvas the program's drawing commands use.</param>
+        /// <exception cref="ArgumentNullException">Thrown if canvas is null.</exception>
+        public StoredProgram(ICanvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>The canvas the program draws on.</summary>
+        public ICanvas Canvas { get; }
+
+        /// <summary>Program counter: the index of the next command to execute.</summary>
+        public virtual int PC { get; set; }
+
+        /// <summary>
+        /// The most commands <see cref="Run"/> will carry out before it stops the program,
+        /// so a loop that never ends cannot freeze the app. 100,000 by default.
+        /// </summary>
+        public int MaxSteps { get; set; } = 100_000;
+
+        /// <summary>Number of commands in the program.</summary>
+        public int Count => commands.Count;
+
+        /// <summary>
+        /// Gets the command at the given index.
+        /// </summary>
+        /// <param name="index">Index from 0.</param>
+        /// <returns>The command.</returns>
+        public Command this[int index] => commands[index];
+
+        /// <summary>
+        /// Adds a command to the end of the program.
+        /// </summary>
+        /// <param name="C">The command to add.</param>
+        /// <returns>The index at which it was added.</returns>
+        public virtual int Add(Command C)
+        {
+            commands.Add(C);
+            return commands.Count - 1;
+        }
+
+        /// <summary>
+        /// Adds (or replaces) a variable.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        public virtual void AddVariable(Evaluation Variable)
+        {
+            variables[Variable.VarName] = Variable;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool VariableExists(string varName)
+        {
+            return variables.ContainsKey(varName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the variable (the Int, Real or array command that declared it) with this name.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>The variable.</returns>
+        /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
+        public virtual Evaluation GetVariable(string varName)
+        {
+            if (!variables.TryGetValue(varName.Trim(), out Evaluation? variable))
+            {
+                throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return variable;
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string, e.g. "50" or "155.0".
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value as text.</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist, as IStoredProgram requires.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!VariableExists(varName))
+            {
+                throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return GetVariable(varName).GetValue().ToString();
+        }
+
+        /// <summary>
+        /// Returns true if the text is something to work out (not just a literal number).
+        /// </summary>
+        /// <param name="expression">The text to test.</param>
+        /// <returns>True if it is an expression.</returns>
+        public virtual bool IsExpression(string expression)
+        {
+            return !double.TryParse(expression.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the result as text, e.g. "2 * radius" gives "100".
+        /// </summary>
+        /// <param name="Exp">The expression.</param>
+        /// <returns>The result as text.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual string EvaluateExpression(string Exp)
+        {
+            return Evaluate(Exp).ToString();
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the typed result (int, real, text or true/false).
+        /// Each expression is parsed once and the tree is kept, so loops do not parse it again.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual BooseValue Evaluate(string expression)
+        {
+            return GetParsed(expression).Evaluate(name => GetVariable(name).GetValue());
+        }
+
+        /// <summary>
+        /// Checks an expression at compile time: it must be correctly written and every
+        /// variable it uses must already have been declared. Nothing is worked out.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        public virtual void ValidateExpression(string expression)
+        {
+            var names = new List<string>();
+            GetParsed(expression).CollectVariables(names);
+            foreach (string name in names)
+            {
+                if (!VariableExists(name))
+                {
+                    throw new VarException($"Variable \"{name}\" has not been declared");
+                }
+            }
+        }
+
+        private ExpressionNode GetParsed(string expression)
+        {
+            string key = (expression ?? string.Empty).Trim();
+            if (!parsedExpressions.TryGetValue(key, out ExpressionNode? node))
+            {
+                node = ExpressionParser.Parse(key);
+                parsedExpressions[key] = node;
+            }
+
+            return node;
+        }
+
+        /// <summary>
+        /// Pushes a block command (if, else, while or for) onto the block stack at compile
+        /// time, so the "end" that closes it can find it.
+        /// </summary>
+        /// <param name="Com">The block command.</param>
+        public virtual void Push(ConditionalCommand Com)
+        {
+            blocks.Push(Com);
+        }
+
+        /// <summary>
+        /// Takes the innermost open block off the block stack.
+        /// </summary>
+        /// <returns>The block command.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no open block, i.e. an end without an if, while or for.</exception>
+        public virtual ConditionalCommand Pop()
+        {
+            if (blocks.Count == 0)
+            {
+                throw new StoredProgramException("There is no if, while or for to end");
+            }
+
+            return blocks.Pop();
+        }
+
+        /// <summary>
+        /// Returns the innermost open block without taking it off the stack.
+        /// </summary>
+        /// <returns>The block command, or null if no block is open.</returns>
+        public virtual ConditionalCommand? PeekBlock()
+        {
+            return blocks.Count == 0 ? null : blocks.Peek();
+        }
+
+        /// <summary>
+        /// The blocks that have been opened but not ended, the first one opened first.
+        /// The parser reports each one as a syntax error after the last line.
+        /// </summary>
+        public IReadOnlyList<ConditionalCommand> OpenBlocks => blocks.Reverse().ToList();
+
+        /// <summary>
+        /// Sets the program counter back to the first command.
+        /// </summary>
+        public virtual void ResetProgram()
+        {
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns true if there are commands left to execute.
+        /// </summary>
+        /// <returns>True if the program counter has not reached the end.</returns>
+        public virtual bool Commandsleft()
+        {
+            return PC < commands.Count;
+        }
+
+        /// <summary>
+        /// Runs the program from the first command to the end. Commands such as if and while
+        /// can change the program counter to jump. If a command fails, the program stops and
+        /// a <see cref="StoredProgramException"/> reports the line number and the problem
+        /// (a run-time error). The program is also stopped after <see cref="MaxSteps"/>
+        /// commands, because it probably has a loop that never ends.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time or the program runs too long.</exception>
+        public virtual void Run()
+        {
+            ResetProgram();
+            int steps = 0;
+            while (Commandsleft())
+            {
+                Command command = commands[PC];
+                steps++;
+                if (steps > MaxSteps)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): the program was stopped after {MaxSteps} steps, it may have a loop that never ends");
+                }
+
+                PC++;
+                try
+                {
+                    command.Execute();
+                }
+                catch (BOOSEException e)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes all commands, variables and open blocks and resets the program counter.
+        /// </summary>
+        public virtual void Clear()
+        {
+            commands.Clear();
+            variables.Clear();
+            parsedExpressions.Clear();
+            blocks.Clear();
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns an enumerator over the commands in order.
+        /// </summary>
+        /// <returns>The enumerator.</returns>
+        public IEnumerator<Command> GetEnumerator()
+        {
+            return commands.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/Parser.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Turns BOOSE program text into a <see cref="StoredProgram"/>. Each line is split into
+    /// a command word and a parameter list, the <see cref="ICommandFactory"/> makes the
+    /// command object, and the command's Compile() checks its parameters and adds it to
+    /// the program. Syntax errors from every line are collected, so the user sees them all at once.
+    /// </summary>
+    public class Parser : IParser
+    {
+        /// <summary>
+        /// Matches an assignment line such as "width = 2*radius": a name, then "=" (but not "==").
+        /// </summary>
+        private static readonly Regex AssignmentPattern = new Regex(@"^[A-Za-z_]\w*\s*=(?!=)", RegexOptions.Compiled);
+
+        private readonly ICommandFactory factory;
+        private readonly StoredProgram program;
+        private readonly List<string> errors = new List<string>();
+
+        /// <summary>
+        /// Creates a parser that uses the given factory and adds commands to the given program.
+        /// </summary>
+        /// <param name="Factory">The factory that makes command objects.</param>
+        /// <param name="Program">The program to add the commands to.</param>
+        /// <exception cref="ArgumentNullException">Thrown if either argument is null.</exception>
+        public Parser(ICommandFactory Factory, StoredProgram Program)
+        {
+            factory = Factory ?? throw new ArgumentNullException(nameof(Factory));
+            program = Program ?? throw new ArgumentNullException(nameof(Program));
+        }
+
+        /// <summary>The line being parsed (1 for the first line).</summary>
+        public int CurrentLine { get; private set; }
+
+        /// <summary>Syntax errors found by the last call to <see cref="ParseProgram"/>.</summary>
+        public IReadOnlyList<string> Errors => errors;
+
+        /// <summary>
+        /// Parses one line, e.g. "moveto 100,150": makes the command, sets it up and compiles it
+        /// (which adds it to the program). A line such as "width = 2*radius" is an assignment:
+        /// the factory is asked for the command "=" and given the whole line.
+        /// </summary>
+        /// <param name="Line">One line of a BOOSE program.</param>
+        /// <returns>The new command.</returns>
+        /// <exception cref="ParserException">Thrown if the line is empty.</exception>
+        /// <exception cref="FactoryException">Thrown if the command word is not a BOOSE command.</exception>
+        /// <exception cref="CommandException">Thrown if the parameters are wrong.</exception>
+        public virtual ICommand ParseCommand(string Line)
+        {
+            string line = CleanLine(Line);
+            if (line.Length == 0)
+            {
+                throw new ParserException("Empty line: there is no command to parse");
+            }
+
+            string commandWord;
+            string parameterList;
+            if (AssignmentPattern.IsMatch(line))
+            {
+                commandWord = "=";
+                parameterList = line;
+            }
+            else
+            {
+                int split = line.IndexOfAny(new[] { ' ', '\t' });
+                commandWord = split < 0 ? line : line.Substring(0, split);
+                parameterList = split < 0 ? string.Empty : line.Substring(split + 1).Trim();
+            }
+
+            ICommand command = factory.MakeCommand(commandWord);
+            if (command is Command c)
+            {
+                c.LineNumber = CurrentLine;
+            }
+
+            command.Set(program, parameterList);
+            command.Compile();
+            return command;
+        }
+
+        /// <summary>
+        /// Parses a whole program, one line at a time. Blank lines and comment lines
+        /// (starting with *) are skipped.
+        /// </summary>
+        /// <param name="program">The program text, with lines separated by new lines.</param>
+        /// <exception cref="ParserException">Thrown after the last line if any line had a syntax error
+        /// or an if, while or for has no end; the message lists every error with its line number, one per line.</exception>
+        public virtual void ParseProgram(string program)
+        {
+            errors.Clear();
+            string[] lines = (program ?? string.Empty).Replace("\r\n", "\n").Split('\n');
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                CurrentLine = i + 1;
+                string line = CleanLine(lines[i]);
+                if (line.Length == 0 || line.StartsWith('*'))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    ParseCommand(line);
+                }
+                catch (BOOSEException e)
+                {
+                    errors.Add($"Line {CurrentLine}: {e.Message}");
+                }
+            }
+
+            foreach (ConditionalCommand block in this.program.OpenBlocks)
+            {
+                errors.Add($"Line {block.OpeningLine}: This {block.BlockType} has no \"end {block.BlockType}\"");
+            }
+
+            if (errors.Count > 0)
+            {
+                throw new ParserException(string.Join("\n", errors));
+            }
+        }
+
+        /// <summary>
+        /// Removes spaces, tabs and the invisible byte-order mark that some files start with.
+        /// </summary>
+        /// <param name="line">The raw line.</param>
+        /// <returns>The cleaned line.</returns>
+        private static string CleanLine(string line)
+        {
+            return (line ?? string.Empty).Replace("\uFEFF", string.Empty).Trim();
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/BooleanTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the boolean command and the words true and false.
+    /// </summary>
+    [TestClass]
+    public sealed class BooleanTests
+    {
+        /// <summary>
+        /// Runs a program and returns the text of the last thing written.
+        /// </summary>
+        /// <param name="program">The program.</param>
+        /// <returns>The text of the last TextShape.</returns>
+        private static string LastWritten(string program)
+        {
+            Canvas canvas = TestHelper.Run(program);
+            return ((TextShape)canvas.Shapes[canvas.Shapes.Count - 1]).Text;
+        }
+
+        /// <summary>
+        /// A boolean can be given the result of a comparison.
+        /// </summary>
+        [TestMethod]
+        public void Boolean_GivenComparison_HoldsResult()
+        {
+            Assert.AreEqual("true", LastWritten("int radius = 60\nboolean big = radius > 50\nwrite big"));
+            Assert.AreEqual("false", LastWritten("int radius = 40\nboolean big = radius > 50\nwrite big"));
+        }
+
+        /// <summary>
+        /// A boolean without a value starts as false, and true and false can be assigned.
+        /// </summary>
+        [TestMethod]
+        public void Boolean_WithoutValue_IsFalse_AndCanBeAssigned()
+        {
+            Assert.AreEqual("false", LastWritten("boolean done\nwrite done"));
+            Assert.AreEqual("true", LastWritten("boolean done\ndone = true\nwrite done"));
+            Assert.AreEqual("false", LastWritten("boolean done = TRUE\ndone = false\nwrite done"));
+        }
+
+        /// <summary>
+        /// A boolean cannot hold a number: this is found when the program runs.
+        /// </summary>
+        [TestMethod]
+        public void Boolean_GivenNumber_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("boolean done = 5"));
+
+            Assert.Contains("Runtime error on line 1", e.Message);
+            Assert.Contains("not true or false", e.Message);
+        }
+
+        /// <summary>
+        /// true and false cannot be used as variable names.
+        /// </summary>
+        [TestMethod]
+        public void TrueAndFalse_CannotBeVariableNames()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int true = 1"));
+
+            Assert.Contains("means true or false", e.Message);
+        }
+
+        /// <summary>
+        /// A boolean variable can be used as the condition of an if.
+        /// </summary>
+        [TestMethod]
+        public void Boolean_CanBeUsedAsCondition()
+        {
+            Canvas canvas = TestHelper.Run("boolean big = 10 > 5\nif big\ncircle 10\nend if\nif !big\ncircle 20\nend if");
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(10, ((CircleShape)canvas.Shapes[0]).Radius);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for if, else and end if, including the syntax errors for badly matched blocks.
+    /// </summary>
+    [TestClass]
+    public sealed class IfTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// When the condition is true, the lines inside the if run.
+        /// </summary>
+        [TestMethod]
+        public void If_TrueCondition_RunsLinesInside()
+        {
+            Canvas canvas = TestHelper.Run("int x = 5\nif x < 10\ncircle 10\nend if\ncircle 30");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// When the condition is false, the lines inside the if are skipped.
+        /// </summary>
+        [TestMethod]
+        public void If_FalseCondition_SkipsLinesInside()
+        {
+            Canvas canvas = TestHelper.Run("int x = 50\nif x < 10\ncircle 10\nend if\ncircle 30");
+
+            Assert.AreEqual("30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// With an else, only the true part runs when the condition is true.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_TrueCondition_RunsOnlyTruePart()
+        {
+            Canvas canvas = TestHelper.Run("int x = 5\nif x == 5\ncircle 10\nelse\ncircle 20\nend if\ncircle 30");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// With an else, only the else part runs when the condition is false.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_FalseCondition_RunsOnlyElsePart()
+        {
+            Canvas canvas = TestHelper.Run("int x = 6\nif x == 5\ncircle 10\nelse\ncircle 20\nend if\ncircle 30");
+
+            Assert.AreEqual("20,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// Conditions can use &amp;&amp; and ||, and the if can be inside another if.
+        /// </summary>
+        [TestMethod]
+        public void NestedIfs_WithAndOr_RunTheRightLines()
+        {
+            Canvas canvas = TestHelper.Run(
+                "int a = 3\nint b = 7\n" +
+                "if a > 1 && b > 1\n" +
+                "  if a > 5 || b > 5\ncircle 10\nelse\ncircle 20\nend if\n" +
+                "  circle 30\n" +
+                "end if");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// At compile time the if, else and end are linked: the if jumps to its else and the else to the end.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_Compile_LinksTheBlock()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram("if 1 < 2\ncircle 10\nelse\ncircle 20\nend if");
+
+            var ifCommand = (If)program[0];
+            var elseCommand = (Else)program[2];
+            var end = (End)program[4];
+            Assert.AreEqual(2, ifCommand.EndPosition);
+            Assert.AreSame(elseCommand, ifCommand.ElseCommand);
+            Assert.AreEqual(4, elseCommand.EndPosition);
+            Assert.AreSame(elseCommand, end.CorrespondingCommand);
+            Assert.IsEmpty(program.OpenBlocks);
+        }
+
+        /// <summary>
+        /// A condition that does not give true or false is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void If_ConditionNotTrueOrFalse_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("int x = 5\nif x + 1\ncircle 10\nend if"));
+
+            Assert.Contains("Runtime error on line 2", e.Message);
+            Assert.Contains("not true or false", e.Message);
+        }
+
+        /// <summary>
+        /// An if without a condition is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void If_WithoutCondition_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if\ncircle 10\nend if"));
+
+            Assert.Contains("Line 1: if needs a condition", e.Message);
+        }
+
+        /// <summary>
+        /// A mistake in the condition gives one error only, not an extra error at the end if.
+        /// </summary>
+        [TestMethod]
+        public void If_UndeclaredVariable_GivesOneError()
+        {
+            var program = new StoredProgram(new Canvas());
+            var parser = new Parser(new CommandFactory(), program);
+
+            Assert.ThrowsExactly<ParserException>(() => parser.ParseProgram("if size > 1\ncircle 10\nend if"));
+
+            Assert.HasCount(1, parser.Errors);
+            Assert.Contains("Line 1", parser.Errors[0]);
+            Assert.Contains("\"size\"", parser.Errors[0]);
+        }
+
+        /// <summary>
+        /// An if with no end if is a syntax error reported at the if's line.
+        /// </summary>
+        [TestMethod]
+        public void If_WithoutEndIf_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 5\nif 1 < 2\ncircle 10"));
+
+            Assert.Contains("Line 2: This if has no \"end if\"", e.Message);
+        }
+
+        /// <summary>
+        /// An end if with no if, and an else with no if, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void EndIfOrElse_WithoutIf_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10\nend if"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("else\ncircle 10"));
+
+            Assert.Contains("Line 2: \"end if\" has no matching if", e1.Message);
+            Assert.Contains("Line 1: else has no matching if", e2.Message);
+        }
+
+        /// <summary>
+        /// An if can only have one else.
+        /// </summary>
+        [TestMethod]
+        public void If_WithTwoElses_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nelse\ncircle 20\nelse\ncircle 30\nend if"));
+
+            Assert.Contains("Line 5: The if on line 1 already has an else on line 3", e.Message);
+        }
+
+        /// <summary>
+        /// "end while" cannot close an if, and "end" needs if, while or for after it.
+        /// </summary>
+        [TestMethod]
+        public void End_WrongWord_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nend while\nend if"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nend\nend if"));
+
+            Assert.Contains("Line 3: \"end while\" does not match the if on line 1", e1.Message);
+            Assert.Contains("Line 3: end must be followed by if, while or for", e2.Message);
+        }
+
+        /// <summary>
+        /// else does not take parameters.
+        /// </summary>
+        [TestMethod]
+        public void Else_WithParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nelse 5\ncircle 20\nend if"));
+
+            Assert.Contains("Line 3: else does not take parameters", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfsAndLoopsExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 3IfsAndLoops if example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class IfsAndLoopsExampleTests
+    {
+        /// <summary>The example program 3IfsAndLoops/1restrictedIfs.boose.</summary>
+        private const string RestrictedIfs =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "*change the value of width to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tpen 255,0,0\r\n" +
+            "\tcircle 20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/1unrestrictedIfs.boose.</summary>
+        private const string UnrestrictedIfs =
+            "*example of an if statement which will violate restrictions, you will need to replace the If class.\r\n" +
+            "*change the value of control to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tif control < 5\r\n" +
+            "\t\tpen 255,0,0\r\n" +
+            "\telse\r\n" +
+            "\t\tpen 0,0,255\r\n" +
+            "\tend if\r\n" +
+            "\tcircle 20\r\n" +
+            "\trect 20,20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "\trect 100,100\r\n" +
+            "end if";
+
+        private static readonly Colour Red = new Colour(255, 0, 0);
+        private static readonly Colour Green = new Colour(0, 255, 0);
+        private static readonly Colour Blue = new Colour(0, 0, 255);
+
+        /// <summary>
+        /// 1restrictedIfs: control is 50, so the else part draws a green circle of radius 100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedIfs_RunsElsePart()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedIfs);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 50 draws a green circle and square of size 100,
+        /// matching Dr Mullier's first screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control50_DrawsGreenCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 100, 100, false, Green), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 5 runs the else of the nested if: a blue circle and
+        /// square of size 20, matching Dr Mullier's second screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control5_DrawsBlueCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 5"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Blue), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Blue), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 3 runs the true part of the nested if: red.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control3_DrawsRedCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 3"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Red), canvas.Shapes[1]);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.AreEqual("else", ((Command)factory.MakeCommand(" Else ")).Name);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+| `2Variables` | Feature 2 – int, real and array variables |
+| `3IfsAndLoops` | Feature 3 – if/else, while and for loops |
+```
+
+--- ExamplePrograms/3IfsAndLoops/1restrictedIfs.boose ---
+```text
+*example of an if statement which won't violate restrictions
+*change the value of width to see the circle change size
+int control = 50
+if control < 10
+	pen 255,0,0
+	circle 20
+else
+	pen 0,255,0
+	circle 100
+end if
+```
+
+--- ExamplePrograms/3IfsAndLoops/1unrestrictedIfs.boose ---
+```text
+*example of an if statement which will violate restrictions, you will need to replace the If class.
+*change the value of control to see the circle change size
+int control = 50
+if control < 10
+	if control < 5
+		pen 255,0,0
+	else
+		pen 0,0,255
+	end if
+	circle 20
+	rect 20,20
+else
+	pen 0,255,0
+	circle 100
+	rect 100,100
+end if
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- The class tree follows Dr Mullier's documentation: `Boolean : Evaluation` → `ConditionalCommand` → `CompoundCommand` → `If`, `Else`, `End`. `Boolean` is also a real variable type (`boolean big = radius > 50`), and `ConditionalCommand` keeps the result of its condition in `BoolValue`.
+- `ConditionalCommand.Compile()` adds the command to the program, remembers its `Position` (its index in the program), then calls `LinkBlock()` and only then checks the parameters. Linking first means that a mistake in a condition gives one error, not a second confusing error at the `end if`.
+- Blocks are matched with a stack in `StoredProgram` (`Push`, `Pop`, `PeekBlock`). `If` pushes itself. `Else` checks that the innermost open block is an `If` without an else, pops it, tells the if where its true part ends (`AddElse`) and pushes itself. `End` checks that the word after it (if/while/for) matches the innermost block, pops it and calls `Close()`, which stores the end's position in `EndPosition`. After the last line, the parser reports every block that is still open ("This if has no "end if"").
+- At run time, `If.Execute()` tests the condition and, if it is false, sets the program counter to `EndPosition + 1`, which is just after the else (or just after the end if). `Else.Execute()` is only reached when the true part has run, so it jumps past the end if. `End.Execute()` calls `EndReached()` on its block, which does nothing for an if; while and for will override it in parts 2 and 3.
+- `TestCondition()` throws an ExpressionException if the condition does not give true or false, which becomes a run-time error with the line number. `true` and `false` are now words in expressions (`BoolNode`) and cannot be used as variable names.
+- `StoredProgram.Run()` counts the commands it runs and stops after `MaxSteps` (100,000), so a loop that never ends gives an error instead of freezing the app.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- `ConditionalCommand` extends `Boolean` (and so `Evaluation`) because that is Dr Mullier's design, but an if is not a variable: it inherits `VarName` and `DeclareVariable()` that it never uses. This is inheritance for reuse, not a true "is a" relationship.
+- The words that may follow `end` are a fixed list inside `End`, so adding `end method` in Feature 4 means changing `End`. A cleaner design would let each block type register its own word.
+- Whether a condition gives true/false is only checked at run time, so `if x + 1` is not found until the program runs.
+- Errors for blocks with no end are added after all the other errors, so the error list is not always in line order.
+- The 100,000-step limit is a guess. A very long but correct program could hit it; it can be changed with the `MaxSteps` property, but not from the app.
+- `boolean` is not in Dr Mullier's BOOSE guide; it is an extra the AI added because his class tree has a Boolean class.
+
+**Commit:** Feature 3 part 1 (see Entry 48).
+
+---
+
+### Entry 47 – 2026-12-24 13:19 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE1
+```
+[Screenshots: terminal – git checkout -b feature3-boose-ifs-and-loops, unzip of 19 files, dotnet build succeeded, dotnet test "total: 100, failed: 0, succeeded: 100", dotnet run; the BOOSE app still showing its start-up program (green circle and red rectangle)]
+
+**AI response (full):**
+````
+Your build and tests are fine: **100 out of 100 passed**, with no warnings. You're on the new branch `feature3-boose-ifs-and-loops`, and VS Code shows 19 changed files, which is the 19 files in the zip.
+
+The app opened, but it's still showing the program it starts with (the green circle and red rectangle). The if program hasn't been loaded yet.
+
+**In the BOOSE window:**
+1. Click **Load...**. A file window opens. If you can't see it, press **Cmd + Tab** to find it.
+2. Click **Desktop** on the left. Then double-click these folders, one at a time: **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **3IfsAndLoops**
+3. Click **`1unrestrictedIfs.boose`** once, then click **Open**.
+4. The program box should now start with `*example of an if statement which will violate...`. Click **Run**.
+
+You should see a **green quarter-circle inside a green square** in the top-left corner. 📸 Take a screenshot.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI noticed that the app showed the start-up program, not the if example, so the Load step had not been done yet.
+
+---
+
+### Entry 48 – 2026-12-24 13:20 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 1unrestrictedIfs.boose loaded and run – a green quarter-circle inside a green 100 x 100 square in the top-left corner; message "Program ran successfully: 14 commands, 2 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: it matches Duncan's first screenshot (control = 50, so the outer else draws the green circle and square). "14 commands" is right: the program has 14 lines that are not comments.
+
+[Attached: log_entries_40_48.md]
+
+The rest of this reply gave me the commit steps for part 1: close the app, add log_entries_40_48.md to the log and check there are 49 headings, check with `git add --dry-run . | wc -l` that 20 files will be committed, then commit "Feature 3 part 1: if, else and end if with boolean variables, block matching, unit tests and the if example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The drawing matches Dr Mullier's 1unrestrictedIfs1.png exactly, including the nested if being skipped.
+
+**Commit:** Feature 3 part 1: if, else and end if with boolean variables, block matching, unit tests and the if example programs
+
+---
+
+### Entry 49 – 2026-12-24 13:23 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: terminal tab titled "dotnet" – the app was still running, and the cd, cat, grep and git add --dry-run lines I had typed were shown but had not run]
+
+**AI response (full):**
+````
+Nothing has run yet. The app is still running in that terminal (the tab title says **dotnet**), so the lines you typed are just waiting.
+
+**1. Stop the app.** Click inside the terminal, then press **Control + C** (Control, not Cmd). You should get a normal prompt ending in `%`, and the BOOSE window should close.
+
+**2. Check the log before adding anything:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+- If it says **40**, the log entries haven't been added yet. Run this, then run the `grep` line again. It should now say **49**:
+```
+cat ~/Downloads/log_entries_40_48.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+- If it already says **49**, the entries are already in the log. Don't run `cat` again, or they'll be added twice.
+
+**3. Check the file count:**
+```
+git add --dry-run . | wc -l
+```
+It should say **20**.
+
+📸 Send me a screenshot showing **49** and **20** before you commit.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI saw from the tab title that the app was still running. Its advice to check the count before running `cat` was right, but its claim that "nothing has run yet" turned out to be wrong: the waiting lines ran as soon as the app closed (see Entry 50). It should have warned me earlier to close the app before typing more commands.
+
+---
+
+### Entry 50 – 2026-12-24 13:24 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: the waiting lines ran when the app closed (grep 49, dry run 20); then I checked again (49) and ran the cat line again]
+
+**AI response (full):**
+````
+The log entries have been added twice. The waiting lines ran when the app closed, which added them once and gave you 49 and 20, both correct. Then the last `cat` command added them a second time, so the log now has **58** headings.
+
+The fix is quick. First reset the log to the last committed version (40 headings), then add the entries once. Run these **one at a time**:
+
+```
+git restore 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **40**. Then:
+```
+cat ~/Downloads/log_entries_40_48.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **49**. Then:
+```
+git add --dry-run . | wc -l
+```
+That should say **20**.
+
+📸 Send me a screenshot showing **40**, **49** and **20**. Don't commit yet.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI spotted that the second `cat` had added the nine entries again, and fixed it safely: `git restore` puts the log back to the last committed version (40 headings), so the entries could be added exactly once. This mistake came from my running the same command twice, but the AI's instructions in Entry 49 made it easy to do.
+
+---
+
+### Entry 51 – 2026-12-24 13:25 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git restore, grep 40, cat once, grep 49, git add --dry-run 20]
+
+**AI response (full):**
+````
+Everything checks out: the log went back to **40**, then to **49** after adding the entries once, and **20** files are ready. Now commit and push. Run these **one at a time**, and wait for each one to finish before typing the next:
+
+```
+git add .
+```
+```
+git commit -m "Feature 3 part 1: if, else and end if with boolean variables, block matching, unit tests and the if example programs"
+```
+```
+git push -u origin feature3-boose-ifs-and-loops
+```
+
+📸 Send me a screenshot of the terminal. I'll check the commit on GitHub and then send part 2 (`while`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. All three numbers were checked before committing.
+
+---
+
+### Entry 52 – 2026-12-24 13:26 – Branch: `feature3-boose-ifs-and-loops`
+
+**Prompt:**
+```
+HERE!
+```
+[Screenshot: git commit "[feature3-boose-ifs-and-loops bd95e7d] Feature 3 part 1…" (20 files changed, 3354 insertions, 9 deletions); git push -u origin "* [new branch] feature3-boose-ifs-and-loops -> feature3-boose-ifs-and-loops"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit bd95e7d: its parent is main (5d6ebc0), all 19 files are identical to its copies, the log has 49 headings, and the log is byte-for-byte the old log plus log_entries_40_48.md (so the double `cat` was fully undone). It took the while code it had already written and tested, made the part 2 zip (7 files), unzipped it on top of my pushed branch and ran all the tests there (108 passed, no warnings).
+
+**AI response (full):**
+````
+**Part 1 is on GitHub.** I checked it read-only:
+- Commit `bd95e7d` is on `feature3-boose-ifs-and-loops`, and it comes straight after `main` (`5d6ebc0`).
+- All 19 files are identical to mine.
+- The log has **49** headings, each entry once. It matches the old log plus `log_entries_40_48.md` byte for byte, so the double `cat` was fully undone.
+
+## Part 2: `while` (`f3_part2.zip`, 7 files)
+
+**What it adds:**
+- **`while height > 50` … `end while`.** The condition is tested before every pass, so if it's false at the start the loop doesn't run at all.
+- **How it works:** `While` reuses the part 1 classes. It is a `CompoundCommand`, and when its condition is false it jumps past `end while`. At `end while`, `End` calls `EndReached()`, which sends the program counter back to the `while` to test the condition again. `End` itself didn't need to change.
+- **Loops inside loops work**, and so do ifs inside loops, as in Duncan's `2unrestrictedWhiles`.
+- **Safety stop:** a loop that never ends (e.g. `while x < 1` with `x` never changing) is stopped after 100,000 steps with a runtime error, so the app doesn't freeze.
+- **Examples:** Duncan's 2 while programs are in `ExamplePrograms/3IfsAndLoops`, unchanged.
+- **Tests:** 8 new (6 in `WhileTests`, plus Duncan's 2 while examples checked against his screenshot), **108 in total**.
+
+I unzipped it on top of your pushed branch and ran the tests: no warnings, and all 108 pass.
+
+## On your Mac
+
+**1. Download `f3_part2.zip`, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f3_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 108, failed: 0, succeeded: 108**. 📸 Take a screenshot.
+
+**2. Test the app:**
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...**, then go to **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`2unrestrictedWhiles.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **4 pink circles, 3 blue circles and 4 green squares**, the same as Duncan's while screenshot. 📸 Take a screenshot.
+
+**3. Close the BOOSE window** (the red button at the top left) **before typing anything else in the terminal.** Last time, the commands you typed while the app was open were held back and then all ran at once when it closed.
+
+Don't commit yet. I'll send the log entries and the commit commands after your screenshots.
+
+[Attached: f3_part2.zip containing the files below]
+
+--- BOOSE/Commands/While.cs ---
+```csharp
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// while condition – runs the lines up to the matching "end while" again and again
+    /// while the condition is true. The condition is tested before each pass, so if it is
+    /// false at the start the lines do not run at all.
+    /// </summary>
+    public sealed class While : CompoundCommand
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public While()
+        {
+        }
+
+        /// <summary>A while is closed by "end while".</summary>
+        public override string BlockType => "while";
+
+        /// <summary>
+        /// Tests the condition. If it is false, jumps past the end while.
+        /// </summary>
+        /// <exception cref="Exceptions.ExpressionException">Thrown if the condition does not give true or false.</exception>
+        public override void Execute()
+        {
+            if (!TestCondition())
+            {
+                JumpPastEnd();
+            }
+        }
+
+        /// <summary>
+        /// At the end while, goes back to the while so its condition is tested again.
+        /// </summary>
+        public override void EndReached()
+        {
+            Program.PC = Position;
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                case "while":
+                    return new While();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/WhileTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for while and end while, and for the step limit that stops loops that never end.
+    /// </summary>
+    [TestClass]
+    public sealed class WhileTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// The lines inside the while run until the condition is false.
+        /// </summary>
+        [TestMethod]
+        public void While_RunsUntilConditionIsFalse()
+        {
+            Canvas canvas = TestHelper.Run("int r = 10\nwhile r <= 40\ncircle r\nr = r + 10\nend while\ncircle 99");
+
+            Assert.AreEqual("10,20,30,40,99", Radii(canvas));
+        }
+
+        /// <summary>
+        /// When the condition is false at the start, the lines inside never run.
+        /// </summary>
+        [TestMethod]
+        public void While_FalseAtStart_RunsZeroTimes()
+        {
+            Canvas canvas = TestHelper.Run("int r = 50\nwhile r < 10\ncircle r\nr = r + 1\nend while\ncircle 99");
+
+            Assert.AreEqual("99", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A while can be inside another while (3 x 2 = 6 circles).
+        /// </summary>
+        [TestMethod]
+        public void NestedWhiles_RunInnerLoopEachTime()
+        {
+            Canvas canvas = TestHelper.Run(
+                "int i = 1\nint j = 0\n" +
+                "while i <= 3\n" +
+                "  j = 1\n" +
+                "  while j <= 2\ncircle i * 10 + j\nj = j + 1\nend while\n" +
+                "  i = i + 1\n" +
+                "end while");
+
+            Assert.AreEqual("11,12,21,22,31,32", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A loop that never ends is stopped with a run-time error instead of freezing the app.
+        /// </summary>
+        [TestMethod]
+        public void While_NeverEnding_IsStoppedByStepLimit()
+        {
+            var program = new StoredProgram(new Canvas()) { MaxSteps = 1000 };
+            new Parser(new CommandFactory(), program).ParseProgram("int x = 0\nwhile x < 1\nx = 0\nend while");
+
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => program.Run());
+
+            Assert.Contains("stopped after 1000 steps", e.Message);
+            Assert.Contains("loop that never ends", e.Message);
+        }
+
+        /// <summary>
+        /// A while with no end while, and an end while with no while, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void While_BadlyMatched_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x = 1\nwhile x < 5\nx = x + 1"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10\nend while"));
+
+            Assert.Contains("Line 2: This while has no \"end while\"", e1.Message);
+            Assert.Contains("Line 2: \"end while\" has no matching while", e2.Message);
+        }
+
+        /// <summary>
+        /// An if inside a while must be ended before the end while.
+        /// </summary>
+        [TestMethod]
+        public void EndWhile_InsideOpenIf_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int x = 1\nwhile x < 5\nif x > 2\nx = x + 1\nend while\nend if"));
+
+            Assert.Contains("Line 5: \"end while\" does not match the if on line 3", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfsAndLoopsExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 3IfsAndLoops example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class IfsAndLoopsExampleTests
+    {
+        /// <summary>The example program 3IfsAndLoops/1restrictedIfs.boose.</summary>
+        private const string RestrictedIfs =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "*change the value of width to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tpen 255,0,0\r\n" +
+            "\tcircle 20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/1unrestrictedIfs.boose.</summary>
+        private const string UnrestrictedIfs =
+            "*example of an if statement which will violate restrictions, you will need to replace the If class.\r\n" +
+            "*change the value of control to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tif control < 5\r\n" +
+            "\t\tpen 255,0,0\r\n" +
+            "\telse\r\n" +
+            "\t\tpen 0,0,255\r\n" +
+            "\tend if\r\n" +
+            "\tcircle 20\r\n" +
+            "\trect 20,20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "\trect 100,100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/2restriclesWhiles.boose.</summary>
+        private const string RestrictedWhiles =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 100\r\n" +
+            "pen 255,128,0\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 25,25\r\n" +
+            "rect 100,100";
+
+        /// <summary>The example program 3IfsAndLoops/2unrestrictedWhiles.boose.</summary>
+        private const string UnrestrictedWhiles =
+            "*example of a while statement which will violate restrictions, you will need to replace the While class.\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 150\r\n" +
+            "pen 255,128,128\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "\tif height < 100\r\n" +
+            "\t\tpen 0,128,255\r\n" +
+            "\tend if\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 50,50\r\n" +
+            "height = 50\r\n" +
+            "while height > 10\r\n" +
+            "\trect height, height\r\n" +
+            "\theight = height - 10\r\n" +
+            "end while\r\n";
+
+        private static readonly Colour Red = new Colour(255, 0, 0);
+        private static readonly Colour Green = new Colour(0, 255, 0);
+        private static readonly Colour Blue = new Colour(0, 0, 255);
+
+        /// <summary>
+        /// Lists the radius of every circle drawn with the given colour, e.g. "10,30,50".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <param name="colour">The colour to look for.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas, Colour colour)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Where(c => c.Colour == colour).Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// 1restrictedIfs: control is 50, so the else part draws a green circle of radius 100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedIfs_RunsElsePart()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedIfs);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 50 draws a green circle and square of size 100,
+        /// matching Dr Mullier's first screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control50_DrawsGreenCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 100, 100, false, Green), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 5 runs the else of the nested if: a blue circle and
+        /// square of size 20, matching Dr Mullier's second screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control5_DrawsBlueCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 5"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Blue), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Blue), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 3 runs the true part of the nested if: red.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control3_DrawsRedCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 3"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Red), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 2restriclesWhiles draws orange circles of radius 100, 85, 70 and 55, then a green square.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedWhiles_DrawsFourCirclesAndASquare()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedWhiles);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("100,85,70,55", Radii(canvas, new Colour(255, 128, 0)));
+            Assert.AreEqual(new CircleShape(100, 100, 100, false, new Colour(255, 128, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(25, 25, 100, 100, false, Green), canvas.Shapes[4]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedWhiles: four pink circles, then (after height drops below 100) three blue
+        /// circles, then four green squares, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedWhiles_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedWhiles);
+
+            Assert.HasCount(11, canvas.Shapes);
+            Assert.AreEqual("150,135,120,105", Radii(canvas, new Colour(255, 128, 128)));
+            Assert.AreEqual("90,75,60", Radii(canvas, new Colour(0, 128, 255)));
+            Assert.AreEqual(
+                "50,40,30,20",
+                string.Join(",", canvas.Shapes.OfType<RectShape>().Where(r => r.X == 50 && r.Y == 50 && r.Colour == Green).Select(r => r.Width)));
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/3IfsAndLoops/2restriclesWhiles.boose ---
+```text
+*example of an if statement which won't violate restrictions
+moveto 100,100
+int width = 9
+int height = 100
+pen 255,128,0
+while height > 50
+	circle height
+	height = height - 15
+end while
+pen 0,255,0
+moveto 25,25
+rect 100,100
+```
+
+--- ExamplePrograms/3IfsAndLoops/2unrestrictedWhiles.boose ---
+```text
+*example of a while statement which will violate restrictions, you will need to replace the While class.
+moveto 100,100
+int width = 9
+int height = 150
+pen 255,128,128
+while height > 50
+	circle height
+	height = height - 15
+	if height < 100
+		pen 0,128,255
+	end if
+end while
+pen 0,255,0
+moveto 50,50
+height = 50
+while height > 10
+	rect height, height
+	height = height - 10
+end while
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `While` is a `CompoundCommand`, so it gets the condition checking and block linking from part 1 for free: at compile time it is pushed onto the block stack, and the `end while` that pops it stores its position in `EndPosition`.
+- `While.Execute()` tests the condition; if it is false it jumps to the command after `end while`. When the body has run and the program reaches `end while`, `End.Execute()` calls `While.EndReached()`, which sets the program counter back to the while itself, so the condition is tested again. `End` did not change at all, which shows the `EndReached()` hook from part 1 working as planned.
+- `While_NeverEnding_IsStoppedByStepLimit` sets `MaxSteps` to 1000 on its own program, so the test is fast but still proves that a loop that never ends gives a run-time error.
+- `EndWhile_InsideOpenIf_IsSyntaxError` checks that blocks must be closed in order: an `end while` while an if is still open is reported at the right line.
+- `UnrestrictedWhiles_MatchesScreenshot` checks Dr Mullier's example: 4 pink circles (150, 135, 120, 105), 3 blue circles (90, 75, 60) after the if inside the loop changes the pen, and 4 green squares (50, 40, 30, 20).
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Each pass through a while runs two extra commands (the while and the end), so the 100,000-step limit counts them too; a loop with a short body hits the limit after about 33,000 passes, not 100,000.
+- The example test finds the squares by their position (50,50) and colour, so it would still pass if extra shapes were drawn elsewhere; the total count (11) makes up for this.
+- The while code was written at the same time as part 1 and only split off afterwards, so this commit shows a finished step rather than the real order the code was written in.
+
+**Commit:** Feature 3 part 2 (see Entry 54).
+
+---
+
+### Entry 53 – 2026-12-24 13:29 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f3_part2.zip (7 files), dotnet build succeeded, dotnet test "total: 108, failed: 0, succeeded: 108"; VS Code shows 7 changes]
+
+**AI response (full):**
+````
+The build has no warnings and **all 108 tests pass**. VS Code shows **7** changed files, which matches the 7 files in the zip.
+
+Now test the app:
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...**. Go to **Desktop** → **ASEportfolio2026** → **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`2unrestrictedWhiles.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **4 pink circles, 3 blue circles and 4 green squares** in the top-left. 📸 Take a screenshot.
+
+When you've taken the screenshot, **close the BOOSE window** with the red button at the top left. Do this before you type anything else in the terminal.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 54 – 2026-12-24 13:31 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 2unrestrictedWhiles.boose loaded and run – 4 pink circles, 3 blue circles and 4 green squares; message "Program ran successfully: 18 commands, 11 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: 4 pink circles, 3 blue circles and 4 green squares, the same as Duncan's while screenshot. "18 commands, 11 shapes" is right: 18 lines that are not comments, and 7 circles + 4 squares.
+
+[Attached: log_entries_49_54.md]
+
+The rest of this reply gave me the commit steps for part 2: close the app, add log_entries_49_54.md to the log and check there are 55 headings, check with `git add --dry-run . | wc -l` that 8 files will be committed, then commit "Feature 3 part 2: while and end while with unit tests and the while example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The drawing matches Dr Mullier's 2unrestrictedWhiles.png, including the pen changing colour inside the loop.
+
+**Commit:** Feature 3 part 2: while and end while with unit tests and the while example programs
+
+---
+
+### Entry 55 – 2026-12-24 13:32 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the cd and grep lines I had typed while the app was open ran when it closed; grep shows 49]
+
+**AI response (full):**
+````
+The count is **49**, so nothing has been added twice this time. You're also in the right folder (`ASEportfolio2026 %`). The lines you typed earlier ran when the app closed, but they were only `cd` and `grep`, which change nothing.
+
+Now run these **one at a time**. Run the `cat` line **only once**:
+```
+cat ~/Downloads/log_entries_49_54.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It should say **55**.
+```
+git add --dry-run . | wc -l
+```
+It should say **8**.
+
+📸 Send me a screenshot showing **55** and **8**, and don't commit yet.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked that only harmless commands (cd and grep) had run, and reminded me to run `cat` only once.
+
+---
+
+### Entry 56 – 2026-12-24 13:33 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: cat log_entries_49_54.md, grep 55, git add --dry-run 8]
+
+**AI response (full):**
+````
+Both numbers are right: the log has **55** entries and **8** files are ready. Run these **one at a time**:
+```
+git add .
+```
+```
+git commit -m "Feature 3 part 2: while and end while with unit tests and the while example programs"
+```
+```
+git push
+```
+
+📸 Send me a screenshot of the terminal. I'll check the commit on GitHub, then send part 3 (`for`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 57 – 2026-12-24 13:35 – Branch: `feature3-boose-ifs-and-loops`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit "[feature3-boose-ifs-and-loops 1ff48fc] Feature 3 part 2…" (8 files changed, 1002 insertions, 3 deletions); git push "bd95e7d..1ff48fc"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 1ff48fc: its parent is bd95e7d, all 23 Feature 3 files so far are identical to its copies, and the log has 55 headings and is byte-for-byte the previous log plus log_entries_49_54.md. It made the part 3 zip (7 files) from the for code it had already written and tested, checked that Dr Mullier's two for programs were copied byte for byte, unzipped the zip on top of my pushed branch and ran all the tests there (122 passed, no warnings).
+
+**AI response (full):**
+````
+**Part 2 is on GitHub.** I checked it read-only:
+- Commit `1ff48fc` comes straight after part 1 (`bd95e7d`).
+- All the Feature 3 files so far (23) are identical to mine.
+- The log has **55** headings, and it matches exactly, with each entry once.
+
+## Part 3: `for` (`f3_part3.zip`, 7 files)
+
+**What it adds:**
+- **`for count = 1 to 10 step 2` … `end for`.** The first and last values are both included, so this gives 1, 3, 5, 7, 9.
+- **`step` is optional** (1 if you leave it out) and **can be negative** to count down, e.g. `for count = 20 to 1 step -2`.
+- **The loop variable:** if it hasn't been declared, `for` declares it as an `int`. A second `for` can use the same name again, as Duncan's `3unrestrictedFors` does. It must be an `int`: a `real` loop variable is a syntax error.
+- **Expressions everywhere:** the start, end and step can use variables, e.g. `for r = low * 2 to low * 4 step size`.
+- **How it works:** at `end for`, `End` calls `For.EndReached()` (the same hook `while` uses). It adds the step and jumps back into the loop if the value is still in range. `End` still didn't need to change.
+
+**Errors:**
+- **Syntax errors:** `for i = 1 until 3` (wrong form), a `for` with no `end for`, or `end if` used to close a `for`.
+- **Runtime error:** a step of 0, because that loop would never end.
+
+**Examples:** Duncan's 2 for programs are in `ExamplePrograms/3IfsAndLoops`, unchanged.
+
+**Tests:** 14 new (12 in `ForTests`, plus Duncan's 2 for examples checked against his screenshot: 10 red, 10 green and 21 blue circles), **122 in total**.
+
+I unzipped it on top of your pushed branch: no warnings, and all 122 pass.
+
+## On your Mac
+
+**1. Download `f3_part3.zip`, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f3_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 122, failed: 0, succeeded: 122**. 📸 Take a screenshot.
+
+**2. Test the app:**
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...** and go to **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`3unrestrictedFors.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **lots of red, green and blue rings** filling the canvas, the same as Duncan's for screenshot. The message should say **41 shapes drawn**. 📸 Take a screenshot.
+
+**3. Close the BOOSE window** (the red button) **before typing anything else.**
+
+Don't commit yet. I'll send the log entries and the commit commands after your screenshots.
+
+[Attached: f3_part3.zip containing the files below]
+
+--- BOOSE/Commands/For.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// for count = from to to step step – runs the lines up to the matching "end for" once for
+    /// each value of the loop variable, from the first value to the last value (both included).
+    /// The step is optional (1 if left out) and can be negative to count down, e.g.
+    /// for count = 20 to 1 step -2. The loop variable is an int; if it has not been declared,
+    /// the for declares it.
+    /// </summary>
+    public sealed class For : ConditionalCommand
+    {
+        /// <summary>
+        /// Matches "name = from to to" with an optional "step step". Each part can be an expression.
+        /// </summary>
+        private static readonly Regex ForPattern = new Regex(
+            @"^(?<name>[A-Za-z_]\w*)\s*=\s*(?<from>.+?)\s+to\s+(?<to>.+?)(?:\s+step\s+(?<step>.+))?$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public For()
+        {
+        }
+
+        /// <summary>A for is closed by "end for".</summary>
+        public override string BlockType => "for";
+
+        /// <summary>The loop variable (an <see cref="Int"/>), set at compile time.</summary>
+        public Int? LoopControlV { get; private set; }
+
+        /// <summary>The expression for the first value, e.g. "1".</summary>
+        public string FromExpression { get; private set; } = string.Empty;
+
+        /// <summary>The expression for the last value, e.g. "20".</summary>
+        public string ToExpression { get; private set; } = string.Empty;
+
+        /// <summary>The expression for the step, e.g. "-2" ("1" if no step was given).</summary>
+        public string StepExpression { get; private set; } = "1";
+
+        /// <summary>The first value, worked out when the loop starts.</summary>
+        public int From { get; private set; }
+
+        /// <summary>The last value, worked out when the loop starts.</summary>
+        public int To { get; private set; }
+
+        /// <summary>The step, worked out when the loop starts.</summary>
+        public int Step { get; private set; } = 1;
+
+        /// <summary>
+        /// Splits "count = 1 to 10 step 2" into its parts, checks each expression, and finds
+        /// the loop variable or declares it as a new int.
+        /// </summary>
+        /// <param name="parameter">The text after "for" as one item.</param>
+        /// <exception cref="CommandException">Thrown if the line is not in the form "for name = from to to [step step]".</exception>
+        /// <exception cref="VarException">Thrown if the loop variable exists but is not an int, or an expression uses an undeclared variable.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            Match match = ForPattern.Match(text);
+            if (!match.Success)
+            {
+                throw new CommandException("for must be written like: for count = 1 to 10 step 2");
+            }
+
+            string name = match.Groups["name"].Value;
+            CheckVariableName(name);
+            FromExpression = match.Groups["from"].Value.Trim();
+            ToExpression = match.Groups["to"].Value.Trim();
+            StepExpression = match.Groups["step"].Success ? match.Groups["step"].Value.Trim() : "1";
+
+            Program.ValidateExpression(FromExpression);
+            Program.ValidateExpression(ToExpression);
+            Program.ValidateExpression(StepExpression);
+
+            if (Program.VariableExists(name))
+            {
+                LoopControlV = Program.GetVariable(name) as Int
+                    ?? throw new VarException($"The loop variable \"{name}\" must be an int");
+            }
+            else
+            {
+                var loopVariable = new Int { VarName = name, LineNumber = LineNumber };
+                loopVariable.Set(Program, name);
+                Program.AddVariable(loopVariable);
+                LoopControlV = loopVariable;
+            }
+
+            VarName = name;
+            Expression = text.Trim();
+        }
+
+        /// <summary>
+        /// Starts the loop: works out the first value, last value and step (they can use
+        /// variables), sets the loop variable to the first value, and jumps past the end for
+        /// if the loop should not run at all.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the step is 0, because the loop would never end.</exception>
+        public override void Execute()
+        {
+            From = EvaluateInteger(FromExpression);
+            To = EvaluateInteger(ToExpression);
+            Step = EvaluateInteger(StepExpression);
+            if (Step == 0)
+            {
+                throw new CommandException("The step of a for loop cannot be 0");
+            }
+
+            LoopControlV!.SetValue(BooseValue.FromInt(From));
+            if (!InRange(From))
+            {
+                JumpPastEnd();
+            }
+        }
+
+        /// <summary>
+        /// At the end for, adds the step to the loop variable. If the new value is still in
+        /// range, goes back to the first line inside the loop; otherwise the loop finishes.
+        /// </summary>
+        public override void EndReached()
+        {
+            long next = (long)LoopControlV!.GetValue().AsInt() + Step;
+            if (next < int.MinValue || next > int.MaxValue)
+            {
+                Condition = false;
+                return;
+            }
+
+            LoopControlV.SetValue(BooseValue.FromInt((int)next));
+            if (InRange((int)next))
+            {
+                Program.PC = Position + 1;
+            }
+        }
+
+        /// <summary>
+        /// Returns true if a value has not gone past the last value yet (counting up for a
+        /// positive step, down for a negative step), and stores it in <see cref="ConditionalCommand.Condition"/>.
+        /// </summary>
+        /// <param name="value">The loop variable's value.</param>
+        /// <returns>True if the loop should run for this value.</returns>
+        private bool InRange(int value)
+        {
+            Condition = Step > 0 ? value <= To : value >= To;
+            return Condition;
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                case "while":
+                    return new While();
+                case "for":
+                    return new For();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ForTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for for and end for.
+    /// </summary>
+    [TestClass]
+    public sealed class ForTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// A for counts from the first value to the last value (both included) in steps.
+        /// </summary>
+        [TestMethod]
+        public void For_CountsUpInSteps()
+        {
+            Assert.AreEqual("1,4,7,10", Radii(TestHelper.Run("for i = 1 to 10 step 3\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// Without a step, a for counts up in ones.
+        /// </summary>
+        [TestMethod]
+        public void For_WithoutStep_CountsInOnes()
+        {
+            Assert.AreEqual("1,2,3,4", Radii(TestHelper.Run("for i = 1 to 4\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// A negative step counts down.
+        /// </summary>
+        [TestMethod]
+        public void For_NegativeStep_CountsDown()
+        {
+            Assert.AreEqual("9,6,3", Radii(TestHelper.Run("for i = 9 to 1 step -3\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// When the first value is already past the last value, the loop runs zero times.
+        /// </summary>
+        [TestMethod]
+        public void For_StartPastEnd_RunsZeroTimes()
+        {
+            Assert.AreEqual("99", Radii(TestHelper.Run("for i = 5 to 1\ncircle i\nend for\ncircle 99")));
+        }
+
+        /// <summary>
+        /// The first value, last value and step can be expressions using variables.
+        /// </summary>
+        [TestMethod]
+        public void For_BoundsCanBeExpressions()
+        {
+            Assert.AreEqual("10,15,20", Radii(TestHelper.Run("int low = 5\nint size = 5\nfor r = low * 2 to low * 4 step size\ncircle r\nend for")));
+        }
+
+        /// <summary>
+        /// The for declares its loop variable as an int, and a second for can use it again.
+        /// </summary>
+        [TestMethod]
+        public void For_DeclaresLoopVariable_AndItCanBeReused()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram("for n = 1 to 2\ncircle n\nend for\nfor n = 3 to 4\ncircle n\nend for");
+            program.Run();
+
+            Assert.IsInstanceOfType<Int>(program.GetVariable("n"));
+            Assert.AreEqual("1,2,3,4", Radii((Canvas)program.Canvas));
+        }
+
+        /// <summary>
+        /// An int that was already declared can be the loop variable.
+        /// </summary>
+        [TestMethod]
+        public void For_ExistingIntVariable_IsUsed()
+        {
+            Assert.AreEqual("2,4", Radii(TestHelper.Run("int k = 100\nfor k = 2 to 4 step 2\ncircle k\nend for")));
+        }
+
+        /// <summary>
+        /// Loops can be nested, and an if can be inside a for.
+        /// </summary>
+        [TestMethod]
+        public void NestedFors_WithIf_RunTheRightLines()
+        {
+            Canvas canvas = TestHelper.Run(
+                "for i = 1 to 3\n" +
+                "  for j = 1 to 2\n" +
+                "    if i != 2\ncircle i * 10 + j\nend if\n" +
+                "  end for\n" +
+                "end for");
+
+            Assert.AreEqual("11,12,31,32", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A real variable cannot be the loop variable.
+        /// </summary>
+        [TestMethod]
+        public void For_RealLoopVariable_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("real x\nfor x = 1 to 3\ncircle 5\nend for"));
+
+            Assert.Contains("Line 2: The loop variable \"x\" must be an int", e.Message);
+        }
+
+        /// <summary>
+        /// A for line written the wrong way is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void For_WrongForm_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 until 3\ncircle 5\nend for"));
+
+            Assert.Contains("Line 1: for must be written like: for count = 1 to 10 step 2", e.Message);
+        }
+
+        /// <summary>
+        /// A step of 0 would never finish, so it is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void For_StepZero_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("int s = 0\nfor i = 1 to 3 step s\ncircle 5\nend for"));
+
+            Assert.Contains("Runtime error on line 2", e.Message);
+            Assert.Contains("cannot be 0", e.Message);
+        }
+
+        /// <summary>
+        /// A for with no end for is a syntax error, and end if cannot close a for.
+        /// </summary>
+        [TestMethod]
+        public void For_BadlyMatched_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 to 3\ncircle i"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 to 3\ncircle i\nend if\nend for"));
+
+            Assert.Contains("Line 1: This for has no \"end for\"", e1.Message);
+            Assert.Contains("Line 3: \"end if\" does not match the for on line 1", e2.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfsAndLoopsExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 3IfsAndLoops example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class IfsAndLoopsExampleTests
+    {
+        /// <summary>The example program 3IfsAndLoops/1restrictedIfs.boose.</summary>
+        private const string RestrictedIfs =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "*change the value of width to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tpen 255,0,0\r\n" +
+            "\tcircle 20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/1unrestrictedIfs.boose.</summary>
+        private const string UnrestrictedIfs =
+            "*example of an if statement which will violate restrictions, you will need to replace the If class.\r\n" +
+            "*change the value of control to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tif control < 5\r\n" +
+            "\t\tpen 255,0,0\r\n" +
+            "\telse\r\n" +
+            "\t\tpen 0,0,255\r\n" +
+            "\tend if\r\n" +
+            "\tcircle 20\r\n" +
+            "\trect 20,20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "\trect 100,100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/2restriclesWhiles.boose.</summary>
+        private const string RestrictedWhiles =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 100\r\n" +
+            "pen 255,128,0\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 25,25\r\n" +
+            "rect 100,100";
+
+        /// <summary>The example program 3IfsAndLoops/2unrestrictedWhiles.boose.</summary>
+        private const string UnrestrictedWhiles =
+            "*example of a while statement which will violate restrictions, you will need to replace the While class.\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 150\r\n" +
+            "pen 255,128,128\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "\tif height < 100\r\n" +
+            "\t\tpen 0,128,255\r\n" +
+            "\tend if\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 50,50\r\n" +
+            "height = 50\r\n" +
+            "while height > 10\r\n" +
+            "\trect height, height\r\n" +
+            "\theight = height - 10\r\n" +
+            "end while\r\n";
+
+        /// <summary>The example program 3IfsAndLoops/3restrictedFors.boose.</summary>
+        private const string RestrictedFors =
+            "*example of an for statement which won't violate restrictions\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 100,100\r\n" +
+            "for count = 1 to 10 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for";
+
+        /// <summary>The example program 3IfsAndLoops/3unrestrictedFors.boose.</summary>
+        private const string UnrestrictedFors =
+            "*example of a for statement which will violate restrictions, you will need to replace the For class.\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 200,200\r\n" +
+            "for count = 1 to 20 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 150,150\r\n" +
+            "for count = 20 to 1 step -2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,0,255\r\n" +
+            "for count2 = 30 to 10 step -1\r\n" +
+            "\tcircle count2 * 20\r\n" +
+            "end for";
+
+        private static readonly Colour Red = new Colour(255, 0, 0);
+        private static readonly Colour Green = new Colour(0, 255, 0);
+        private static readonly Colour Blue = new Colour(0, 0, 255);
+
+        /// <summary>
+        /// Lists the radius of every circle drawn with the given colour, e.g. "10,30,50".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <param name="colour">The colour to look for.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas, Colour colour)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Where(c => c.Colour == colour).Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// 1restrictedIfs: control is 50, so the else part draws a green circle of radius 100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedIfs_RunsElsePart()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedIfs);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 50 draws a green circle and square of size 100,
+        /// matching Dr Mullier's first screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control50_DrawsGreenCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 100, 100, false, Green), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 5 runs the else of the nested if: a blue circle and
+        /// square of size 20, matching Dr Mullier's second screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control5_DrawsBlueCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 5"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Blue), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Blue), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 3 runs the true part of the nested if: red.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control3_DrawsRedCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 3"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Red), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 2restriclesWhiles draws orange circles of radius 100, 85, 70 and 55, then a green square.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedWhiles_DrawsFourCirclesAndASquare()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedWhiles);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("100,85,70,55", Radii(canvas, new Colour(255, 128, 0)));
+            Assert.AreEqual(new CircleShape(100, 100, 100, false, new Colour(255, 128, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(25, 25, 100, 100, false, Green), canvas.Shapes[4]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedWhiles: four pink circles, then (after height drops below 100) three blue
+        /// circles, then four green squares, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedWhiles_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedWhiles);
+
+            Assert.HasCount(11, canvas.Shapes);
+            Assert.AreEqual("150,135,120,105", Radii(canvas, new Colour(255, 128, 128)));
+            Assert.AreEqual("90,75,60", Radii(canvas, new Colour(0, 128, 255)));
+            Assert.AreEqual(
+                "50,40,30,20",
+                string.Join(",", canvas.Shapes.OfType<RectShape>().Where(r => r.X == 50 && r.Y == 50 && r.Colour == Green).Select(r => r.Width)));
+        }
+
+        /// <summary>
+        /// 3restrictedFors draws red circles of radius 10, 30, 50, 70 and 90 (count = 1, 3, 5, 7, 9).
+        /// </summary>
+        [TestMethod]
+        public void RestrictedFors_DrawsFiveCircles()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedFors);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90", Radii(canvas, Red));
+            Assert.AreEqual(new CircleShape(100, 100, 10, false, Red), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 3unrestrictedFors counts up, counts down with the same variable, and counts down with a
+        /// second variable: 10 red, 10 green and 21 blue circles, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedFors_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedFors);
+
+            Assert.HasCount(41, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90,110,130,150,170,190", Radii(canvas, Red));
+            Assert.AreEqual("200,180,160,140,120,100,80,60,40,20", Radii(canvas, Green));
+            Assert.AreEqual(string.Join(",", Enumerable.Range(10, 21).Reverse().Select(c => c * 20)), Radii(canvas, Blue));
+            Assert.AreEqual(new CircleShape(200, 200, 10, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new CircleShape(150, 150, 600, false, Blue), canvas.Shapes[20]);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while, for) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.IsInstanceOfType<For>(factory.MakeCommand("for"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/3IfsAndLoops/3restrictedFors.boose ---
+```text
+*example of an for statement which won't violate restrictions
+pen 255,0,0
+moveto 100,100
+for count = 1 to 10 step 2
+	circle count * 10
+end for
+```
+
+--- ExamplePrograms/3IfsAndLoops/3unrestrictedFors.boose ---
+```text
+*example of a for statement which will violate restrictions, you will need to replace the For class.
+pen 255,0,0
+moveto 200,200
+for count = 1 to 20 step 2
+	circle count * 10
+end for
+pen 0,255,0
+moveto 150,150
+for count = 20 to 1 step -2
+	circle count * 10
+end for
+pen 0,0,255
+for count2 = 30 to 10 step -1
+	circle count2 * 20
+end for
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `For` extends `ConditionalCommand` directly (not `CompoundCommand`), as in Dr Mullier's class tree, because its line is not a single condition. A regular expression splits "count = 1 to 10 step 2" into the variable name, the first value, the last value and an optional step; each part is checked as an expression at compile time.
+- If the loop variable already exists it must be an `Int`; otherwise `For` creates a new `Int` and adds it to the program's variables at compile time, so the lines inside the loop can use it and a second `for` with the same name reuses it.
+- `For.Execute()` runs once each time the loop is entered: it works out From, To and Step (so they can use variables), rejects a step of 0, sets the loop variable to From and jumps past `end for` if From is already out of range. `EndReached()` (called by `end for`) adds the step and, if the new value is still in range (`<= To` counting up, `>= To` counting down), sets the program counter to the first line inside the loop. The new value is worked out as a `long`, so going past the largest int ends the loop instead of crashing.
+- `UnrestrictedFors_MatchesScreenshot` checks all 41 circles of Dr Mullier's example: 10 red (10 to 190), 10 green (200 down to 20) using the same variable again, and 21 blue (600 down to 200) with a second variable.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- After the loop, the loop variable holds the first value past the end (11 for `for i = 1 to 10`), as in C. Dr Mullier's documentation does not say what it should be, and this is not tested.
+- Changing the loop variable inside the loop changes the counting, because `EndReached()` reads the variable's current value. This is like C, but it could surprise someone used to other languages.
+- The regular expression needs spaces around `to` and `step`, so `for i=1to 10` is a syntax error, and a variable called `to` would confuse it.
+- From, To and Step are worked out only when the loop starts, so changing a variable used in To inside the loop does not change when the loop ends.
+
+**Commit:** Feature 3 part 3 (see Entry 58).
+
+---
+
+### Entry 58 – 2026-12-24 13:37 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 3unrestrictedFors.boose loaded and run – red, green and blue rings filling the canvas; message "Program ran successfully: 14 commands, 41 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: red, green and blue rings exactly like Duncan's for screenshot, and "41 shapes drawn" (10 red + 10 green + 21 blue). I did not see a `dotnet test` screenshot for part 3, so I asked for it to be run again before committing.
+
+[Attached: log_entries_55_58.md]
+
+The rest of this reply gave me the steps for part 3: close the app, run `dotnet test` (122), add log_entries_55_58.md to the log after checking it had 55 headings and then check it has 59, check with `git add --dry-run . | wc -l` that 8 files will be committed, then commit "Feature 3 part 3: for and end for with unit tests and the for example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI noticed that the test screenshot was missing and asked for it instead of assuming the tests passed.
+
+**Commit:** Feature 3 part 3: for and end for with unit tests and the for example programs
+
+---

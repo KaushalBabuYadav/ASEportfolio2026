@@ -82,8 +82,8 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
-        /// Checks that a variable name is allowed: it starts with a letter or _ and then has
-        /// only letters, digits or _.
+        /// Checks that a variable name is allowed: it starts with a letter or _, then has
+        /// only letters, digits or _, and it is not the word true or false.
         /// </summary>
         /// <param name="name">The name to check.</param>
         /// <exception cref="VarException">Thrown if the name is not allowed.</exception>
@@ -95,6 +95,11 @@ namespace BOOSE.Commands
             if (!valid)
             {
                 throw new VarException($"\"{name}\" is not a valid variable name");
+            }
+
+            if (name.Equals("true", StringComparison.OrdinalIgnoreCase) || name.Equals("false", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new VarException($"\"{name}\" cannot be a variable name because it means true or false");
             }
         }
     }
