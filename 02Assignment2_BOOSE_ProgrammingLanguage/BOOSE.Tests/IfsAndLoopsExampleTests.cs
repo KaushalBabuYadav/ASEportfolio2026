@@ -78,6 +78,33 @@ namespace BOOSE.Tests
             "\theight = height - 10\r\n" +
             "end while\r\n";
 
+        /// <summary>The example program 3IfsAndLoops/3restrictedFors.boose.</summary>
+        private const string RestrictedFors =
+            "*example of an for statement which won't violate restrictions\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 100,100\r\n" +
+            "for count = 1 to 10 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for";
+
+        /// <summary>The example program 3IfsAndLoops/3unrestrictedFors.boose.</summary>
+        private const string UnrestrictedFors =
+            "*example of a for statement which will violate restrictions, you will need to replace the For class.\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 200,200\r\n" +
+            "for count = 1 to 20 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 150,150\r\n" +
+            "for count = 20 to 1 step -2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,0,255\r\n" +
+            "for count2 = 30 to 10 step -1\r\n" +
+            "\tcircle count2 * 20\r\n" +
+            "end for";
+
         private static readonly Colour Red = new Colour(255, 0, 0);
         private static readonly Colour Green = new Colour(0, 255, 0);
         private static readonly Colour Blue = new Colour(0, 0, 255);
@@ -175,6 +202,36 @@ namespace BOOSE.Tests
             Assert.AreEqual(
                 "50,40,30,20",
                 string.Join(",", canvas.Shapes.OfType<RectShape>().Where(r => r.X == 50 && r.Y == 50 && r.Colour == Green).Select(r => r.Width)));
+        }
+
+        /// <summary>
+        /// 3restrictedFors draws red circles of radius 10, 30, 50, 70 and 90 (count = 1, 3, 5, 7, 9).
+        /// </summary>
+        [TestMethod]
+        public void RestrictedFors_DrawsFiveCircles()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedFors);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90", Radii(canvas, Red));
+            Assert.AreEqual(new CircleShape(100, 100, 10, false, Red), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 3unrestrictedFors counts up, counts down with the same variable, and counts down with a
+        /// second variable: 10 red, 10 green and 21 blue circles, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedFors_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedFors);
+
+            Assert.HasCount(41, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90,110,130,150,170,190", Radii(canvas, Red));
+            Assert.AreEqual("200,180,160,140,120,100,80,60,40,20", Radii(canvas, Green));
+            Assert.AreEqual(string.Join(",", Enumerable.Range(10, 21).Reverse().Select(c => c * 20)), Radii(canvas, Blue));
+            Assert.AreEqual(new CircleShape(200, 200, 10, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new CircleShape(150, 150, 600, false, Blue), canvas.Shapes[20]);
         }
     }
 }

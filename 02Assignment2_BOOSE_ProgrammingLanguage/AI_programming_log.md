@@ -12160,3 +12160,893 @@ The rest of this reply gave me the commit steps for part 2: close the app, add l
 **Commit:** Feature 3 part 2: while and end while with unit tests and the while example programs
 
 ---
+
+### Entry 55 – 2026-12-24 13:32 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the cd and grep lines I had typed while the app was open ran when it closed; grep shows 49]
+
+**AI response (full):**
+````
+The count is **49**, so nothing has been added twice this time. You're also in the right folder (`ASEportfolio2026 %`). The lines you typed earlier ran when the app closed, but they were only `cd` and `grep`, which change nothing.
+
+Now run these **one at a time**. Run the `cat` line **only once**:
+```
+cat ~/Downloads/log_entries_49_54.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+It should say **55**.
+```
+git add --dry-run . | wc -l
+```
+It should say **8**.
+
+📸 Send me a screenshot showing **55** and **8**, and don't commit yet.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked that only harmless commands (cd and grep) had run, and reminded me to run `cat` only once.
+
+---
+
+### Entry 56 – 2026-12-24 13:33 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: cat log_entries_49_54.md, grep 55, git add --dry-run 8]
+
+**AI response (full):**
+````
+Both numbers are right: the log has **55** entries and **8** files are ready. Run these **one at a time**:
+```
+git add .
+```
+```
+git commit -m "Feature 3 part 2: while and end while with unit tests and the while example programs"
+```
+```
+git push
+```
+
+📸 Send me a screenshot of the terminal. I'll check the commit on GitHub, then send part 3 (`for`).
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 57 – 2026-12-24 13:35 – Branch: `feature3-boose-ifs-and-loops`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit "[feature3-boose-ifs-and-loops 1ff48fc] Feature 3 part 2…" (8 files changed, 1002 insertions, 3 deletions); git push "bd95e7d..1ff48fc"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit 1ff48fc: its parent is bd95e7d, all 23 Feature 3 files so far are identical to its copies, and the log has 55 headings and is byte-for-byte the previous log plus log_entries_49_54.md. It made the part 3 zip (7 files) from the for code it had already written and tested, checked that Dr Mullier's two for programs were copied byte for byte, unzipped the zip on top of my pushed branch and ran all the tests there (122 passed, no warnings).
+
+**AI response (full):**
+````
+**Part 2 is on GitHub.** I checked it read-only:
+- Commit `1ff48fc` comes straight after part 1 (`bd95e7d`).
+- All the Feature 3 files so far (23) are identical to mine.
+- The log has **55** headings, and it matches exactly, with each entry once.
+
+## Part 3: `for` (`f3_part3.zip`, 7 files)
+
+**What it adds:**
+- **`for count = 1 to 10 step 2` … `end for`.** The first and last values are both included, so this gives 1, 3, 5, 7, 9.
+- **`step` is optional** (1 if you leave it out) and **can be negative** to count down, e.g. `for count = 20 to 1 step -2`.
+- **The loop variable:** if it hasn't been declared, `for` declares it as an `int`. A second `for` can use the same name again, as Duncan's `3unrestrictedFors` does. It must be an `int`: a `real` loop variable is a syntax error.
+- **Expressions everywhere:** the start, end and step can use variables, e.g. `for r = low * 2 to low * 4 step size`.
+- **How it works:** at `end for`, `End` calls `For.EndReached()` (the same hook `while` uses). It adds the step and jumps back into the loop if the value is still in range. `End` still didn't need to change.
+
+**Errors:**
+- **Syntax errors:** `for i = 1 until 3` (wrong form), a `for` with no `end for`, or `end if` used to close a `for`.
+- **Runtime error:** a step of 0, because that loop would never end.
+
+**Examples:** Duncan's 2 for programs are in `ExamplePrograms/3IfsAndLoops`, unchanged.
+
+**Tests:** 14 new (12 in `ForTests`, plus Duncan's 2 for examples checked against his screenshot: 10 red, 10 green and 21 blue circles), **122 in total**.
+
+I unzipped it on top of your pushed branch: no warnings, and all 122 pass.
+
+## On your Mac
+
+**1. Download `f3_part3.zip`, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f3_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 122, failed: 0, succeeded: 122**. 📸 Take a screenshot.
+
+**2. Test the app:**
+```
+dotnet run --project BOOSEApp
+```
+1. Click **Load...** and go to **ExamplePrograms** → **3IfsAndLoops**.
+2. Click **`3unrestrictedFors.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **lots of red, green and blue rings** filling the canvas, the same as Duncan's for screenshot. The message should say **41 shapes drawn**. 📸 Take a screenshot.
+
+**3. Close the BOOSE window** (the red button) **before typing anything else.**
+
+Don't commit yet. I'll send the log entries and the commit commands after your screenshots.
+
+[Attached: f3_part3.zip containing the files below]
+
+--- BOOSE/Commands/For.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// for count = from to to step step – runs the lines up to the matching "end for" once for
+    /// each value of the loop variable, from the first value to the last value (both included).
+    /// The step is optional (1 if left out) and can be negative to count down, e.g.
+    /// for count = 20 to 1 step -2. The loop variable is an int; if it has not been declared,
+    /// the for declares it.
+    /// </summary>
+    public sealed class For : ConditionalCommand
+    {
+        /// <summary>
+        /// Matches "name = from to to" with an optional "step step". Each part can be an expression.
+        /// </summary>
+        private static readonly Regex ForPattern = new Regex(
+            @"^(?<name>[A-Za-z_]\w*)\s*=\s*(?<from>.+?)\s+to\s+(?<to>.+?)(?:\s+step\s+(?<step>.+))?$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public For()
+        {
+        }
+
+        /// <summary>A for is closed by "end for".</summary>
+        public override string BlockType => "for";
+
+        /// <summary>The loop variable (an <see cref="Int"/>), set at compile time.</summary>
+        public Int? LoopControlV { get; private set; }
+
+        /// <summary>The expression for the first value, e.g. "1".</summary>
+        public string FromExpression { get; private set; } = string.Empty;
+
+        /// <summary>The expression for the last value, e.g. "20".</summary>
+        public string ToExpression { get; private set; } = string.Empty;
+
+        /// <summary>The expression for the step, e.g. "-2" ("1" if no step was given).</summary>
+        public string StepExpression { get; private set; } = "1";
+
+        /// <summary>The first value, worked out when the loop starts.</summary>
+        public int From { get; private set; }
+
+        /// <summary>The last value, worked out when the loop starts.</summary>
+        public int To { get; private set; }
+
+        /// <summary>The step, worked out when the loop starts.</summary>
+        public int Step { get; private set; } = 1;
+
+        /// <summary>
+        /// Splits "count = 1 to 10 step 2" into its parts, checks each expression, and finds
+        /// the loop variable or declares it as a new int.
+        /// </summary>
+        /// <param name="parameter">The text after "for" as one item.</param>
+        /// <exception cref="CommandException">Thrown if the line is not in the form "for name = from to to [step step]".</exception>
+        /// <exception cref="VarException">Thrown if the loop variable exists but is not an int, or an expression uses an undeclared variable.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            Match match = ForPattern.Match(text);
+            if (!match.Success)
+            {
+                throw new CommandException("for must be written like: for count = 1 to 10 step 2");
+            }
+
+            string name = match.Groups["name"].Value;
+            CheckVariableName(name);
+            FromExpression = match.Groups["from"].Value.Trim();
+            ToExpression = match.Groups["to"].Value.Trim();
+            StepExpression = match.Groups["step"].Success ? match.Groups["step"].Value.Trim() : "1";
+
+            Program.ValidateExpression(FromExpression);
+            Program.ValidateExpression(ToExpression);
+            Program.ValidateExpression(StepExpression);
+
+            if (Program.VariableExists(name))
+            {
+                LoopControlV = Program.GetVariable(name) as Int
+                    ?? throw new VarException($"The loop variable \"{name}\" must be an int");
+            }
+            else
+            {
+                var loopVariable = new Int { VarName = name, LineNumber = LineNumber };
+                loopVariable.Set(Program, name);
+                Program.AddVariable(loopVariable);
+                LoopControlV = loopVariable;
+            }
+
+            VarName = name;
+            Expression = text.Trim();
+        }
+
+        /// <summary>
+        /// Starts the loop: works out the first value, last value and step (they can use
+        /// variables), sets the loop variable to the first value, and jumps past the end for
+        /// if the loop should not run at all.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if the step is 0, because the loop would never end.</exception>
+        public override void Execute()
+        {
+            From = EvaluateInteger(FromExpression);
+            To = EvaluateInteger(ToExpression);
+            Step = EvaluateInteger(StepExpression);
+            if (Step == 0)
+            {
+                throw new CommandException("The step of a for loop cannot be 0");
+            }
+
+            LoopControlV!.SetValue(BooseValue.FromInt(From));
+            if (!InRange(From))
+            {
+                JumpPastEnd();
+            }
+        }
+
+        /// <summary>
+        /// At the end for, adds the step to the loop variable. If the new value is still in
+        /// range, goes back to the first line inside the loop; otherwise the loop finishes.
+        /// </summary>
+        public override void EndReached()
+        {
+            long next = (long)LoopControlV!.GetValue().AsInt() + Step;
+            if (next < int.MinValue || next > int.MaxValue)
+            {
+                Condition = false;
+                return;
+            }
+
+            LoopControlV.SetValue(BooseValue.FromInt((int)next));
+            if (InRange((int)next))
+            {
+                Program.PC = Position + 1;
+            }
+        }
+
+        /// <summary>
+        /// Returns true if a value has not gone past the last value yet (counting up for a
+        /// positive step, down for a negative step), and stores it in <see cref="ConditionalCommand.Condition"/>.
+        /// </summary>
+        /// <param name="value">The loop variable's value.</param>
+        /// <returns>True if the loop should run for this value.</returns>
+        private bool InRange(int value)
+        {
+            Condition = Step > 0 ? value <= To : value >= To;
+            return Condition;
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                case "while":
+                    return new While();
+                case "for":
+                    return new For();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ForTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for for and end for.
+    /// </summary>
+    [TestClass]
+    public sealed class ForTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// A for counts from the first value to the last value (both included) in steps.
+        /// </summary>
+        [TestMethod]
+        public void For_CountsUpInSteps()
+        {
+            Assert.AreEqual("1,4,7,10", Radii(TestHelper.Run("for i = 1 to 10 step 3\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// Without a step, a for counts up in ones.
+        /// </summary>
+        [TestMethod]
+        public void For_WithoutStep_CountsInOnes()
+        {
+            Assert.AreEqual("1,2,3,4", Radii(TestHelper.Run("for i = 1 to 4\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// A negative step counts down.
+        /// </summary>
+        [TestMethod]
+        public void For_NegativeStep_CountsDown()
+        {
+            Assert.AreEqual("9,6,3", Radii(TestHelper.Run("for i = 9 to 1 step -3\ncircle i\nend for")));
+        }
+
+        /// <summary>
+        /// When the first value is already past the last value, the loop runs zero times.
+        /// </summary>
+        [TestMethod]
+        public void For_StartPastEnd_RunsZeroTimes()
+        {
+            Assert.AreEqual("99", Radii(TestHelper.Run("for i = 5 to 1\ncircle i\nend for\ncircle 99")));
+        }
+
+        /// <summary>
+        /// The first value, last value and step can be expressions using variables.
+        /// </summary>
+        [TestMethod]
+        public void For_BoundsCanBeExpressions()
+        {
+            Assert.AreEqual("10,15,20", Radii(TestHelper.Run("int low = 5\nint size = 5\nfor r = low * 2 to low * 4 step size\ncircle r\nend for")));
+        }
+
+        /// <summary>
+        /// The for declares its loop variable as an int, and a second for can use it again.
+        /// </summary>
+        [TestMethod]
+        public void For_DeclaresLoopVariable_AndItCanBeReused()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram("for n = 1 to 2\ncircle n\nend for\nfor n = 3 to 4\ncircle n\nend for");
+            program.Run();
+
+            Assert.IsInstanceOfType<Int>(program.GetVariable("n"));
+            Assert.AreEqual("1,2,3,4", Radii((Canvas)program.Canvas));
+        }
+
+        /// <summary>
+        /// An int that was already declared can be the loop variable.
+        /// </summary>
+        [TestMethod]
+        public void For_ExistingIntVariable_IsUsed()
+        {
+            Assert.AreEqual("2,4", Radii(TestHelper.Run("int k = 100\nfor k = 2 to 4 step 2\ncircle k\nend for")));
+        }
+
+        /// <summary>
+        /// Loops can be nested, and an if can be inside a for.
+        /// </summary>
+        [TestMethod]
+        public void NestedFors_WithIf_RunTheRightLines()
+        {
+            Canvas canvas = TestHelper.Run(
+                "for i = 1 to 3\n" +
+                "  for j = 1 to 2\n" +
+                "    if i != 2\ncircle i * 10 + j\nend if\n" +
+                "  end for\n" +
+                "end for");
+
+            Assert.AreEqual("11,12,31,32", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A real variable cannot be the loop variable.
+        /// </summary>
+        [TestMethod]
+        public void For_RealLoopVariable_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("real x\nfor x = 1 to 3\ncircle 5\nend for"));
+
+            Assert.Contains("Line 2: The loop variable \"x\" must be an int", e.Message);
+        }
+
+        /// <summary>
+        /// A for line written the wrong way is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void For_WrongForm_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 until 3\ncircle 5\nend for"));
+
+            Assert.Contains("Line 1: for must be written like: for count = 1 to 10 step 2", e.Message);
+        }
+
+        /// <summary>
+        /// A step of 0 would never finish, so it is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void For_StepZero_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("int s = 0\nfor i = 1 to 3 step s\ncircle 5\nend for"));
+
+            Assert.Contains("Runtime error on line 2", e.Message);
+            Assert.Contains("cannot be 0", e.Message);
+        }
+
+        /// <summary>
+        /// A for with no end for is a syntax error, and end if cannot close a for.
+        /// </summary>
+        [TestMethod]
+        public void For_BadlyMatched_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 to 3\ncircle i"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("for i = 1 to 3\ncircle i\nend if\nend for"));
+
+            Assert.Contains("Line 1: This for has no \"end for\"", e1.Message);
+            Assert.Contains("Line 3: \"end if\" does not match the for on line 1", e2.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfsAndLoopsExampleTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Runs Dr Mullier's 3IfsAndLoops example programs (copied exactly) and checks what they draw.
+    /// </summary>
+    [TestClass]
+    public sealed class IfsAndLoopsExampleTests
+    {
+        /// <summary>The example program 3IfsAndLoops/1restrictedIfs.boose.</summary>
+        private const string RestrictedIfs =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "*change the value of width to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tpen 255,0,0\r\n" +
+            "\tcircle 20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/1unrestrictedIfs.boose.</summary>
+        private const string UnrestrictedIfs =
+            "*example of an if statement which will violate restrictions, you will need to replace the If class.\r\n" +
+            "*change the value of control to see the circle change size\r\n" +
+            "int control = 50\r\n" +
+            "if control < 10\r\n" +
+            "\tif control < 5\r\n" +
+            "\t\tpen 255,0,0\r\n" +
+            "\telse\r\n" +
+            "\t\tpen 0,0,255\r\n" +
+            "\tend if\r\n" +
+            "\tcircle 20\r\n" +
+            "\trect 20,20\r\n" +
+            "else\r\n" +
+            "\tpen 0,255,0\r\n" +
+            "\tcircle 100\r\n" +
+            "\trect 100,100\r\n" +
+            "end if";
+
+        /// <summary>The example program 3IfsAndLoops/2restriclesWhiles.boose.</summary>
+        private const string RestrictedWhiles =
+            "*example of an if statement which won't violate restrictions\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 100\r\n" +
+            "pen 255,128,0\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 25,25\r\n" +
+            "rect 100,100";
+
+        /// <summary>The example program 3IfsAndLoops/2unrestrictedWhiles.boose.</summary>
+        private const string UnrestrictedWhiles =
+            "*example of a while statement which will violate restrictions, you will need to replace the While class.\r\n" +
+            "moveto 100,100\r\n" +
+            "int width = 9\r\n" +
+            "int height = 150\r\n" +
+            "pen 255,128,128\r\n" +
+            "while height > 50\r\n" +
+            "\tcircle height\r\n" +
+            "\theight = height - 15\r\n" +
+            "\tif height < 100\r\n" +
+            "\t\tpen 0,128,255\r\n" +
+            "\tend if\r\n" +
+            "end while\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 50,50\r\n" +
+            "height = 50\r\n" +
+            "while height > 10\r\n" +
+            "\trect height, height\r\n" +
+            "\theight = height - 10\r\n" +
+            "end while\r\n";
+
+        /// <summary>The example program 3IfsAndLoops/3restrictedFors.boose.</summary>
+        private const string RestrictedFors =
+            "*example of an for statement which won't violate restrictions\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 100,100\r\n" +
+            "for count = 1 to 10 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for";
+
+        /// <summary>The example program 3IfsAndLoops/3unrestrictedFors.boose.</summary>
+        private const string UnrestrictedFors =
+            "*example of a for statement which will violate restrictions, you will need to replace the For class.\r\n" +
+            "pen 255,0,0\r\n" +
+            "moveto 200,200\r\n" +
+            "for count = 1 to 20 step 2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,255,0\r\n" +
+            "moveto 150,150\r\n" +
+            "for count = 20 to 1 step -2\r\n" +
+            "\tcircle count * 10\r\n" +
+            "end for\r\n" +
+            "pen 0,0,255\r\n" +
+            "for count2 = 30 to 10 step -1\r\n" +
+            "\tcircle count2 * 20\r\n" +
+            "end for";
+
+        private static readonly Colour Red = new Colour(255, 0, 0);
+        private static readonly Colour Green = new Colour(0, 255, 0);
+        private static readonly Colour Blue = new Colour(0, 0, 255);
+
+        /// <summary>
+        /// Lists the radius of every circle drawn with the given colour, e.g. "10,30,50".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <param name="colour">The colour to look for.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas, Colour colour)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Where(c => c.Colour == colour).Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// 1restrictedIfs: control is 50, so the else part draws a green circle of radius 100.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedIfs_RunsElsePart()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedIfs);
+
+            Assert.HasCount(1, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 50 draws a green circle and square of size 100,
+        /// matching Dr Mullier's first screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control50_DrawsGreenCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs);
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 100, false, Green), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 100, 100, false, Green), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 5 runs the else of the nested if: a blue circle and
+        /// square of size 20, matching Dr Mullier's second screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control5_DrawsBlueCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 5"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Blue), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Blue), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 1unrestrictedIfs with control = 3 runs the true part of the nested if: red.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedIfs_Control3_DrawsRedCircleAndSquare()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedIfs.Replace("int control = 50", "int control = 3"));
+
+            Assert.HasCount(2, canvas.Shapes);
+            Assert.AreEqual(new CircleShape(0, 0, 20, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(0, 0, 20, 20, false, Red), canvas.Shapes[1]);
+        }
+
+        /// <summary>
+        /// 2restriclesWhiles draws orange circles of radius 100, 85, 70 and 55, then a green square.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedWhiles_DrawsFourCirclesAndASquare()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedWhiles);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("100,85,70,55", Radii(canvas, new Colour(255, 128, 0)));
+            Assert.AreEqual(new CircleShape(100, 100, 100, false, new Colour(255, 128, 0)), canvas.Shapes[0]);
+            Assert.AreEqual(new RectShape(25, 25, 100, 100, false, Green), canvas.Shapes[4]);
+        }
+
+        /// <summary>
+        /// 2unrestrictedWhiles: four pink circles, then (after height drops below 100) three blue
+        /// circles, then four green squares, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedWhiles_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedWhiles);
+
+            Assert.HasCount(11, canvas.Shapes);
+            Assert.AreEqual("150,135,120,105", Radii(canvas, new Colour(255, 128, 128)));
+            Assert.AreEqual("90,75,60", Radii(canvas, new Colour(0, 128, 255)));
+            Assert.AreEqual(
+                "50,40,30,20",
+                string.Join(",", canvas.Shapes.OfType<RectShape>().Where(r => r.X == 50 && r.Y == 50 && r.Colour == Green).Select(r => r.Width)));
+        }
+
+        /// <summary>
+        /// 3restrictedFors draws red circles of radius 10, 30, 50, 70 and 90 (count = 1, 3, 5, 7, 9).
+        /// </summary>
+        [TestMethod]
+        public void RestrictedFors_DrawsFiveCircles()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedFors);
+
+            Assert.HasCount(5, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90", Radii(canvas, Red));
+            Assert.AreEqual(new CircleShape(100, 100, 10, false, Red), canvas.Shapes[0]);
+        }
+
+        /// <summary>
+        /// 3unrestrictedFors counts up, counts down with the same variable, and counts down with a
+        /// second variable: 10 red, 10 green and 21 blue circles, matching Dr Mullier's screenshot.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedFors_MatchesScreenshot()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedFors);
+
+            Assert.HasCount(41, canvas.Shapes);
+            Assert.AreEqual("10,30,50,70,90,110,130,150,170,190", Radii(canvas, Red));
+            Assert.AreEqual("200,180,160,140,120,100,80,60,40,20", Radii(canvas, Green));
+            Assert.AreEqual(string.Join(",", Enumerable.Range(10, 21).Reverse().Select(c => c * 20)), Radii(canvas, Blue));
+            Assert.AreEqual(new CircleShape(200, 200, 10, false, Red), canvas.Shapes[0]);
+            Assert.AreEqual(new CircleShape(150, 150, 600, false, Blue), canvas.Shapes[20]);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while, for) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.IsInstanceOfType<For>(factory.MakeCommand("for"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/3IfsAndLoops/3restrictedFors.boose ---
+```text
+*example of an for statement which won't violate restrictions
+pen 255,0,0
+moveto 100,100
+for count = 1 to 10 step 2
+	circle count * 10
+end for
+```
+
+--- ExamplePrograms/3IfsAndLoops/3unrestrictedFors.boose ---
+```text
+*example of a for statement which will violate restrictions, you will need to replace the For class.
+pen 255,0,0
+moveto 200,200
+for count = 1 to 20 step 2
+	circle count * 10
+end for
+pen 0,255,0
+moveto 150,150
+for count = 20 to 1 step -2
+	circle count * 10
+end for
+pen 0,0,255
+for count2 = 30 to 10 step -1
+	circle count2 * 20
+end for
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `For` extends `ConditionalCommand` directly (not `CompoundCommand`), as in Dr Mullier's class tree, because its line is not a single condition. A regular expression splits "count = 1 to 10 step 2" into the variable name, the first value, the last value and an optional step; each part is checked as an expression at compile time.
+- If the loop variable already exists it must be an `Int`; otherwise `For` creates a new `Int` and adds it to the program's variables at compile time, so the lines inside the loop can use it and a second `for` with the same name reuses it.
+- `For.Execute()` runs once each time the loop is entered: it works out From, To and Step (so they can use variables), rejects a step of 0, sets the loop variable to From and jumps past `end for` if From is already out of range. `EndReached()` (called by `end for`) adds the step and, if the new value is still in range (`<= To` counting up, `>= To` counting down), sets the program counter to the first line inside the loop. The new value is worked out as a `long`, so going past the largest int ends the loop instead of crashing.
+- `UnrestrictedFors_MatchesScreenshot` checks all 41 circles of Dr Mullier's example: 10 red (10 to 190), 10 green (200 down to 20) using the same variable again, and 21 blue (600 down to 200) with a second variable.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- After the loop, the loop variable holds the first value past the end (11 for `for i = 1 to 10`), as in C. Dr Mullier's documentation does not say what it should be, and this is not tested.
+- Changing the loop variable inside the loop changes the counting, because `EndReached()` reads the variable's current value. This is like C, but it could surprise someone used to other languages.
+- The regular expression needs spaces around `to` and `step`, so `for i=1to 10` is a syntax error, and a variable called `to` would confuse it.
+- From, To and Step are worked out only when the loop starts, so changing a variable used in To inside the loop does not change when the loop ends.
+
+**Commit:** Feature 3 part 3 (see Entry 58).
+
+---
+
+### Entry 58 – 2026-12-24 13:37 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 3unrestrictedFors.boose loaded and run – red, green and blue rings filling the canvas; message "Program ran successfully: 14 commands, 41 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: red, green and blue rings exactly like Duncan's for screenshot, and "41 shapes drawn" (10 red + 10 green + 21 blue). I did not see a `dotnet test` screenshot for part 3, so I asked for it to be run again before committing.
+
+[Attached: log_entries_55_58.md]
+
+The rest of this reply gave me the steps for part 3: close the app, run `dotnet test` (122), add log_entries_55_58.md to the log after checking it had 55 headings and then check it has 59, check with `git add --dry-run . | wc -l` that 8 files will be committed, then commit "Feature 3 part 3: for and end for with unit tests and the for example programs" and push.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI noticed that the test screenshot was missing and asked for it instead of assuming the tests passed.
+
+**Commit:** Feature 3 part 3: for and end for with unit tests and the for example programs
+
+---
