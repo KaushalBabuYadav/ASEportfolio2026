@@ -1,4 +1,5 @@
 using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
 using BOOSE.Exceptions;
 
 namespace BOOSE.Tests
@@ -20,6 +21,21 @@ namespace BOOSE.Tests
             FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
 
             Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.AreEqual("else", ((Command)factory.MakeCommand(" Else ")).Name);
         }
     }
 }

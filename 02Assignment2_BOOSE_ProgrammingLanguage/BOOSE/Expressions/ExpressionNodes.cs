@@ -87,6 +87,30 @@ namespace BOOSE.Expressions
         }
     }
 
+    /// <summary>The words true and false.</summary>
+    public sealed class BoolNode : ExpressionNode
+    {
+        private readonly BooseValue value;
+
+        /// <summary>Creates the node.</summary>
+        /// <param name="value">True or false.</param>
+        public BoolNode(bool value)
+        {
+            this.value = BooseValue.FromBool(value);
+        }
+
+        /// <summary>Returns true or false.</summary>
+        /// <param name="lookup">Not used.</param>
+        /// <returns>The value.</returns>
+        public override BooseValue Evaluate(Func<string, BooseValue> lookup) => value;
+
+        /// <summary>true and false use no variables.</summary>
+        /// <param name="names">Not changed.</param>
+        public override void CollectVariables(List<string> names)
+        {
+        }
+    }
+
     /// <summary>A variable name, e.g. radius.</summary>
     public sealed class VariableNode : ExpressionNode
     {

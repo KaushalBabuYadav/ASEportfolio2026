@@ -136,6 +136,16 @@ namespace BOOSE.Expressions
                     return new TextNode(token.Text);
                 case TokenType.Name:
                     position++;
+                    if (token.Text.Equals("true", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new BoolNode(true);
+                    }
+
+                    if (token.Text.Equals("false", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new BoolNode(false);
+                    }
+
                     return new VariableNode(token.Text);
                 case TokenType.LeftBracket:
                     position++;

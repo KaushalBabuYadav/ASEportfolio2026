@@ -61,6 +61,14 @@ namespace BOOSE.BOOSEarchitecture
                     return new Poke();
                 case "peek":
                     return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
                 default:
                     return null;
             }
