@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using BOOSE.BOOSEarchitecture;
 using BOOSE.Exceptions;
 
 namespace BOOSE.Commands
@@ -11,7 +12,8 @@ namespace BOOSE.Commands
     /// At compile time the method is added to the program's table of methods, and every variable
     /// declared between "method" and "end method" (including the parameters) is local to the
     /// method. When the program runs and reaches the method, its lines are skipped: they only
-    /// run when the method is called.
+    /// run when the method is called with <see cref="Call"/>, and at "end method" the program
+    /// goes back to the line after the call.
     /// </para>
     /// </summary>
     public class Method : CompoundCommand
@@ -122,6 +124,17 @@ namespace BOOSE.Commands
         public override void Execute()
         {
             JumpPastEnd();
+        }
+
+        /// <summary>
+        /// Reached at run time when the method's "end method" is reached: removes the call's
+        /// frame and goes back to the line after the call.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if no method call is running.</exception>
+        public override void EndReached()
+        {
+            CallFrame frame = Program.PopCall();
+            Program.PC = frame.ReturnPC;
         }
 
         /// <summary>

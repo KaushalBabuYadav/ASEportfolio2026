@@ -20,6 +20,7 @@ namespace BOOSE.BOOSEarchitecture
         private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
         private readonly Dictionary<string, Method> methods = new Dictionary<string, Method>();
         private Method? compilingMethod;
+        private readonly Stack<CallFrame> callFrames = new Stack<CallFrame>();
 
         /// <summary>
         /// Creates an empty program that draws on the given canvas.
@@ -68,7 +69,38 @@ namespace BOOSE.BOOSEarchitecture
         /// The method whose lines are being compiled or run, or null outside any method.
         /// Variables declared while it is set are local to that method.
         /// </summary>
-        public virtual Method? CurrentMethod => compilingMethod;
+        public virtual Method? CurrentMethod => callFrames.Count > 0 ? callFrames.Peek().Method : compilingMethod;
+
+        /// <summary>
+        /// The number of method calls that have not returned yet (0 outside any method).
+        /// </summary>
+        public int CallDepth => callFrames.Count;
+
+        /// <summary>
+        /// Called at run time by a <see cref="Call"/>: remembers which method is running and
+        /// where to go back to. While the frame is on the stack, variable names are looked up
+        /// in that method's local variables first.
+        /// </summary>
+        /// <param name="frame">The method being called and the program counter to return to.</param>
+        public virtual void PushCall(CallFrame frame)
+        {
+            callFrames.Push(frame);
+        }
+
+        /// <summary>
+        /// Called at run time when a method reaches "end method": removes its frame.
+        /// </summary>
+        /// <returns>The frame, which holds the program counter to return to.</returns>
+        /// <exception cref="StoredProgramException">Thrown if no method is running.</exception>
+        public virtual CallFrame PopCall()
+        {
+            if (callFrames.Count == 0)
+            {
+                throw new StoredProgramException("end method was reached but no method was called");
+            }
+
+            return callFrames.Pop();
+        }
 
         /// <summary>
         /// Adds (or replaces) a variable. Inside a method the variable is local: it is stored
@@ -320,11 +352,12 @@ namespace BOOSE.BOOSEarchitecture
         public IReadOnlyList<ConditionalCommand> OpenBlocks => blocks.Reverse().ToList();
 
         /// <summary>
-        /// Sets the program counter back to the first command.
+        /// Sets the program counter back to the first command and forgets any method calls.
         /// </summary>
         public virtual void ResetProgram()
         {
             PC = 0;
+            callFrames.Clear();
         }
 
         /// <summary>
@@ -380,6 +413,7 @@ namespace BOOSE.BOOSEarchitecture
             blocks.Clear();
             methods.Clear();
             compilingMethod = null;
+            callFrames.Clear();
             PC = 0;
         }
 
