@@ -13050,3 +13050,1951 @@ The rest of this reply gave me the steps for part 3: close the app, run `dotnet 
 **Commit:** Feature 3 part 3: for and end for with unit tests and the for example programs
 
 ---
+
+### Entry 59 – 2026-12-24 13:39 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: dotnet test "total: 122, failed: 0, succeeded: 122" (run twice); grep 55; cat log_entries_55_58.md; grep 59; git add --dry-run 8]
+
+**AI response (full):**
+````
+All four numbers are right: **122** tests passed (twice), and the log count went from **55** to **59**, with **8** files ready. Run these **one at a time**:
+```
+git add .
+```
+```
+git commit -m "Feature 3 part 3: for and end for with unit tests and the for example programs"
+```
+```
+git push
+```
+
+📸 Send me a screenshot of the terminal. I'll check the commit on GitHub, and then we'll open pull request #7 for Feature 3.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. All four numbers were checked before committing.
+
+---
+
+### Entry 60 – 2026-12-24 13:40 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit "[feature3-boose-ifs-and-loops 5f86a7e] Feature 3 part 3…" (8 files changed, 1279 insertions, 1 deletion); git push "1ff48fc..5f86a7e"]
+
+**AI response (full):**
+````
+Part 3 is on GitHub, and I've checked it without changing anything:
+- **Commit:** `5f86a7e` comes straight after part 2.
+- **Files:** all 27 Feature 3 files are identical to my copies.
+- **Log:** it has **59** headings, with each entry appearing once.
+- **The branch:** it has 3 commits that aren't on `main` yet: part 1, part 2 and part 3. Together they change 28 files.
+
+**Feature 3 is finished: `if`/`else`, `while` and `for`, with 122 tests. All 6 of Duncan's IfsAndLoops programs run and match his screenshots.**
+
+## Pull request #7
+
+**1.** Open this link in your browser:
+```
+https://github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature3-boose-ifs-and-loops
+```
+
+**2.** Click the green **Create pull request** button.
+
+**3.** In **Title**, type:
+```
+Feature 3 BOOSE Ifs and Loops
+```
+
+**4.** In the **description** box, paste:
+```
+Feature 3 of the BOOSE interpreter: if/else, while and for.
+
+- Part 1: if, else and end if (nested ifs allowed), boolean variables and the words true/false, block matching with a stack at compile time, and a 100,000-step limit so loops that never end are stopped.
+- Part 2: while and end while.
+- Part 3: for and end for, with an optional (and negative) step; the loop variable is declared automatically.
+
+Dr Mullier's six 3IfsAndLoops example programs are in ExamplePrograms/3IfsAndLoops and all run, matching his screenshots. 122 unit tests pass.
+```
+
+**5.** Click **Create pull request**. 📸 Send me a screenshot of the page. **Don't merge it yet.**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked all 27 Feature 3 files and the log on GitHub before giving the pull request steps.
+
+---
+
+### Entry 61 – 2026-12-24 13:41 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: I pasted the compare link into the terminal: "zsh: no such file or directory: https://github.com/…"]
+
+**AI response (full):**
+````
+You pasted the link into the terminal, so it tried to run it as a command and showed "no such file or directory". That didn't change anything.
+
+The easiest fix is to let the terminal open the link in your browser for you. Run this:
+```
+open "https://github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature3-boose-ifs-and-loops"
+```
+
+The GitHub page will open in your browser. Then:
+
+1. Click the green **Create pull request** button.
+2. In **Title**, type:
+```
+Feature 3 BOOSE Ifs and Loops
+```
+3. In the **description** box, paste:
+```
+Feature 3 of the BOOSE interpreter: if/else, while and for.
+
+- Part 1: if, else and end if (nested ifs allowed), boolean variables and the words true/false, block matching with a stack at compile time, and a 100,000-step limit so loops that never end are stopped.
+- Part 2: while and end while.
+- Part 3: for and end for, with an optional (and negative) step; the loop variable is declared automatically.
+
+Dr Mullier's six 3IfsAndLoops example programs are in ExamplePrograms/3IfsAndLoops and all run, matching his screenshots. 122 unit tests pass.
+```
+4. Click **Create pull request**.
+
+📸 Send me a screenshot of the page. **Don't merge it yet.**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI explained the mistake was harmless and gave the `open` command, which opens a link from the terminal on a Mac, so I did not have to copy it again.
+
+---
+
+### Entry 62 – 2026-12-24 13:43 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #7 "Feature 3 BOOSE Ifs and Loops" open – 3 commits, 28 files changed, "No conflicts with base branch"]
+
+**AI response (full):**
+````
+Pull request **#7** is open and everything on it is correct:
+- **Title:** "Feature 3 BOOSE Ifs and Loops"
+- **Commits:** 3 (`bd95e7d`, `1ff48fc`, `5f86a7e`)
+- **Files changed:** 28
+- **Conflicts:** none
+
+**Now merge it:**
+1. Scroll down to the green **Merge pull request** button and click it.
+2. Two boxes appear. In the **top box ("Commit message")**, make sure it says exactly:
+```
+Feature 3 BOOSE Ifs and Loops
+```
+3. In the **"Extended description"** box, make sure it says exactly:
+```
+Merge pull request #7 from KaushalBabuYadav/feature3-boose-ifs-and-loops
+```
+
+📸 Send me a screenshot of the two boxes **before** you click Confirm merge.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 63 – 2026-12-24 13:44 – Branch: `feature3-boose-ifs-and-loops` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the merge form with "Feature 3 BOOSE Ifs and Loops" and "Merge pull request #7 from KaushalBabuYadav/feature3-boose-ifs-and-loops"]
+
+**AI response (full):**
+````
+Both boxes are correct:
+- **Commit message:** "Feature 3 BOOSE Ifs and Loops"
+- **Extended description:** "Merge pull request #7 from KaushalBabuYadav/feature3-boose-ifs-and-loops"
+
+Click the green **Confirm merge** button. The page should turn purple and say **Merged**. 📸 Send me a screenshot and I'll check `main` on GitHub.
+
+**Don't click "Delete branch".**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 64 – 2026-12-24 13:45 – Branch: `main` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #7 showing the purple "Merged" label and "merged commit e2e232a into main"]
+
+**AI response (full):**
+````
+**Feature 3 is merged.** I checked `main` on GitHub without changing anything:
+- **Merge commit:** `e2e232a`, with the message "Feature 3 BOOSE Ifs and Loops" and "Merge pull request #7 from KaushalBabuYadav/feature3-boose-ifs-and-loops" underneath.
+- **Contents:** `main` now matches the feature branch exactly.
+
+| Part | Status |
+|---|---|
+| Step 0: setup | ✅ |
+| Feature 1: drawing commands | ✅ PR #5 |
+| Feature 2: variables, expressions, arrays | ✅ PR #6 |
+| **Feature 3: `if`/`else`, `while`, `for`** | ✅ **PR #7**, 122 tests |
+| Feature 4: methods | next |
+| Feature 5: extra feature (agree it with Duncan) | |
+| Docs website, README, demo, hand-in | |
+
+Assignment 2 now has **14 commits on `main`**: 11 of yours and 3 from merging pull requests.
+
+The log entries for the last few steps (Entries 59–64) will go into the first Feature 4 commit, the same way as before. Everything is saved in the handover note in your ASE project.
+
+Say **"start feature 4"** when you're ready, or take a break first.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked on GitHub that main is e2e232a with the right message and is identical to the branch.
+
+---
+
+### Entry 65 – 2026-12-24 13:46 – Branch: `main` (no code)
+
+**Prompt:**
+```
+I NEED BREAK NOW
+```
+
+
+**AI response (full):**
+````
+Enjoy your break. Nothing is left unfinished:
+- **GitHub:** Feature 3 is merged into `main` (commit `e2e232a`), and the branch is kept.
+- **Your Mac:** nothing is waiting to be committed, so you can close VS Code.
+- **ASE project:** the handover note records exactly where we stopped.
+
+That's 3 of the 5 features done. There are 122 tests, and all of Duncan's Drawing, Variables and IfsAndLoops programs work and match his screenshots. Merry Christmas Eve! 🎄
+
+When you're back, say **"start feature 4"**. I'll check GitHub first, then we'll start on methods.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 66 – 2026-12-26 13:28 – Branch: `main` (no code)
+
+**Prompt:**
+```
+how much commits have we done till now? cause i have to do much commits like 50 or 60!
+```
+[No screenshot]
+
+**AI response (full):**
+````
+You've made **14 commits for Assignment 2 so far**, and **41 in the whole repo** (Assignment 1 included). I checked GitHub just now:
+- **Your own commits: 11.** Step 0, 4 for Feature 1, 3 for Feature 2 and 3 for Feature 3.
+- **Merge commits: 3.** These came from pull requests #5, #6 and #7.
+
+**I can't find a 50–60 figure in the brief.** I searched the assignment PDF in your project. For version control it asks for:
+- at least **5 documented commits**, with the first ones by the early deadline
+- commits that are **"frequent and clear"**, made all through the project and not all at the end
+- a **separate branch for each feature**, a **commit for each sub-facility**, and a **pull request** when each feature is finished
+
+You already do all of that, and your branch-per-feature, part-by-part history matches what it describes.
+
+**Where you'll probably end up:**
+
+| Still to do | Likely commits |
+|---|---|
+| Feature 4: methods (3–4 parts + merge) | 4–5 |
+| Feature 5: the extra feature (3–4 parts + merge) | 4–5 |
+| Docs website (XML comments + DocFX + GitHub Pages) | 2–3 |
+| Final README + last log entries | 2–3 |
+
+That would make roughly **27–30 commits for Assignment 2** and about **55–60 for the whole repo**. If Duncan meant the whole repo, you'll get there naturally.
+
+**My advice:** please don't make extra commits just to raise the number, such as empty commits or splitting one change into tiny ones. The brief says your commit history is checked against the timestamps in your AI log, and padding is easy to spot. What I can do is split each remaining feature into more real steps, one commit for each thing the program couldn't do before. Methods, for example, can be 4 parts: declaring methods, calling them, parameters, and return values.
+
+If Duncan gave a specific number in a lecture or an announcement, send me that part and I'll plan around it.
+
+Say **"start feature 4"** when you're ready.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI counted the commits on GitHub instead of guessing (14 for Assignment 2, 41 in the whole repo) and checked the brief, which asks for "frequent and clear" commits and a commit per sub-facility but gives no number like 50 or 60. It advised against padding the history with empty or tiny commits, because the brief says commit history is checked against the log timestamps. I am not sure where the 50–60 figure came from, so I will check with Dr Mullier.
+
+---
+
+### Entry 67 – 2026-12-26 13:31 – Branch: `main` (no code)
+
+**Prompt:**
+```
+so how many commits are we doing in assignment 4?
+```
+[No screenshot]
+
+**AI response (full):**
+````
+You mean **Feature 4** (methods). The plan is **4 commits and then pull request #8, so 5 commits in total.**
+
+Duncan's methods example looks like this:
+```
+method int testMethod int one, int two
+  testMethod = one * two
+end method
+call testMethod 10 15
+write testMethod
+```
+It's made of four separate abilities, so each one gets its own commit:
+
+| Part | What it adds | The program can now… |
+|---|---|---|
+| **1** | `method` … `end method` | contain a method. When the program runs, it skips over the method's lines instead of running them straight away. |
+| **2** | `call name` | jump into the method, run its lines, and come back to the line after the `call` |
+| **3** | Parameters (`int one, int two`) | pass values in with `call testMethod 10 15`, and the method uses them as its own variables |
+| **4** | Return value + Duncan's example | let the method set a value under its own name (`testMethod = one * two`) that the rest of the program can use (`write testMethod`, `circle testMethod`) |
+| **PR #8** | Merge into `main` | |
+
+Each part is a real step that the program couldn't do before, and each one comes with its own tests and an app check, the same as in Feature 3.
+
+**After Feature 4:** Assignment 2 will have **19 commits** and the whole repo will have **46**.
+
+Say **"start feature 4"** when you're ready.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI read my "assignment 4" as Feature 4, which was not what I meant (see Entry 68). Its plan to split methods into four real steps (declare, call, parameters, return value) is sensible, and each one is something the program could not do before.
+
+---
+
+### Entry 68 – 2026-12-26 13:31 – Branch: `main` (no code)
+
+**Prompt:**
+```
+assignement 2!!!
+```
+[No screenshot]
+
+**AI response (full):**
+````
+Sorry, here's the full count for **Assignment 2**:
+
+| Section | Commits | Status |
+|---|---|---|
+| Step 0: setup | 1 | ✅ done |
+| Feature 1: drawing commands (4 parts + merge #5) | 5 | ✅ done |
+| Feature 2: variables (3 parts + merge #6) | 4 | ✅ done |
+| Feature 3: ifs and loops (3 parts + merge #7) | 4 | ✅ done |
+| **Done so far** | **14** | |
+| Feature 4: methods (4 parts + merge #8) | 5 | next |
+| Feature 5: extra feature (about 4 parts + merge #9) | about 5 | |
+| Docs website: XML comments + DocFX + GitHub Pages | 2–3 | |
+| Final README + last log entries | 2–3 | |
+| **Total for Assignment 2** | **about 28–30** | |
+
+So Assignment 2 will end with roughly **28–30 commits**, and the whole repo, including Assignment 1, with about **55–60**.
+
+Say **"start feature 4"** when you're ready.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues once the question was clear. The totals are estimates: Feature 5 and the documentation work have not been planned in detail yet.
+
+---
+
+### Entry 69 – 2026-12-26 14:08 – Branch: `feature4-boose-methods`
+
+**Prompt:**
+```
+start
+```
+
+**AI actions:** The AI fetched my repo (read-only): main was still e2e232a. It read Dr Mullier's 4Methods example programs, the methods section of his BOOSE guide, and his documentation pages for the Method and Call classes and for StoredProgram.AddMethod. It planned Feature 4 in four parts and wrote part 1: a `Method` command, a table of methods in `StoredProgram`, and local variable scope (variables declared inside a method are stored as "methodName.name"). The first build gave one warning (CS0108: the new `Parameters` property hid `Command.Parameters`), so it was renamed `ParameterVariables`. The message "end must be followed by…" now includes "method", so one existing test in IfTests was updated. It built the zip, unzipped it on top of main and ran all the tests there (132 passed, no warnings), and compiled the app code against its Avalonia stand-in.
+
+**AI response (full):**
+````
+`main` is still at `e2e232a` (Feature 3), so we can start Feature 4.
+
+I've read Duncan's 4Methods example, his BOOSE guide section on methods, and his documentation for the `Method` and `Call` classes, `AddMethod` and `LocalVariables`.
+
+## Part 1: `method` … `end method` (`f4_part1.zip`, 9 files)
+
+**What it adds:**
+- **Declaring a method:** `method int testMethod int one, int two` … `end method`. The type is `int` or `real`, and the parameters are optional.
+- **When the program runs into a method, it skips the method's lines.** They will only run when the method is called (that's part 2).
+- **Local variables:** the parameters, and any variable declared inside the method, belong to that method. They're stored as `testMethod.one` and so on, as Duncan's docs suggest. That means a method can have a parameter called `size` even if there's also a global `size`, and a variable declared inside a method can't be used outside it.
+- **Same design as Duncan's:** `Method` extends `CompoundCommand`, `StoredProgram` has `AddMethod` / `GetMethod`, and `end method` reuses the `End` command from Feature 3.
+- **Errors (nothing runs):**
+  - a method line written the wrong way, or a type that isn't `int` or `real`
+  - two methods with the same name, or a parameter used twice
+  - a method with no `end method`, or `end method` with no method
+  - a method inside an `if`, a loop or another method
+
+**One older test changed:** the "end must be followed by…" message now also lists `method`, so one line of `IfTests` was updated to match.
+
+**Tests:** 10 new (9 in `MethodTests`, plus 1 line in the factory test), **132 in total**. I unzipped it on top of `main`: no warnings, and all 132 pass.
+
+There's no app check for this part. A method that can't be called yet doesn't draw anything new, so the tests cover it.
+
+The log file `log_entries_59_69.md` covers the PR #7 steps, your break, your questions about commits, and this part.
+
+## On your Mac
+
+**1. Make the new branch.** Run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+git checkout main
+```
+```
+git pull
+```
+```
+git checkout -b feature4-boose-methods
+```
+
+**2. Download `f4_part1.zip` and `log_entries_59_69.md`, then run these one at a time:**
+```
+unzip -o ~/Downloads/f4_part1.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 132, failed: 0, succeeded: 132**. **If you don't, stop here** and send me a screenshot.
+
+**3. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **59**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_59_69.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **70**.
+```
+git add --dry-run . | wc -l
+```
+That should say **10**: the 9 files from the zip plus the log.
+
+**4. If you got 132, 59, 70 and 10, commit and push.** Run these one at a time:
+```
+git add .
+```
+```
+git commit -m "Feature 4 part 1: method and end method declarations with parameters, local variables and unit tests"
+```
+```
+git push -u origin feature4-boose-methods
+```
+
+📸 Send me one screenshot showing everything from `dotnet test` to the push.
+
+[Attached: f4_part1.zip containing the files below]
+
+--- BOOSE/Commands/Method.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// method type name type param, type param … end method – declares a method, e.g.
+    /// method int testMethod int one, int two. The type (int or real) is the type of the value
+    /// the method gives back, and the parameters are optional.
+    /// <para>
+    /// At compile time the method is added to the program's table of methods, and every variable
+    /// declared between "method" and "end method" (including the parameters) is local to the
+    /// method. When the program runs and reaches the method, its lines are skipped: they only
+    /// run when the method is called.
+    /// </para>
+    /// </summary>
+    public class Method : CompoundCommand
+    {
+        /// <summary>
+        /// Matches "type name" followed by an optional parameter list.
+        /// </summary>
+        private static readonly Regex HeaderPattern = new Regex(
+            @"^(?<type>[A-Za-z]+)\s+(?<name>[A-Za-z_]\w*)(?:\s+(?<params>.+))?$",
+            RegexOptions.Compiled);
+
+        private readonly List<Evaluation> parameterVariables = new List<Evaluation>();
+        private readonly List<Evaluation> localVariables = new List<Evaluation>();
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Method()
+        {
+        }
+
+        /// <summary>A method is closed by "end method".</summary>
+        public override string BlockType => "method";
+
+        /// <summary>The method's name, e.g. "testMethod".</summary>
+        public string MethodName { get; private set; } = string.Empty;
+
+        /// <summary>The type of the value the method gives back: "int" or "real".</summary>
+        public string Type { get; private set; } = string.Empty;
+
+        /// <summary>The parameters in order (each an <see cref="Int"/> or <see cref="Real"/>).</summary>
+        public IReadOnlyList<Evaluation> ParameterVariables => parameterVariables;
+
+        /// <summary>
+        /// The names of the method's local variables (its parameters and every variable declared
+        /// inside it).
+        /// </summary>
+        public string[] LocalVariables => localVariables.Select(v => v.VarName).ToArray();
+
+        /// <summary>
+        /// Records a variable declared inside this method. Called by the program when a
+        /// variable is added while this method is being compiled.
+        /// </summary>
+        /// <param name="variable">The local variable.</param>
+        public void AddLocalVariable(Evaluation variable)
+        {
+            localVariables.Add(variable);
+        }
+
+        /// <summary>
+        /// Checks that the method is not inside another block, puts it on the block stack,
+        /// reads the line ("int testMethod int one, int two"), adds the method to the program
+        /// and declares its parameters as local variables.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if the method is inside an if, loop or another method, or the name is already used.</exception>
+        /// <exception cref="CommandException">Thrown if the line is not in the right form.</exception>
+        /// <exception cref="VarException">Thrown if a parameter name is not allowed or is used twice.</exception>
+        protected override void LinkBlock()
+        {
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open != null)
+            {
+                throw new StoredProgramException($"A method cannot be declared inside the {open.BlockType} on line {open.OpeningLine}");
+            }
+
+            Program.Push(this);
+
+            Match match = HeaderPattern.Match(parameterList);
+            if (!match.Success)
+            {
+                throw new CommandException("method must be written like: method int name int a, int b");
+            }
+
+            Type = ReadType(match.Groups["type"].Value);
+            MethodName = match.Groups["name"].Value;
+            CheckVariableName(MethodName);
+            Program.AddMethod(this);
+
+            Program.BeginMethodScope(this);
+            if (match.Groups["params"].Success)
+            {
+                DeclareParameters(match.Groups["params"].Value);
+            }
+        }
+
+        /// <summary>
+        /// Nothing more to check: the whole line was checked in <see cref="LinkBlock"/>.
+        /// </summary>
+        /// <param name="parameter">Not used.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+        }
+
+        /// <summary>
+        /// At compile time, "end method" closes the method: after it, new variables are global again.
+        /// </summary>
+        /// <param name="closer">The "end method" command.</param>
+        public override void Close(ConditionalCommand closer)
+        {
+            base.Close(closer);
+            Program.EndMethodScope();
+        }
+
+        /// <summary>
+        /// Reached when the program runs into the method's declaration: skips the method's
+        /// lines, because they only run when the method is called.
+        /// </summary>
+        public override void Execute()
+        {
+            JumpPastEnd();
+        }
+
+        /// <summary>
+        /// Checks that a type is int or real.
+        /// </summary>
+        /// <param name="type">The type as written.</param>
+        /// <returns>The type in lower case.</returns>
+        /// <exception cref="CommandException">Thrown if the type is not int or real.</exception>
+        private static string ReadType(string type)
+        {
+            string lower = type.ToLowerInvariant();
+            if (lower != "int" && lower != "real")
+            {
+                throw new CommandException($"The type must be int or real, not \"{type}\"");
+            }
+
+            return lower;
+        }
+
+        /// <summary>
+        /// Declares each parameter ("int one, int two") as a local variable of this method.
+        /// </summary>
+        /// <param name="text">The parameter list.</param>
+        /// <exception cref="CommandException">Thrown if a parameter is not written as "type name".</exception>
+        /// <exception cref="VarException">Thrown if a name is not allowed or is used twice.</exception>
+        private void DeclareParameters(string text)
+        {
+            foreach (string item in text.Split(','))
+            {
+                string[] parts = item.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length != 2)
+                {
+                    throw new CommandException($"Each parameter must be written as a type and a name, e.g. int one, not \"{item.Trim()}\"");
+                }
+
+                string type = ReadType(parts[0]);
+                string name = parts[1];
+                CheckVariableName(name);
+                if (Program.VariableDeclaredInScope(name))
+                {
+                    throw new VarException($"The parameter \"{name}\" is used twice");
+                }
+
+                Evaluation parameter = type == "int" ? new Int() : new Real();
+                parameter.VarName = name;
+                parameter.LineNumber = LineNumber;
+                parameter.Set(Program, name);
+                Program.AddVariable(parameter);
+                parameterVariables.Add(parameter);
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/End.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// end if, end while, end for or end method – closes the innermost open block. At compile time it
+    /// checks that the word after "end" matches that block and tells the block where it ends.
+    /// At run time it lets the block decide what happens next (see
+    /// <see cref="ConditionalCommand.EndReached"/>): an if carries on, a while goes back to
+    /// test its condition again and a for counts on to its next value.
+    /// </summary>
+    public sealed class End : CompoundCommand
+    {
+        /// <summary>The words that can follow "end".</summary>
+        private static readonly string[] BlockWords = { "if", "while", "for", "method" };
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public End()
+        {
+        }
+
+        /// <summary>The word after "end", e.g. "if". Empty until compiled.</summary>
+        public override string BlockType => parameterList.ToLowerInvariant();
+
+        /// <summary>
+        /// Checks the word after "end", finds the block it closes (the innermost open block),
+        /// takes that block off the block stack and tells it where it ends.
+        /// </summary>
+        /// <exception cref="CommandException">Thrown if "end" is not followed by if, while, for or method.</exception>
+        /// <exception cref="StoredProgramException">Thrown if there is no matching block.</exception>
+        protected override void LinkBlock()
+        {
+            string word = BlockType;
+            if (System.Array.IndexOf(BlockWords, word) < 0)
+            {
+                throw new CommandException("end must be followed by if, while, for or method, e.g. end if");
+            }
+
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open == null)
+            {
+                throw new StoredProgramException($"\"end {word}\" has no matching {word}");
+            }
+
+            if (open.BlockType != word)
+            {
+                throw new StoredProgramException($"\"end {word}\" does not match the {open.BlockType} on line {open.OpeningLine}");
+            }
+
+            Program.Pop();
+            open.Close(this);
+            CorrespondingCommand = open;
+        }
+
+        /// <summary>
+        /// Nothing more to check: the word after end was checked when the block was linked.
+        /// </summary>
+        /// <param name="parameter">The word after end.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+        }
+
+        /// <summary>
+        /// Tells the block this end closes that its end has been reached.
+        /// </summary>
+        public override void Execute()
+        {
+            CorrespondingCommand?.EndReached();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Evaluation.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// Base class for commands that hold or change a variable (int, real, array and
+    /// "name = expression"). The variable's current value is kept in <see cref="Value"/>.
+    /// </summary>
+    public abstract class Evaluation : Command, IEvaluation
+    {
+        /// <summary>Name of the variable, e.g. "total".</summary>
+        public string VarName { get; set; } = string.Empty;
+
+        /// <summary>Current value of the variable (an int or a double).</summary>
+        public object Value { get; set; } = 0;
+
+        /// <summary>The expression after the "=", e.g. "total + 1".</summary>
+        public string Expression { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Returns the variable's value so it can be used in an expression.
+        /// </summary>
+        /// <returns>The value.</returns>
+        /// <exception cref="VarException">Thrown if this kind of variable cannot be used in an expression.</exception>
+        public virtual BooseValue GetValue()
+        {
+            return BooseValue.FromObject(Value);
+        }
+
+        /// <summary>
+        /// Stores a new value in the variable. Derived classes convert it to their own type.
+        /// </summary>
+        /// <param name="value">The new value.</param>
+        /// <exception cref="VarException">Thrown if the value cannot be stored in this variable.</exception>
+        public virtual void SetValue(BooseValue value)
+        {
+            throw new VarException($"\"{VarName}\" cannot be given a value");
+        }
+
+        /// <summary>
+        /// Splits the text after "int" or "real" into a name and an optional expression
+        /// ("radius = 50" gives "radius" and "50"; "width" gives "width" and ""), checks them,
+        /// and adds this variable to the program at compile time so that later lines can use it.
+        /// The expression is checked first, so "int x = x + 1" is an error when x is new.
+        /// </summary>
+        /// <param name="declaration">The text after the command word.</param>
+        /// <exception cref="CommandException">Thrown if the name is missing or "=" has nothing after it.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or is already declared.</exception>
+        protected void DeclareVariable(string declaration)
+        {
+            string text = (declaration ?? string.Empty).Trim();
+            int equals = text.IndexOf('=');
+            string name = (equals < 0 ? text : text.Substring(0, equals)).Trim();
+            string expression = equals < 0 ? string.Empty : text.Substring(equals + 1).Trim();
+
+            if (name.Length == 0)
+            {
+                throw new CommandException($"{Name} needs a variable name, e.g. {Name} total = 0");
+            }
+
+            CheckVariableName(name);
+            if (equals >= 0 && expression.Length == 0)
+            {
+                throw new CommandException($"There is nothing after \"=\" in the declaration of \"{name}\"");
+            }
+
+            if (Program.VariableDeclaredInScope(name))
+            {
+                throw new VarException($"Variable \"{name}\" has already been declared");
+            }
+
+            if (expression.Length > 0)
+            {
+                Program.ValidateExpression(expression);
+            }
+
+            VarName = name;
+            Expression = expression;
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
+        /// Checks that a variable name is allowed: it starts with a letter or _, then has
+        /// only letters, digits or _, and it is not the word true or false.
+        /// </summary>
+        /// <param name="name">The name to check.</param>
+        /// <exception cref="VarException">Thrown if the name is not allowed.</exception>
+        protected static void CheckVariableName(string name)
+        {
+            bool valid = name.Length > 0
+                && (char.IsLetter(name[0]) || name[0] == '_')
+                && name.All(c => char.IsLetterOrDigit(c) || c == '_');
+            if (!valid)
+            {
+                throw new VarException($"\"{name}\" is not a valid variable name");
+            }
+
+            if (name.Equals("true", StringComparison.OrdinalIgnoreCase) || name.Equals("false", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new VarException($"\"{name}\" cannot be a variable name because it means true or false");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Array.cs ---
+```csharp
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// array int name size or array real name size – declares an array with a fixed number
+    /// of slots, numbered from 0, e.g. array int nums 10 has slots 0 to 9. Every slot starts at 0.
+    /// Slots are read with peek and written with poke (<see cref="Peek"/> and <see cref="Poke"/>
+    /// extend this class, as in Dr Mullier's class design).
+    /// </summary>
+    public class Array : Evaluation
+    {
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Array()
+        {
+        }
+
+        /// <summary>True for an array of reals, false for an array of ints.</summary>
+        public bool IsReal { get; private set; }
+
+        /// <summary>The size as written in the program, e.g. "10".</summary>
+        public string SizeExpression { get; private set; } = string.Empty;
+
+        /// <summary>
+        /// Keeps everything after the command word as one parameter.
+        /// </summary>
+        /// <param name="ParameterList">The text after the command word.</param>
+        /// <returns>1 if there is any text, otherwise 0.</returns>
+        public override int ProcessParameters(string ParameterList)
+        {
+            parameters = string.IsNullOrWhiteSpace(ParameterList) ? System.Array.Empty<string>() : new[] { ParameterList.Trim() };
+            return parameters.Length;
+        }
+
+        /// <summary>
+        /// Checks "int|real name size" and adds the array to the program at compile time.
+        /// </summary>
+        /// <param name="parameter">The text after "array" as one item.</param>
+        /// <exception cref="CommandException">Thrown if a part is missing or the type is not int or real.</exception>
+        /// <exception cref="VarException">Thrown if the name is not allowed or already declared.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string[] parts = (parameter.Length == 0 ? string.Empty : parameter[0])
+                .Split((char[]?)null, 3, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 3)
+            {
+                throw new CommandException($"{Name} needs a type, a name and a size, e.g. {Name} int nums 10");
+            }
+
+            string type = parts[0].ToLowerInvariant();
+            if (type != "int" && type != "real")
+            {
+                throw new CommandException($"The array type must be int or real, not \"{parts[0]}\"");
+            }
+
+            CheckVariableName(parts[1]);
+            if (Program.VariableDeclaredInScope(parts[1]))
+            {
+                throw new VarException($"Variable \"{parts[1]}\" has already been declared");
+            }
+
+            Program.ValidateExpression(parts[2]);
+
+            IsReal = type == "real";
+            VarName = parts[1];
+            SizeExpression = parts[2];
+            Program.AddVariable(this);
+        }
+
+        /// <summary>
+        /// Creates the array with every slot set to 0.
+        /// </summary>
+        /// <exception cref="VarException">Thrown if the size is less than 1.</exception>
+        public override void Execute()
+        {
+            int size = EvaluateInteger(SizeExpression);
+            if (size < 1)
+            {
+                throw new VarException($"The size of array \"{VarName}\" must be at least 1, not {size}");
+            }
+
+            Value = IsReal ? new double[size] : (object)new int[size];
+        }
+
+        /// <summary>
+        /// An array cannot be used directly in an expression; peek must be used to read a slot.
+        /// </summary>
+        /// <returns>Never returns.</returns>
+        /// <exception cref="VarException">Always thrown.</exception>
+        public override BooseValue GetValue()
+        {
+            throw new VarException($"\"{VarName}\" is an array: use peek to read one of its slots");
+        }
+
+        /// <summary>
+        /// Reads one slot.
+        /// </summary>
+        /// <param name="index">The slot number, from 0.</param>
+        /// <returns>The value in the slot.</returns>
+        /// <exception cref="VarException">Thrown if the index is outside the array or the array has not been created.</exception>
+        public BooseValue GetElement(int index)
+        {
+            CheckIndex(index);
+            return Value is double[] reals ? BooseValue.FromReal(reals[index]) : BooseValue.FromInt(((int[])Value)[index]);
+        }
+
+        /// <summary>
+        /// Writes one slot. A real stored in an int array is cut down to its whole part.
+        /// </summary>
+        /// <param name="index">The slot number, from 0.</param>
+        /// <param name="value">The value to store.</param>
+        /// <exception cref="VarException">Thrown if the index is outside the array or the array has not been created.</exception>
+        /// <exception cref="ExpressionException">Thrown if the value is not a number.</exception>
+        public void SetElement(int index, BooseValue value)
+        {
+            CheckIndex(index);
+            if (Value is double[] reals)
+            {
+                reals[index] = value.AsReal();
+            }
+            else
+            {
+                ((int[])Value)[index] = value.AsInt();
+            }
+        }
+
+        /// <summary>
+        /// Finds the array with the given name, for peek and poke.
+        /// </summary>
+        /// <param name="arrayName">The array's name.</param>
+        /// <returns>The array.</returns>
+        /// <exception cref="VarException">Thrown if there is no variable with that name or it is not an array.</exception>
+        protected Array FindArray(string arrayName)
+        {
+            if (Program.GetVariable(arrayName) is not Array array)
+            {
+                throw new VarException($"\"{arrayName}\" is not an array");
+            }
+
+            return array;
+        }
+
+        /// <summary>
+        /// Splits "nums 5" into the array name and the index expression, and checks both at compile time.
+        /// </summary>
+        /// <param name="text">The text, e.g. "nums i + 1".</param>
+        /// <returns>The array name and the index expression.</returns>
+        /// <exception cref="CommandException">Thrown if the index is missing.</exception>
+        /// <exception cref="VarException">Thrown if the array has not been declared or is not an array.</exception>
+        protected (string ArrayName, string Index) CheckArrayAndIndex(string text)
+        {
+            string[] parts = text.Trim().Split((char[]?)null, 2, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 2)
+            {
+                throw new CommandException($"{Name} needs an array name and an index, e.g. nums 5");
+            }
+
+            if (!Program.VariableExists(parts[0]))
+            {
+                throw new VarException($"Array \"{parts[0]}\" has not been declared");
+            }
+
+            FindArray(parts[0]);
+            Program.ValidateExpression(parts[1]);
+            return (parts[0], parts[1]);
+        }
+
+        private void CheckIndex(int index)
+        {
+            int length = Value switch
+            {
+                int[] ints => ints.Length,
+                double[] reals => reals.Length,
+                _ => throw new VarException($"Array \"{VarName}\" has not been created yet")
+            };
+
+            if (index < 0 || index >= length)
+            {
+                throw new VarException($"Index {index} is outside array \"{VarName}\" (0 to {length - 1})");
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/StoredProgram.cs ---
+```csharp
+using System.Collections;
+using System.Globalization;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// A compiled BOOSE program: the list of <see cref="Command"/> objects made by the
+    /// <see cref="Parser"/>, a program counter (PC) pointing at the next command, the
+    /// program's variables, and the canvas it draws on. <see cref="Run"/> executes the commands.
+    /// </summary>
+    public class StoredProgram : IStoredProgram, IEnumerable<Command>
+    {
+        private readonly List<Command> commands = new List<Command>();
+        private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+        private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
+        private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
+        private readonly Dictionary<string, Method> methods = new Dictionary<string, Method>();
+        private Method? compilingMethod;
+
+        /// <summary>
+        /// Creates an empty program that draws on the given canvas.
+        /// </summary>
+        /// <param name="canvas">The canvas the program's drawing commands use.</param>
+        /// <exception cref="ArgumentNullException">Thrown if canvas is null.</exception>
+        public StoredProgram(ICanvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>The canvas the program draws on.</summary>
+        public ICanvas Canvas { get; }
+
+        /// <summary>Program counter: the index of the next command to execute.</summary>
+        public virtual int PC { get; set; }
+
+        /// <summary>
+        /// The most commands <see cref="Run"/> will carry out before it stops the program,
+        /// so a loop that never ends cannot freeze the app. 100,000 by default.
+        /// </summary>
+        public int MaxSteps { get; set; } = 100_000;
+
+        /// <summary>Number of commands in the program.</summary>
+        public int Count => commands.Count;
+
+        /// <summary>
+        /// Gets the command at the given index.
+        /// </summary>
+        /// <param name="index">Index from 0.</param>
+        /// <returns>The command.</returns>
+        public Command this[int index] => commands[index];
+
+        /// <summary>
+        /// Adds a command to the end of the program.
+        /// </summary>
+        /// <param name="C">The command to add.</param>
+        /// <returns>The index at which it was added.</returns>
+        public virtual int Add(Command C)
+        {
+            commands.Add(C);
+            return commands.Count - 1;
+        }
+
+        /// <summary>
+        /// The method whose lines are being compiled or run, or null outside any method.
+        /// Variables declared while it is set are local to that method.
+        /// </summary>
+        public virtual Method? CurrentMethod => compilingMethod;
+
+        /// <summary>
+        /// Adds (or replaces) a variable. Inside a method the variable is local: it is stored
+        /// under "methodName.variableName", so it does not clash with a global variable or with
+        /// a variable of another method, and the method records it in its local variables.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        public virtual void AddVariable(Evaluation Variable)
+        {
+            Method? method = CurrentMethod;
+            if (method == null)
+            {
+                variables[Variable.VarName] = Variable;
+                return;
+            }
+
+            variables[LocalKey(method, Variable.VarName)] = Variable;
+            method.AddLocalVariable(Variable);
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name can be used here: a local variable of the
+        /// current method, or a global variable.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool VariableExists(string varName)
+        {
+            return FindVariable(varName.Trim()) != null;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared in the current scope
+        /// only (inside the current method, or globally outside methods). Used to stop the
+        /// same name being declared twice, while still letting a method have a local variable
+        /// with the same name as a global one.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it is already declared in this scope.</returns>
+        public virtual bool VariableDeclaredInScope(string varName)
+        {
+            Method? method = CurrentMethod;
+            string name = varName.Trim();
+            return variables.ContainsKey(method == null ? name : LocalKey(method, name));
+        }
+
+        /// <summary>
+        /// Returns the variable (the Int, Real or array command that declared it) with this name.
+        /// A local variable of the current method is found before a global one.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>The variable.</returns>
+        /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
+        public virtual Evaluation GetVariable(string varName)
+        {
+            return FindVariable(varName.Trim()) ?? throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+        }
+
+        private Evaluation? FindVariable(string name)
+        {
+            Method? method = CurrentMethod;
+            if (method != null && variables.TryGetValue(LocalKey(method, name), out Evaluation? local))
+            {
+                return local;
+            }
+
+            return variables.TryGetValue(name, out Evaluation? global) ? global : null;
+        }
+
+        private static string LocalKey(Method method, string name) => method.MethodName + "." + name;
+
+        /// <summary>
+        /// Adds a method to the program's table of methods so a call can find it.
+        /// </summary>
+        /// <param name="M">The method.</param>
+        /// <exception cref="StoredProgramException">Thrown if a method with this name already exists.</exception>
+        public virtual void AddMethod(Method M)
+        {
+            if (methods.ContainsKey(M.MethodName))
+            {
+                throw new StoredProgramException($"A method called \"{M.MethodName}\" has already been declared");
+            }
+
+            methods[M.MethodName] = M;
+        }
+
+        /// <summary>
+        /// Returns true if a method with this name has been declared.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool MethodExists(string methodName)
+        {
+            return methods.ContainsKey(methodName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the method with this name.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>The method.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no such method.</exception>
+        public virtual Method GetMethod(string methodName)
+        {
+            return methods.TryGetValue(methodName.Trim(), out Method? method)
+                ? method
+                : throw new StoredProgramException($"There is no method called \"{methodName.Trim()}\"");
+        }
+
+        /// <summary>
+        /// Called at compile time when a method starts: until <see cref="EndMethodScope"/> is
+        /// called, new variables are local to this method.
+        /// </summary>
+        /// <param name="method">The method being compiled.</param>
+        public virtual void BeginMethodScope(Method method)
+        {
+            compilingMethod = method;
+        }
+
+        /// <summary>
+        /// Called at compile time by "end method": variables are global again.
+        /// </summary>
+        public virtual void EndMethodScope()
+        {
+            compilingMethod = null;
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string, e.g. "50" or "155.0".
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value as text.</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist, as IStoredProgram requires.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!VariableExists(varName))
+            {
+                throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return GetVariable(varName).GetValue().ToString();
+        }
+
+        /// <summary>
+        /// Returns true if the text is something to work out (not just a literal number).
+        /// </summary>
+        /// <param name="expression">The text to test.</param>
+        /// <returns>True if it is an expression.</returns>
+        public virtual bool IsExpression(string expression)
+        {
+            return !double.TryParse(expression.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the result as text, e.g. "2 * radius" gives "100".
+        /// </summary>
+        /// <param name="Exp">The expression.</param>
+        /// <returns>The result as text.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual string EvaluateExpression(string Exp)
+        {
+            return Evaluate(Exp).ToString();
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the typed result (int, real, text or true/false).
+        /// Each expression is parsed once and the tree is kept, so loops do not parse it again.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual BooseValue Evaluate(string expression)
+        {
+            return GetParsed(expression).Evaluate(name => GetVariable(name).GetValue());
+        }
+
+        /// <summary>
+        /// Checks an expression at compile time: it must be correctly written and every
+        /// variable it uses must already have been declared. Nothing is worked out.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        public virtual void ValidateExpression(string expression)
+        {
+            var names = new List<string>();
+            GetParsed(expression).CollectVariables(names);
+            foreach (string name in names)
+            {
+                if (!VariableExists(name))
+                {
+                    throw new VarException($"Variable \"{name}\" has not been declared");
+                }
+            }
+        }
+
+        private ExpressionNode GetParsed(string expression)
+        {
+            string key = (expression ?? string.Empty).Trim();
+            if (!parsedExpressions.TryGetValue(key, out ExpressionNode? node))
+            {
+                node = ExpressionParser.Parse(key);
+                parsedExpressions[key] = node;
+            }
+
+            return node;
+        }
+
+        /// <summary>
+        /// Pushes a block command (if, else, while or for) onto the block stack at compile
+        /// time, so the "end" that closes it can find it.
+        /// </summary>
+        /// <param name="Com">The block command.</param>
+        public virtual void Push(ConditionalCommand Com)
+        {
+            blocks.Push(Com);
+        }
+
+        /// <summary>
+        /// Takes the innermost open block off the block stack.
+        /// </summary>
+        /// <returns>The block command.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no open block, i.e. an end without an if, while or for.</exception>
+        public virtual ConditionalCommand Pop()
+        {
+            if (blocks.Count == 0)
+            {
+                throw new StoredProgramException("There is no if, while or for to end");
+            }
+
+            return blocks.Pop();
+        }
+
+        /// <summary>
+        /// Returns the innermost open block without taking it off the stack.
+        /// </summary>
+        /// <returns>The block command, or null if no block is open.</returns>
+        public virtual ConditionalCommand? PeekBlock()
+        {
+            return blocks.Count == 0 ? null : blocks.Peek();
+        }
+
+        /// <summary>
+        /// The blocks that have been opened but not ended, the first one opened first.
+        /// The parser reports each one as a syntax error after the last line.
+        /// </summary>
+        public IReadOnlyList<ConditionalCommand> OpenBlocks => blocks.Reverse().ToList();
+
+        /// <summary>
+        /// Sets the program counter back to the first command.
+        /// </summary>
+        public virtual void ResetProgram()
+        {
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns true if there are commands left to execute.
+        /// </summary>
+        /// <returns>True if the program counter has not reached the end.</returns>
+        public virtual bool Commandsleft()
+        {
+            return PC < commands.Count;
+        }
+
+        /// <summary>
+        /// Runs the program from the first command to the end. Commands such as if and while
+        /// can change the program counter to jump. If a command fails, the program stops and
+        /// a <see cref="StoredProgramException"/> reports the line number and the problem
+        /// (a run-time error). The program is also stopped after <see cref="MaxSteps"/>
+        /// commands, because it probably has a loop that never ends.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time or the program runs too long.</exception>
+        public virtual void Run()
+        {
+            ResetProgram();
+            int steps = 0;
+            while (Commandsleft())
+            {
+                Command command = commands[PC];
+                steps++;
+                if (steps > MaxSteps)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): the program was stopped after {MaxSteps} steps, it may have a loop that never ends");
+                }
+
+                PC++;
+                try
+                {
+                    command.Execute();
+                }
+                catch (BOOSEException e)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes all commands, variables, methods and open blocks and resets the program counter.
+        /// </summary>
+        public virtual void Clear()
+        {
+            commands.Clear();
+            variables.Clear();
+            parsedExpressions.Clear();
+            blocks.Clear();
+            methods.Clear();
+            compilingMethod = null;
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns an enumerator over the commands in order.
+        /// </summary>
+        /// <returns>The enumerator.</returns>
+        public IEnumerator<Command> GetEnumerator()
+        {
+            return commands.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/CommandFactory.cs ---
+```csharp
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// Makes BOOSE command objects from their names (the Factory design pattern). The
+    /// parser only asks for "a command called X" and does not need to know the command classes.
+    /// To add commands, extend this class, override <see cref="CreateCommand"/> for the new
+    /// names and call base.CreateCommand() for the rest.
+    /// </summary>
+    public class CommandFactory : ICommandFactory
+    {
+        /// <summary>
+        /// Makes a command from its name. Case and surrounding spaces are ignored.
+        /// </summary>
+        /// <param name="commandType">The command word, e.g. "moveto".</param>
+        /// <returns>A new, blank command object.</returns>
+        /// <exception cref="FactoryException">Thrown if there is no such command.</exception>
+        public virtual ICommand MakeCommand(string commandType)
+        {
+            string name = (commandType ?? string.Empty).Trim().ToLowerInvariant();
+            Command command = CreateCommand(name)
+                ?? throw new FactoryException($"No such command \"{(commandType ?? string.Empty).Trim()}\"");
+            command.Name = name;
+            return command;
+        }
+
+        /// <summary>
+        /// Creates the command object for a lower-case command name.
+        /// </summary>
+        /// <param name="name">The command name in lower case.</param>
+        /// <returns>The new command, or null if there is no such command.</returns>
+        protected virtual Command? CreateCommand(string name)
+        {
+            switch (name)
+            {
+                case "moveto":
+                    return new MoveTo();
+                case "drawto":
+                    return new DrawTo();
+                case "circle":
+                    return new Circle();
+                case "rect":
+                    return new Rect();
+                case "pen":
+                case "pencolour":
+                    return new PenColour();
+                case "write":
+                    return new Write();
+                case "int":
+                    return new Int();
+                case "real":
+                    return new Real();
+                case "=":
+                    return new Assignment();
+                case "array":
+                    return new Commands.Array();
+                case "poke":
+                    return new Poke();
+                case "peek":
+                    return new Peek();
+                case "boolean":
+                    return new Commands.Boolean();
+                case "if":
+                    return new If();
+                case "else":
+                    return new Else();
+                case "end":
+                    return new End();
+                case "while":
+                    return new While();
+                case "for":
+                    return new For();
+                case "method":
+                    return new Method();
+                default:
+                    return null;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MethodTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for method … end method: declaring methods, their parameters and local variables.
+    /// </summary>
+    [TestClass]
+    public sealed class MethodTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// Compiles a program (without running it) and returns it.
+        /// </summary>
+        /// <param name="text">The program text.</param>
+        /// <returns>The compiled program.</returns>
+        private static StoredProgram Compile(string text)
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram(text);
+            return program;
+        }
+
+        /// <summary>
+        /// When the program runs into a method, the method's lines are skipped.
+        /// </summary>
+        [TestMethod]
+        public void Method_LinesAreSkippedWhenReached()
+        {
+            Canvas canvas = TestHelper.Run("circle 10\nmethod int drawBig\ncircle 99\nend method\ncircle 20");
+
+            Assert.AreEqual("10,20", Radii(canvas));
+        }
+
+        /// <summary>
+        /// The method's line is read into its type, name and parameters, and the method is added to the program.
+        /// </summary>
+        [TestMethod]
+        public void Method_Header_IsRead()
+        {
+            StoredProgram program = Compile("method int testMethod int one, real two\nend method");
+
+            Method method = program.GetMethod("testMethod");
+            Assert.AreEqual("int", method.Type);
+            Assert.AreEqual("testMethod", method.MethodName);
+            Assert.HasCount(2, method.ParameterVariables);
+            Assert.IsInstanceOfType<Int>(method.ParameterVariables[0]);
+            Assert.IsInstanceOfType<Real>(method.ParameterVariables[1]);
+            Assert.AreEqual("one,two", string.Join(",", method.LocalVariables));
+            Assert.AreEqual(1, method.EndPosition);
+        }
+
+        /// <summary>
+        /// A method without parameters is allowed, and its local variables are recorded.
+        /// </summary>
+        [TestMethod]
+        public void Method_WithoutParameters_RecordsLocalVariables()
+        {
+            StoredProgram program = Compile("method real area\nreal r = 2.5\nint n\nend method");
+
+            Method method = program.GetMethod("area");
+            Assert.IsEmpty(method.ParameterVariables);
+            Assert.AreEqual("r,n", string.Join(",", method.LocalVariables));
+        }
+
+        /// <summary>
+        /// A parameter or local variable can have the same name as a global variable without an error,
+        /// and outside the method the name still means the global variable.
+        /// </summary>
+        [TestMethod]
+        public void Method_LocalNames_DoNotClashWithGlobals()
+        {
+            Canvas canvas = TestHelper.Run("int size = 5\nmethod int m int size\nint extra = size\nend method\ncircle size");
+
+            Assert.AreEqual("5", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A variable declared inside a method cannot be used after "end method".
+        /// </summary>
+        [TestMethod]
+        public void Method_LocalVariable_NotVisibleOutside()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int m\nint inside = 1\nend method\ncircle inside"));
+
+            Assert.Contains("Line 4", e.Message);
+            Assert.Contains("\"inside\"", e.Message);
+        }
+
+        /// <summary>
+        /// Inside a method, global variables declared before it can be used.
+        /// </summary>
+        [TestMethod]
+        public void Method_CanUseGlobalVariables()
+        {
+            StoredProgram program = Compile("int total = 3\nmethod int m\ntotal = total + 1\nend method");
+
+            Assert.IsTrue(program.MethodExists("m"));
+        }
+
+        /// <summary>
+        /// Two methods with the same name, or a parameter used twice, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void Method_DuplicateNames_AreSyntaxErrors()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int m\nend method\nmethod int m\nend method"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int m int a, int a\nend method"));
+
+            Assert.Contains("Line 3: A method called \"m\" has already been declared", e1.Message);
+            Assert.Contains("Line 1: The parameter \"a\" is used twice", e2.Message);
+        }
+
+        /// <summary>
+        /// A method line written the wrong way is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void Method_BadHeader_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method testMethod\nend method"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method text m\nend method"));
+            ParserException e3 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int m int\nend method"));
+
+            Assert.Contains("Line 1: method must be written like: method int name int a, int b", e1.Message);
+            Assert.Contains("Line 1: The type must be int or real, not \"text\"", e2.Message);
+            Assert.Contains("Line 1: Each parameter must be written as a type and a name", e3.Message);
+        }
+
+        /// <summary>
+        /// A method with no end method, and an end method with no method, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void Method_BadlyMatched_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int m\ncircle 10"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10\nend method"));
+
+            Assert.Contains("Line 1: This method has no \"end method\"", e1.Message);
+            Assert.Contains("Line 2: \"end method\" has no matching method", e2.Message);
+        }
+
+        /// <summary>
+        /// A method cannot be declared inside an if, a loop or another method.
+        /// </summary>
+        [TestMethod]
+        public void Method_InsideAnotherBlock_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\nmethod int m\nend method\nend if"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("method int a\nmethod int b\nend method\nend method"));
+
+            Assert.Contains("Line 2: A method cannot be declared inside the if on line 1", e1.Message);
+            Assert.Contains("Line 2: A method cannot be declared inside the method on line 1", e2.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/IfTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for if, else and end if, including the syntax errors for badly matched blocks.
+    /// </summary>
+    [TestClass]
+    public sealed class IfTests
+    {
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// When the condition is true, the lines inside the if run.
+        /// </summary>
+        [TestMethod]
+        public void If_TrueCondition_RunsLinesInside()
+        {
+            Canvas canvas = TestHelper.Run("int x = 5\nif x < 10\ncircle 10\nend if\ncircle 30");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// When the condition is false, the lines inside the if are skipped.
+        /// </summary>
+        [TestMethod]
+        public void If_FalseCondition_SkipsLinesInside()
+        {
+            Canvas canvas = TestHelper.Run("int x = 50\nif x < 10\ncircle 10\nend if\ncircle 30");
+
+            Assert.AreEqual("30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// With an else, only the true part runs when the condition is true.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_TrueCondition_RunsOnlyTruePart()
+        {
+            Canvas canvas = TestHelper.Run("int x = 5\nif x == 5\ncircle 10\nelse\ncircle 20\nend if\ncircle 30");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// With an else, only the else part runs when the condition is false.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_FalseCondition_RunsOnlyElsePart()
+        {
+            Canvas canvas = TestHelper.Run("int x = 6\nif x == 5\ncircle 10\nelse\ncircle 20\nend if\ncircle 30");
+
+            Assert.AreEqual("20,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// Conditions can use &amp;&amp; and ||, and the if can be inside another if.
+        /// </summary>
+        [TestMethod]
+        public void NestedIfs_WithAndOr_RunTheRightLines()
+        {
+            Canvas canvas = TestHelper.Run(
+                "int a = 3\nint b = 7\n" +
+                "if a > 1 && b > 1\n" +
+                "  if a > 5 || b > 5\ncircle 10\nelse\ncircle 20\nend if\n" +
+                "  circle 30\n" +
+                "end if");
+
+            Assert.AreEqual("10,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// At compile time the if, else and end are linked: the if jumps to its else and the else to the end.
+        /// </summary>
+        [TestMethod]
+        public void IfElse_Compile_LinksTheBlock()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram("if 1 < 2\ncircle 10\nelse\ncircle 20\nend if");
+
+            var ifCommand = (If)program[0];
+            var elseCommand = (Else)program[2];
+            var end = (End)program[4];
+            Assert.AreEqual(2, ifCommand.EndPosition);
+            Assert.AreSame(elseCommand, ifCommand.ElseCommand);
+            Assert.AreEqual(4, elseCommand.EndPosition);
+            Assert.AreSame(elseCommand, end.CorrespondingCommand);
+            Assert.IsEmpty(program.OpenBlocks);
+        }
+
+        /// <summary>
+        /// A condition that does not give true or false is a run-time error.
+        /// </summary>
+        [TestMethod]
+        public void If_ConditionNotTrueOrFalse_IsRuntimeError()
+        {
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => TestHelper.Run("int x = 5\nif x + 1\ncircle 10\nend if"));
+
+            Assert.Contains("Runtime error on line 2", e.Message);
+            Assert.Contains("not true or false", e.Message);
+        }
+
+        /// <summary>
+        /// An if without a condition is a syntax error.
+        /// </summary>
+        [TestMethod]
+        public void If_WithoutCondition_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if\ncircle 10\nend if"));
+
+            Assert.Contains("Line 1: if needs a condition", e.Message);
+        }
+
+        /// <summary>
+        /// A mistake in the condition gives one error only, not an extra error at the end if.
+        /// </summary>
+        [TestMethod]
+        public void If_UndeclaredVariable_GivesOneError()
+        {
+            var program = new StoredProgram(new Canvas());
+            var parser = new Parser(new CommandFactory(), program);
+
+            Assert.ThrowsExactly<ParserException>(() => parser.ParseProgram("if size > 1\ncircle 10\nend if"));
+
+            Assert.HasCount(1, parser.Errors);
+            Assert.Contains("Line 1", parser.Errors[0]);
+            Assert.Contains("\"size\"", parser.Errors[0]);
+        }
+
+        /// <summary>
+        /// An if with no end if is a syntax error reported at the if's line.
+        /// </summary>
+        [TestMethod]
+        public void If_WithoutEndIf_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 5\nif 1 < 2\ncircle 10"));
+
+            Assert.Contains("Line 2: This if has no \"end if\"", e.Message);
+        }
+
+        /// <summary>
+        /// An end if with no if, and an else with no if, are syntax errors.
+        /// </summary>
+        [TestMethod]
+        public void EndIfOrElse_WithoutIf_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("circle 10\nend if"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("else\ncircle 10"));
+
+            Assert.Contains("Line 2: \"end if\" has no matching if", e1.Message);
+            Assert.Contains("Line 1: else has no matching if", e2.Message);
+        }
+
+        /// <summary>
+        /// An if can only have one else.
+        /// </summary>
+        [TestMethod]
+        public void If_WithTwoElses_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nelse\ncircle 20\nelse\ncircle 30\nend if"));
+
+            Assert.Contains("Line 5: The if on line 1 already has an else on line 3", e.Message);
+        }
+
+        /// <summary>
+        /// "end while" cannot close an if, and "end" needs if, while or for after it.
+        /// </summary>
+        [TestMethod]
+        public void End_WrongWord_IsSyntaxError()
+        {
+            ParserException e1 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nend while\nend if"));
+            ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nend\nend if"));
+
+            Assert.Contains("Line 3: \"end while\" does not match the if on line 1", e1.Message);
+            Assert.Contains("Line 3: end must be followed by if, while, for or method", e2.Message);
+        }
+
+        /// <summary>
+        /// else does not take parameters.
+        /// </summary>
+        [TestMethod]
+        public void Else_WithParameters_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nelse 5\ncircle 20\nend if"));
+
+            Assert.Contains("Line 3: else does not take parameters", e.Message);
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/CommandFactoryTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="CommandFactory"/>.
+    /// </summary>
+    [TestClass]
+    public sealed class CommandFactoryTests
+    {
+        /// <summary>
+        /// Asking for a command that is not part of BOOSE throws a FactoryException that names it.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_UnknownCommand_ThrowsFactoryException()
+        {
+            var factory = new CommandFactory();
+
+            FactoryException e = Assert.ThrowsExactly<FactoryException>(() => factory.MakeCommand("xmoveto"));
+
+            Assert.Contains("xmoveto", e.Message);
+        }
+
+        /// <summary>
+        /// The factory makes the Feature 3 commands (boolean, if, else, end, while, for) and Feature 4 (method) and sets their names.
+        /// </summary>
+        [TestMethod]
+        public void MakeCommand_IfsAndLoops_MakesTheRightCommands()
+        {
+            var factory = new CommandFactory();
+
+            Assert.IsInstanceOfType<Commands.Boolean>(factory.MakeCommand("boolean"));
+            Assert.IsInstanceOfType<If>(factory.MakeCommand("IF"));
+            Assert.IsInstanceOfType<Else>(factory.MakeCommand("else"));
+            Assert.IsInstanceOfType<End>(factory.MakeCommand("end"));
+            Assert.IsInstanceOfType<While>(factory.MakeCommand("while"));
+            Assert.IsInstanceOfType<For>(factory.MakeCommand("for"));
+            Assert.IsInstanceOfType<Method>(factory.MakeCommand("method"));
+            Assert.AreEqual("while", ((Command)factory.MakeCommand(" While ")).Name);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Method` extends `CompoundCommand`, as in Dr Mullier's class tree, and its `BlockType` is "method", so the `End` command from Feature 3 can close it; only the word list in `End` needed "method" added.
+- `Method.LinkBlock()` first checks that no block is open (methods must be at the top level), pushes itself onto the block stack, reads the line with a regular expression ("type name parameters"), checks the type is int or real, adds the method to the program's table with `AddMethod()` (which rejects duplicate names) and calls `BeginMethodScope()`. Each parameter ("int one") becomes a new `Int` or `Real` variable added while the scope is open, so it is local.
+- In `StoredProgram`, `AddVariable()` stores a variable under "methodName.name" while a method is being compiled and tells the method about it (`AddLocalVariable()`), and `FindVariable()` looks for the local name first and then the global one. `VariableDeclaredInScope()` only looks in the current scope; `Evaluation.DeclareVariable()` and `Array` now use it for their "already declared" check, so a local variable may have the same name as a global one.
+- `Method.Close()` (called by "end method") ends the scope, so later variables are global again. `Method.Execute()` jumps past "end method", so the method's lines are skipped when the program reaches them.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- The scope only works at compile time for now: `CurrentMethod` is the method being compiled. Part 2 has to make it follow the method being run, otherwise local variables will not be found when the method's lines execute.
+- Storing locals as "methodName.name" in the same dictionary as globals is simple, but it means every lookup inside a method may need two dictionary searches, and a recursive call would share one copy of each local variable (part 3 must save and restore them).
+- Methods have to be declared before they are used, and cannot be inside an if or a loop. Dr Mullier's example works this way, but the guide does not say whether a call before the declaration should be allowed.
+- The AI changed the text of an existing error message, which meant editing an old test. That is a small change, but it shows that tests which check exact message text break easily.
+
+**Commit:** Feature 4 part 1: method and end method declarations with parameters, local variables and unit tests
+
+---

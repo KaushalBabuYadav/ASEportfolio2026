@@ -3,7 +3,7 @@ using BOOSE.Exceptions;
 namespace BOOSE.Commands
 {
     /// <summary>
-    /// end if, end while or end for – closes the innermost open block. At compile time it
+    /// end if, end while, end for or end method – closes the innermost open block. At compile time it
     /// checks that the word after "end" matches that block and tells the block where it ends.
     /// At run time it lets the block decide what happens next (see
     /// <see cref="ConditionalCommand.EndReached"/>): an if carries on, a while goes back to
@@ -12,7 +12,7 @@ namespace BOOSE.Commands
     public sealed class End : CompoundCommand
     {
         /// <summary>The words that can follow "end".</summary>
-        private static readonly string[] BlockWords = { "if", "while", "for" };
+        private static readonly string[] BlockWords = { "if", "while", "for", "method" };
 
         /// <summary>
         /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
@@ -28,14 +28,14 @@ namespace BOOSE.Commands
         /// Checks the word after "end", finds the block it closes (the innermost open block),
         /// takes that block off the block stack and tells it where it ends.
         /// </summary>
-        /// <exception cref="CommandException">Thrown if "end" is not followed by if, while or for.</exception>
+        /// <exception cref="CommandException">Thrown if "end" is not followed by if, while, for or method.</exception>
         /// <exception cref="StoredProgramException">Thrown if there is no matching block.</exception>
         protected override void LinkBlock()
         {
             string word = BlockType;
             if (System.Array.IndexOf(BlockWords, word) < 0)
             {
-                throw new CommandException("end must be followed by if, while or for, e.g. end if");
+                throw new CommandException("end must be followed by if, while, for or method, e.g. end if");
             }
 
             ConditionalCommand? open = Program.PeekBlock();

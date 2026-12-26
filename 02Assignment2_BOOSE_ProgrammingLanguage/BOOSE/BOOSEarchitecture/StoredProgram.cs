@@ -18,6 +18,8 @@ namespace BOOSE.BOOSEarchitecture
         private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
         private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
         private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
+        private readonly Dictionary<string, Method> methods = new Dictionary<string, Method>();
+        private Method? compilingMethod;
 
         /// <summary>
         /// Creates an empty program that draws on the given canvas.
@@ -63,38 +65,135 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Adds (or replaces) a variable.
+        /// The method whose lines are being compiled or run, or null outside any method.
+        /// Variables declared while it is set are local to that method.
+        /// </summary>
+        public virtual Method? CurrentMethod => compilingMethod;
+
+        /// <summary>
+        /// Adds (or replaces) a variable. Inside a method the variable is local: it is stored
+        /// under "methodName.variableName", so it does not clash with a global variable or with
+        /// a variable of another method, and the method records it in its local variables.
         /// </summary>
         /// <param name="Variable">The variable to add.</param>
         public virtual void AddVariable(Evaluation Variable)
         {
-            variables[Variable.VarName] = Variable;
+            Method? method = CurrentMethod;
+            if (method == null)
+            {
+                variables[Variable.VarName] = Variable;
+                return;
+            }
+
+            variables[LocalKey(method, Variable.VarName)] = Variable;
+            method.AddLocalVariable(Variable);
         }
 
         /// <summary>
-        /// Returns true if a variable with this name has been declared.
+        /// Returns true if a variable with this name can be used here: a local variable of the
+        /// current method, or a global variable.
         /// </summary>
         /// <param name="varName">Name of the variable.</param>
         /// <returns>True if it exists.</returns>
         public virtual bool VariableExists(string varName)
         {
-            return variables.ContainsKey(varName.Trim());
+            return FindVariable(varName.Trim()) != null;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared in the current scope
+        /// only (inside the current method, or globally outside methods). Used to stop the
+        /// same name being declared twice, while still letting a method have a local variable
+        /// with the same name as a global one.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it is already declared in this scope.</returns>
+        public virtual bool VariableDeclaredInScope(string varName)
+        {
+            Method? method = CurrentMethod;
+            string name = varName.Trim();
+            return variables.ContainsKey(method == null ? name : LocalKey(method, name));
         }
 
         /// <summary>
         /// Returns the variable (the Int, Real or array command that declared it) with this name.
+        /// A local variable of the current method is found before a global one.
         /// </summary>
         /// <param name="varName">Name of the variable.</param>
         /// <returns>The variable.</returns>
         /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
         public virtual Evaluation GetVariable(string varName)
         {
-            if (!variables.TryGetValue(varName.Trim(), out Evaluation? variable))
+            return FindVariable(varName.Trim()) ?? throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+        }
+
+        private Evaluation? FindVariable(string name)
+        {
+            Method? method = CurrentMethod;
+            if (method != null && variables.TryGetValue(LocalKey(method, name), out Evaluation? local))
             {
-                throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+                return local;
             }
 
-            return variable;
+            return variables.TryGetValue(name, out Evaluation? global) ? global : null;
+        }
+
+        private static string LocalKey(Method method, string name) => method.MethodName + "." + name;
+
+        /// <summary>
+        /// Adds a method to the program's table of methods so a call can find it.
+        /// </summary>
+        /// <param name="M">The method.</param>
+        /// <exception cref="StoredProgramException">Thrown if a method with this name already exists.</exception>
+        public virtual void AddMethod(Method M)
+        {
+            if (methods.ContainsKey(M.MethodName))
+            {
+                throw new StoredProgramException($"A method called \"{M.MethodName}\" has already been declared");
+            }
+
+            methods[M.MethodName] = M;
+        }
+
+        /// <summary>
+        /// Returns true if a method with this name has been declared.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool MethodExists(string methodName)
+        {
+            return methods.ContainsKey(methodName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the method with this name.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>The method.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no such method.</exception>
+        public virtual Method GetMethod(string methodName)
+        {
+            return methods.TryGetValue(methodName.Trim(), out Method? method)
+                ? method
+                : throw new StoredProgramException($"There is no method called \"{methodName.Trim()}\"");
+        }
+
+        /// <summary>
+        /// Called at compile time when a method starts: until <see cref="EndMethodScope"/> is
+        /// called, new variables are local to this method.
+        /// </summary>
+        /// <param name="method">The method being compiled.</param>
+        public virtual void BeginMethodScope(Method method)
+        {
+            compilingMethod = method;
+        }
+
+        /// <summary>
+        /// Called at compile time by "end method": variables are global again.
+        /// </summary>
+        public virtual void EndMethodScope()
+        {
+            compilingMethod = null;
         }
 
         /// <summary>
@@ -271,7 +370,7 @@ namespace BOOSE.BOOSEarchitecture
         }
 
         /// <summary>
-        /// Removes all commands, variables and open blocks and resets the program counter.
+        /// Removes all commands, variables, methods and open blocks and resets the program counter.
         /// </summary>
         public virtual void Clear()
         {
@@ -279,6 +378,8 @@ namespace BOOSE.BOOSEarchitecture
             variables.Clear();
             parsedExpressions.Clear();
             blocks.Clear();
+            methods.Clear();
+            compilingMethod = null;
             PC = 0;
         }
 

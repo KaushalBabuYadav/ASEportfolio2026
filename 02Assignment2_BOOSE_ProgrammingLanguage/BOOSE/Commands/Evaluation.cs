@@ -66,7 +66,7 @@ namespace BOOSE.Commands
                 throw new CommandException($"There is nothing after \"=\" in the declaration of \"{name}\"");
             }
 
-            if (Program.VariableExists(name))
+            if (Program.VariableDeclaredInScope(name))
             {
                 throw new VarException($"Variable \"{name}\" has already been declared");
             }
