@@ -9,3 +9,4 @@ https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they 
 | `1BasicDrawing` | Feature 1 – basic drawing commands |
 | `2Variables` | Feature 2 – int, real and array variables |
 | `3IfsAndLoops` | Feature 3 – if/else, while and for loops |
+| `4Methods` | Feature 4 – methods (method, call, parameters and return value) |

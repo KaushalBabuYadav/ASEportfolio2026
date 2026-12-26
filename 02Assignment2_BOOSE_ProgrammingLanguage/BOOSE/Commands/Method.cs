@@ -7,7 +7,8 @@ namespace BOOSE.Commands
     /// <summary>
     /// method type name type param, type param … end method – declares a method, e.g.
     /// method int testMethod int one, int two. The type (int or real) is the type of the value
-    /// the method gives back, and the parameters are optional.
+    /// the method gives back, and the parameters are optional. The value is given back in a
+    /// global variable with the method's name (see <see cref="ReturnVariable"/>).
     /// <para>
     /// At compile time the method is added to the program's table of methods, and every variable
     /// declared between "method" and "end method" (including the parameters) is local to the
@@ -44,6 +45,13 @@ namespace BOOSE.Commands
         /// <summary>The type of the value the method gives back: "int" or "real".</summary>
         public string Type { get; private set; } = string.Empty;
 
+        /// <summary>
+        /// The global variable with the same name as the method, which holds the value the
+        /// method gives back (e.g. testMethod = one * two inside the method, then write testMethod
+        /// after the call). It is an <see cref="Int"/> or a <see cref="Real"/> to match <see cref="Type"/>.
+        /// </summary>
+        public Evaluation? ReturnVariable { get; private set; }
+
         /// <summary>The parameters in order (each an <see cref="Int"/> or <see cref="Real"/>).</summary>
         public IReadOnlyList<Evaluation> ParameterVariables => parameterVariables;
 
@@ -65,12 +73,12 @@ namespace BOOSE.Commands
 
         /// <summary>
         /// Checks that the method is not inside another block, puts it on the block stack,
-        /// reads the line ("int testMethod int one, int two"), adds the method to the program
-        /// and declares its parameters as local variables.
+        /// reads the line ("int testMethod int one, int two"), adds the method to the program,
+        /// declares the global variable for its result and declares its parameters as local variables.
         /// </summary>
-        /// <exception cref="StoredProgramException">Thrown if the method is inside an if, loop or another method, or the name is already used.</exception>
+        /// <exception cref="StoredProgramException">Thrown if the method is inside an if, loop or another method, or the name is already used by a method.</exception>
         /// <exception cref="CommandException">Thrown if the line is not in the right form.</exception>
-        /// <exception cref="VarException">Thrown if a parameter name is not allowed or is used twice.</exception>
+        /// <exception cref="VarException">Thrown if the method's name is already a variable, or a parameter name is not allowed or is used twice.</exception>
         protected override void LinkBlock()
         {
             ConditionalCommand? open = Program.PeekBlock();
@@ -91,6 +99,7 @@ namespace BOOSE.Commands
             MethodName = match.Groups["name"].Value;
             CheckVariableName(MethodName);
             Program.AddMethod(this);
+            DeclareReturnVariable();
 
             Program.BeginMethodScope(this);
             if (match.Groups["params"].Success)
@@ -152,6 +161,26 @@ namespace BOOSE.Commands
             }
 
             return lower;
+        }
+
+        /// <summary>
+        /// Declares the global variable that holds the method's result. It is declared before
+        /// the method's scope starts, so it is global and can be used after the call.
+        /// </summary>
+        /// <exception cref="VarException">Thrown if a variable with the method's name already exists.</exception>
+        private void DeclareReturnVariable()
+        {
+            if (Program.VariableDeclaredInScope(MethodName))
+            {
+                throw new VarException($"\"{MethodName}\" is already a variable, so it cannot also be a method name");
+            }
+
+            Evaluation result = Type == "int" ? new Int() : new Real();
+            result.VarName = MethodName;
+            result.LineNumber = LineNumber;
+            result.Set(Program, MethodName);
+            Program.AddVariable(result);
+            ReturnVariable = result;
         }
 
         /// <summary>

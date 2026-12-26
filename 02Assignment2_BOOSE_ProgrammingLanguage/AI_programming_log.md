@@ -16350,3 +16350,563 @@ namespace BOOSE.Tests
 **Commit:** Feature 4 part 2: call a method with values for its parameters and return to the caller, with unit tests
 
 ---
+
+### Entry 72 – 2026-12-26 14:28 – Branch: `feature4-boose-methods` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f4_part2.zip (7 files), dotnet build succeeded, dotnet test "total: 146, failed: 0, succeeded: 146"]
+
+**AI response (full):**
+````
+146 tests passed with no warnings. Next, add the log entries and commit. Run these **one at a time**:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **70**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_70_71.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **72**.
+```
+git add --dry-run . | wc -l
+```
+That should say **8**.
+
+If you got **72** and **8**, commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 4 part 2: call a method with values for its parameters and return to the caller, with unit tests"
+```
+```
+git push
+```
+
+📸 Send me a screenshot of the terminal.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 73 – 2026-12-26 14:29 – Branch: `feature4-boose-methods`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: grep 70, cat log_entries_70_71.md, grep 72, git add --dry-run 8, git commit "[feature4-boose-methods c60c321] Feature 4 part 2…" (8 files changed, 1815 insertions, 4 deletions), git push "d351102..c60c321"]
+
+**AI actions:** The AI fetched my repo (read-only) and checked commit c60c321: its parent is d351102, all 12 Feature 4 files so far are identical to its copies, and the log has 72 headings and is byte-for-byte the previous log plus log_entries_70_71.md. It looked at Dr Mullier's 1unrestrictedMethods.png and noticed that his rectangle is drawn much bigger than 55 × 55. It wrote the result variable in `Method`, copied his two 4Methods programs byte for byte (including the byte order mark at the start of each file), wrote `MethodReturnTests` with the example programs copied exactly into the test, unzipped the zip on top of my pushed branch and ran all the tests there (153 passed, no warnings).
+
+**AI response (full):**
+````
+**Part 2 is on GitHub.** I checked it read-only:
+- Commit `c60c321` comes straight after part 1.
+- All 12 Feature 4 files so far are identical to mine.
+- The log has **72** headings, and it matches exactly.
+
+## Part 3: the method's result + Duncan's example (`f4_part3.zip`, 5 files)
+
+**What it adds:**
+- **A method gives back a value through a variable with its own name**, as in Duncan's example:
+  ```
+  method int testMethod int one, int two
+    testMethod = one * two
+  end method
+  call testMethod 10 15
+  write testMethod
+  ```
+  Declaring the method also declares a **global** `int` (or `real`) variable called `testMethod`, starting at 0. Inside the method, `testMethod = …` sets it, and after the call the rest of the program can use it (`write testMethod`, `circle testMethod + 1`). Each call replaces the previous value.
+- **The type matters:** an `int` method cuts off decimals (7 / 2.0 → 3), and a `real` method keeps them (3.5).
+- **Error:** a method can't have the same name as a variable that already exists.
+- **Duncan's 2 method programs**, unchanged, are in `ExamplePrograms/4Methods`, with a new README row.
+
+**Tests:** 7 new in `MethodReturnTests` (5 for results, and Duncan's 2 examples), **153 in total**. I unzipped it on top of your pushed branch: no warnings, and all 153 pass.
+
+**One thing to know about Duncan's screenshot:** his program ends with `rect global, global`, and `global` is 55, so the rectangle should be 55 × 55. In his screenshot it's much bigger: it goes to about (455, 455), as if his program used the pen position plus 255. The brief says "rect w,h: a rectangle of width and height with the pen's position being the top left", so ours draws a **55 × 55 square**. Everything else (150, and the circle of radius 150) matches. If Duncan asks in the demo, that's the reason.
+
+**The log file** `log_entries_72_73.md` covers your last screenshot and this part.
+
+## On your Mac
+
+**1. Download both files, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f4_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 153, failed: 0, succeeded: 153**. **If you don't, stop here** and send me a screenshot.
+
+**2. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **72**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_72_73.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **74**.
+```
+git add --dry-run . | wc -l
+```
+That should say **6**: the 5 files from the zip plus the log.
+
+**3. If you got 153, 72, 74 and 6, commit and push:**
+```
+git add .
+```
+```
+git commit -m "Feature 4 part 3: method results through the method name variable, with unit tests and the 4Methods example programs"
+```
+```
+git push
+```
+
+**4. Then test the app:**
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEApp
+```
+1. Click **Load...** and go to **02Assignment2_BOOSE_ProgrammingLanguage** → **ExamplePrograms** → **4Methods**.
+2. Click **`1unrestrictedMethods.boose`** once, then click **Open**.
+3. Click **Run**.
+
+You should see **150** written at (200, 200), a **big circle** around that point, and a **small square** starting there. 📸 Send me a screenshot of the terminal and one of the app. **Then close the BOOSE window.**
+
+[Attached: f4_part3.zip containing the files below]
+
+--- BOOSE/Commands/Method.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// method type name type param, type param … end method – declares a method, e.g.
+    /// method int testMethod int one, int two. The type (int or real) is the type of the value
+    /// the method gives back, and the parameters are optional. The value is given back in a
+    /// global variable with the method's name (see <see cref="ReturnVariable"/>).
+    /// <para>
+    /// At compile time the method is added to the program's table of methods, and every variable
+    /// declared between "method" and "end method" (including the parameters) is local to the
+    /// method. When the program runs and reaches the method, its lines are skipped: they only
+    /// run when the method is called with <see cref="Call"/>, and at "end method" the program
+    /// goes back to the line after the call.
+    /// </para>
+    /// </summary>
+    public class Method : CompoundCommand
+    {
+        /// <summary>
+        /// Matches "type name" followed by an optional parameter list.
+        /// </summary>
+        private static readonly Regex HeaderPattern = new Regex(
+            @"^(?<type>[A-Za-z]+)\s+(?<name>[A-Za-z_]\w*)(?:\s+(?<params>.+))?$",
+            RegexOptions.Compiled);
+
+        private readonly List<Evaluation> parameterVariables = new List<Evaluation>();
+        private readonly List<Evaluation> localVariables = new List<Evaluation>();
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Method()
+        {
+        }
+
+        /// <summary>A method is closed by "end method".</summary>
+        public override string BlockType => "method";
+
+        /// <summary>The method's name, e.g. "testMethod".</summary>
+        public string MethodName { get; private set; } = string.Empty;
+
+        /// <summary>The type of the value the method gives back: "int" or "real".</summary>
+        public string Type { get; private set; } = string.Empty;
+
+        /// <summary>
+        /// The global variable with the same name as the method, which holds the value the
+        /// method gives back (e.g. testMethod = one * two inside the method, then write testMethod
+        /// after the call). It is an <see cref="Int"/> or a <see cref="Real"/> to match <see cref="Type"/>.
+        /// </summary>
+        public Evaluation? ReturnVariable { get; private set; }
+
+        /// <summary>The parameters in order (each an <see cref="Int"/> or <see cref="Real"/>).</summary>
+        public IReadOnlyList<Evaluation> ParameterVariables => parameterVariables;
+
+        /// <summary>
+        /// The names of the method's local variables (its parameters and every variable declared
+        /// inside it).
+        /// </summary>
+        public string[] LocalVariables => localVariables.Select(v => v.VarName).ToArray();
+
+        /// <summary>
+        /// Records a variable declared inside this method. Called by the program when a
+        /// variable is added while this method is being compiled.
+        /// </summary>
+        /// <param name="variable">The local variable.</param>
+        public void AddLocalVariable(Evaluation variable)
+        {
+            localVariables.Add(variable);
+        }
+
+        /// <summary>
+        /// Checks that the method is not inside another block, puts it on the block stack,
+        /// reads the line ("int testMethod int one, int two"), adds the method to the program,
+        /// declares the global variable for its result and declares its parameters as local variables.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if the method is inside an if, loop or another method, or the name is already used by a method.</exception>
+        /// <exception cref="CommandException">Thrown if the line is not in the right form.</exception>
+        /// <exception cref="VarException">Thrown if the method's name is already a variable, or a parameter name is not allowed or is used twice.</exception>
+        protected override void LinkBlock()
+        {
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open != null)
+            {
+                throw new StoredProgramException($"A method cannot be declared inside the {open.BlockType} on line {open.OpeningLine}");
+            }
+
+            Program.Push(this);
+
+            Match match = HeaderPattern.Match(parameterList);
+            if (!match.Success)
+            {
+                throw new CommandException("method must be written like: method int name int a, int b");
+            }
+
+            Type = ReadType(match.Groups["type"].Value);
+            MethodName = match.Groups["name"].Value;
+            CheckVariableName(MethodName);
+            Program.AddMethod(this);
+            DeclareReturnVariable();
+
+            Program.BeginMethodScope(this);
+            if (match.Groups["params"].Success)
+            {
+                DeclareParameters(match.Groups["params"].Value);
+            }
+        }
+
+        /// <summary>
+        /// Nothing more to check: the whole line was checked in <see cref="LinkBlock"/>.
+        /// </summary>
+        /// <param name="parameter">Not used.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+        }
+
+        /// <summary>
+        /// At compile time, "end method" closes the method: after it, new variables are global again.
+        /// </summary>
+        /// <param name="closer">The "end method" command.</param>
+        public override void Close(ConditionalCommand closer)
+        {
+            base.Close(closer);
+            Program.EndMethodScope();
+        }
+
+        /// <summary>
+        /// Reached when the program runs into the method's declaration: skips the method's
+        /// lines, because they only run when the method is called.
+        /// </summary>
+        public override void Execute()
+        {
+            JumpPastEnd();
+        }
+
+        /// <summary>
+        /// Reached at run time when the method's "end method" is reached: removes the call's
+        /// frame and goes back to the line after the call.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if no method call is running.</exception>
+        public override void EndReached()
+        {
+            CallFrame frame = Program.PopCall();
+            Program.PC = frame.ReturnPC;
+        }
+
+        /// <summary>
+        /// Checks that a type is int or real.
+        /// </summary>
+        /// <param name="type">The type as written.</param>
+        /// <returns>The type in lower case.</returns>
+        /// <exception cref="CommandException">Thrown if the type is not int or real.</exception>
+        private static string ReadType(string type)
+        {
+            string lower = type.ToLowerInvariant();
+            if (lower != "int" && lower != "real")
+            {
+                throw new CommandException($"The type must be int or real, not \"{type}\"");
+            }
+
+            return lower;
+        }
+
+        /// <summary>
+        /// Declares the global variable that holds the method's result. It is declared before
+        /// the method's scope starts, so it is global and can be used after the call.
+        /// </summary>
+        /// <exception cref="VarException">Thrown if a variable with the method's name already exists.</exception>
+        private void DeclareReturnVariable()
+        {
+            if (Program.VariableDeclaredInScope(MethodName))
+            {
+                throw new VarException($"\"{MethodName}\" is already a variable, so it cannot also be a method name");
+            }
+
+            Evaluation result = Type == "int" ? new Int() : new Real();
+            result.VarName = MethodName;
+            result.LineNumber = LineNumber;
+            result.Set(Program, MethodName);
+            Program.AddVariable(result);
+            ReturnVariable = result;
+        }
+
+        /// <summary>
+        /// Declares each parameter ("int one, int two") as a local variable of this method.
+        /// </summary>
+        /// <param name="text">The parameter list.</param>
+        /// <exception cref="CommandException">Thrown if a parameter is not written as "type name".</exception>
+        /// <exception cref="VarException">Thrown if a name is not allowed or is used twice.</exception>
+        private void DeclareParameters(string text)
+        {
+            foreach (string item in text.Split(','))
+            {
+                string[] parts = item.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length != 2)
+                {
+                    throw new CommandException($"Each parameter must be written as a type and a name, e.g. int one, not \"{item.Trim()}\"");
+                }
+
+                string type = ReadType(parts[0]);
+                string name = parts[1];
+                CheckVariableName(name);
+                if (Program.VariableDeclaredInScope(name))
+                {
+                    throw new VarException($"The parameter \"{name}\" is used twice");
+                }
+
+                Evaluation parameter = type == "int" ? new Int() : new Real();
+                parameter.VarName = name;
+                parameter.LineNumber = LineNumber;
+                parameter.Set(Program, name);
+                Program.AddVariable(parameter);
+                parameterVariables.Add(parameter);
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/MethodReturnTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Commands;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for the value a method gives back (the global variable with the method's name),
+    /// and Dr Mullier's 4Methods example programs (copied exactly, including the byte order mark).
+    /// </summary>
+    [TestClass]
+    public sealed class MethodReturnTests
+    {
+        /// <summary>The example program 4Methods/1restrictedMethods.boose (only a comment).</summary>
+        private const string RestrictedMethods =
+            "\uFEFF*restricted version does not have methods.";
+
+        /// <summary>The example program 4Methods/1unrestrictedMethods.boose.</summary>
+        private const string UnrestrictedMethods =
+            "\uFEFFmethod int testMethod int one, int two\r\n" +
+            "  testMethod = one * two\r\n" +
+            "end method\r\n" +
+            "int global = 55\r\n" +
+            "call testMethod 10 15\r\n" +
+            "moveto 200,200\r\n" +
+            "write testMethod\r\n" +
+            "circle testMethod\r\n" +
+            "rect global, global";
+
+        /// <summary>
+        /// Returns the text of every TextShape drawn, separated by "|".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The texts.</returns>
+        private static string Texts(Canvas canvas)
+        {
+            return string.Join("|", canvas.Shapes.OfType<TextShape>().Select(t => t.Text));
+        }
+
+        /// <summary>
+        /// Declaring a method also declares a global variable with the method's name and type, starting at 0.
+        /// </summary>
+        [TestMethod]
+        public void Method_DeclaresGlobalResultVariable()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram("method int count\nend method\nmethod real area\nend method");
+
+            Assert.IsInstanceOfType<Int>(program.GetVariable("count"));
+            Assert.IsInstanceOfType<Real>(program.GetVariable("area"));
+            Assert.AreSame(program.GetVariable("count"), program.GetMethod("count").ReturnVariable);
+            Assert.AreEqual("0", program.GetVarValue("count"));
+        }
+
+        /// <summary>
+        /// The method sets its result by assigning to its own name, and the caller can use it in expressions.
+        /// </summary>
+        [TestMethod]
+        public void Method_Result_CanBeUsedAfterTheCall()
+        {
+            Canvas canvas = TestHelper.Run("method int square int n\nsquare = n * n\nend method\ncall square 4\ncircle square + 1\nwrite square");
+
+            Assert.AreEqual(17, ((CircleShape)canvas.Shapes[0]).Radius);
+            Assert.AreEqual("16", Texts(canvas));
+        }
+
+        /// <summary>
+        /// A real method keeps decimals in its result; an int method cuts them off.
+        /// </summary>
+        [TestMethod]
+        public void Method_ResultType_ConvertsValue()
+        {
+            Canvas canvas = TestHelper.Run(
+                "method real halfR int n\nhalfR = n / 2.0\nend method\n" +
+                "method int halfI int n\nhalfI = n / 2.0\nend method\n" +
+                "call halfR 7\ncall halfI 7\nwrite halfR\nwrite halfI");
+
+            Assert.AreEqual("3.5|3", Texts(canvas));
+        }
+
+        /// <summary>
+        /// Each call replaces the previous result.
+        /// </summary>
+        [TestMethod]
+        public void Method_EachCall_ReplacesResult()
+        {
+            Canvas canvas = TestHelper.Run("method int double int n\ndouble = n * 2\nend method\ncall double 3\nwrite double\ncall double 10\nwrite double");
+
+            Assert.AreEqual("6|20", Texts(canvas));
+        }
+
+        /// <summary>
+        /// A method cannot have the same name as a variable that already exists.
+        /// </summary>
+        [TestMethod]
+        public void Method_NameUsedByVariable_IsSyntaxError()
+        {
+            ParserException e = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("int area = 1\nmethod int area\nend method"));
+
+            Assert.Contains("Line 2: \"area\" is already a variable, so it cannot also be a method name", e.Message);
+        }
+
+        /// <summary>
+        /// 1restrictedMethods is only a comment, so it runs and draws nothing.
+        /// </summary>
+        [TestMethod]
+        public void RestrictedMethods_RunsAndDrawsNothing()
+        {
+            Canvas canvas = TestHelper.Run(RestrictedMethods);
+
+            Assert.IsEmpty(canvas.Shapes);
+        }
+
+        /// <summary>
+        /// 1unrestrictedMethods: testMethod 10 15 gives 150, so it writes "150" and draws a circle of
+        /// radius 150 at (200,200), then a 55 by 55 square using the global variable.
+        /// </summary>
+        [TestMethod]
+        public void UnrestrictedMethods_WritesAndDrawsTheResult()
+        {
+            Canvas canvas = TestHelper.Run(UnrestrictedMethods);
+
+            Assert.HasCount(3, canvas.Shapes);
+            Assert.AreEqual("150", ((TextShape)canvas.Shapes[0]).Text);
+            Assert.AreEqual(200, ((TextShape)canvas.Shapes[0]).X);
+            Assert.AreEqual(new CircleShape(200, 200, 150, false, Colour.Black), canvas.Shapes[1]);
+            Assert.AreEqual(new RectShape(200, 200, 55, 55, false, Colour.Black), canvas.Shapes[2]);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+| `2Variables` | Feature 2 – int, real and array variables |
+| `3IfsAndLoops` | Feature 3 – if/else, while and for loops |
+| `4Methods` | Feature 4 – methods (method, call, parameters and return value) |
+```
+
+--- ExamplePrograms/4Methods/1restrictedMethods.boose ---
+```text
+*restricted version does not have methods.
+```
+
+--- ExamplePrograms/4Methods/1unrestrictedMethods.boose ---
+```text
+method int testMethod int one, int two
+  testMethod = one * two
+end method
+int global = 55
+call testMethod 10 15
+moveto 200,200
+write testMethod
+circle testMethod
+rect global, global
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Method.DeclareReturnVariable()` makes an `Int` or `Real` (matching the method's type) with the method's name and adds it to the program. It is called in `LinkBlock()` before `BeginMethodScope()`, so the variable is global, not local: inside the method `testMethod = one * two` finds it (there is no local variable with that name), and after the call `write testMethod` finds it too.
+- Because the result is an ordinary `Int` or `Real`, the existing `Assignment` and `SetValue()` code does the conversion: an int method cuts off decimals and a real method keeps them. No new command was needed for "return".
+- If a variable with the method's name already exists in that scope, `VarException` is thrown, so the method and an existing variable cannot get mixed up.
+- `UnrestrictedMethods_WritesAndDrawsTheResult` runs Dr Mullier's program exactly as written (with its byte order mark and Windows line endings) and checks the three shapes: the text "150" at (200,200), a circle of radius 150 and a 55 × 55 rectangle.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Using a global variable for the result follows Dr Mullier's example, but it means a method's result can be changed by any other code, and if a method calls itself the inner call's result overwrites the outer one. There is no real "return" that stops the method early.
+- The AI kept the 55 × 55 rectangle from the written brief instead of copying Dr Mullier's screenshot, where the rectangle is much bigger. I think this is right, but the example and the brief disagree, and the test only checks the brief's version.
+- The test checks the default pen colour as black; Dr Mullier's screenshot is red (as already noted in Entry 39), so the drawing does not look exactly the same as his.
+- Declaring the result variable makes the method's name a global variable name, so a later `int testMethod` is a syntax error ("already been declared"). That is sensible, but the error message does not say that the name belongs to a method.
+
+**Commit:** Feature 4 part 3: method results through the method name variable, with unit tests and the 4Methods example programs
+
+---
