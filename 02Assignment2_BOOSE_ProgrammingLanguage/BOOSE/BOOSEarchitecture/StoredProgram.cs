@@ -72,6 +72,12 @@ namespace BOOSE.BOOSEarchitecture
         public virtual Method? CurrentMethod => callFrames.Count > 0 ? callFrames.Peek().Method : compilingMethod;
 
         /// <summary>
+        /// The most method calls that can be running at once (calls inside calls). A method
+        /// that calls itself forever is stopped with a run-time error when it reaches this. 1000 by default.
+        /// </summary>
+        public int MaxCallDepth { get; set; } = 1000;
+
+        /// <summary>
         /// The number of method calls that have not returned yet (0 outside any method).
         /// </summary>
         public int CallDepth => callFrames.Count;

@@ -79,13 +79,22 @@ namespace BOOSE.Commands
         }
 
         /// <summary>
-        /// Works out the values (using the caller's variables), remembers where to come back to,
-        /// gives each parameter its value and jumps to the first line inside the method.
+        /// Works out the values (using the caller's variables), saves the current values of the
+        /// method's local variables and remembers where to come back to, gives each parameter
+        /// its value and jumps to the first line inside the method. Saving the values means a
+        /// method can call itself (recursion) without losing the outer call's values.
         /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if there are already <see cref="StoredProgram.MaxCallDepth"/> calls that have not returned.</exception>
         public override void Execute()
         {
+            if (Program.CallDepth >= Program.MaxCallDepth)
+            {
+                throw new StoredProgramException($"There are more than {Program.MaxCallDepth} calls inside calls, so \"{Target!.MethodName}\" may be calling itself forever");
+            }
+
             BooseValue[] values = argumentExpressions.Select(a => Program.Evaluate(a)).ToArray();
-            Program.PushCall(new CallFrame(Target!, Program.PC));
+            var saved = Target!.LocalVariableObjects.ToDictionary(v => v, v => v.Value);
+            Program.PushCall(new CallFrame(Target!, Program.PC, saved));
             for (int i = 0; i < values.Length; i++)
             {
                 Target!.ParameterVariables[i].SetValue(values[i]);

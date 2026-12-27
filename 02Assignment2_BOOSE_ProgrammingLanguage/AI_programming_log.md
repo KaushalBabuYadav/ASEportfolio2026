@@ -16910,3 +16910,1282 @@ rect global, global
 **Commit:** Feature 4 part 3: method results through the method name variable, with unit tests and the 4Methods example programs
 
 ---
+
+### Entry 74 – 2026-12-26 14:35 – Branch: `feature4-boose-methods`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: 1unrestrictedMethods.boose loaded and run – "150" written at (200,200), a black circle of radius 150 around it and a small square starting there; message "Program ran successfully: 9 commands, 3 shapes drawn." The VS Code status bar showed the branch with no unsaved changes; I did not send the terminal screenshot]
+
+**AI actions:** Because the terminal screenshot was missing, the AI fetched my repo (read-only) to check part 3 instead: commit 64acf1f (parent c60c321), all 16 Feature 4 files identical to its copies, and the log with 74 headings, byte-for-byte the previous log plus log_entries_72_73.md. It wrote part 4: `CallFrame` now holds the values of the method's local variables before the call, `Call.Execute()` saves them and checks a call limit, and `Method.EndReached()` restores them. It added my own extra example, extraRecursion.boose (clearly marked as not Dr Mullier's), and `RecursionTests`. It unzipped the zip on top of my pushed branch and ran all the tests there (161 passed, no warnings), and the app code still compiled.
+
+**AI response (full):**
+````
+**The app test passed:** **150** written at (200, 200), the big circle of radius 150, and the 55 × 55 square, which is the brief's version of `rect global, global`. "9 commands, 3 shapes" is right too.
+
+**Part 3 is on GitHub as well.** I checked it read-only:
+- Commit `64acf1f` comes straight after part 2.
+- All 16 Feature 4 files so far are identical to mine.
+- The log has **74** headings, and it matches exactly.
+
+## Part 4: methods that call themselves (`f4_part4.zip`, 7 files)
+
+**The problem it fixes:** each method has one copy of each parameter and local variable. If a method calls itself, the inner call overwrote the outer call's values, so recursion gave wrong answers.
+
+**What it adds:**
+- **Each call saves the method's local variables** (its parameters and anything declared inside it) in its call frame before giving the parameters new values. At `end method` they're put back, so after an inner call returns the outer call has its own values again.
+- **The result is not put back:** the global result variable (e.g. `fact`) passes the inner call's answer up to the outer call. That's how factorial works:
+  ```
+  method int fact int n
+    if n <= 1
+      fact = 1
+    else
+      call fact n - 1
+      fact = n * fact
+    end if
+  end method
+  call fact 5
+  write fact
+  ```
+  This writes **120**.
+- **Call limit:** at most **1000** calls inside calls. A method that calls itself forever is stopped with a clear runtime error ("… may be calling itself forever") instead of running until the step limit.
+- **An extra example of my own**, `ExamplePrograms/4Methods/extraRecursion.boose`, clearly marked as *not* one of Duncan's. It draws 10 blue rings with a method that calls itself and writes **6! = 720** in red. It's useful for your demo video.
+
+**Tests:** 8 new in `RecursionTests`, **161 in total**. I unzipped it on top of your pushed branch: no warnings, and all 161 pass.
+
+**The log file** `log_entries_74.md` covers your last screenshot and this part.
+
+## On your Mac
+
+**1. Download both files, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f4_part4.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 161, failed: 0, succeeded: 161**. **If you don't, stop here** and send me a screenshot.
+
+**2. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **74**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_74.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **75**.
+```
+git add --dry-run . | wc -l
+```
+That should say **8**: the 7 files from the zip plus the log.
+
+**3. If you got 161, 74, 75 and 8, commit and push:**
+```
+git add .
+```
+```
+git commit -m "Feature 4 part 4: recursion (save and restore local variables on each call) and a call limit, with unit tests and an extra example"
+```
+```
+git push
+```
+
+**4. Then test the app:**
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEApp
+```
+Click **Load...** → **4Methods** → **`extraRecursion.boose`** → **Open** → **Run**. You should see **10 blue rings** in the middle and **6! = 720** in red at the top left.
+
+📸 Send me a screenshot of the terminal and one of the app. **Then close the BOOSE window.**
+
+[Attached: f4_part4.zip containing the files below]
+
+--- BOOSE/BOOSEarchitecture/CallFrame.cs ---
+```csharp
+using BOOSE.Commands;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// One method call that has not returned yet: the method that is running, the program
+    /// counter to go back to when it reaches "end method", and the values its local variables
+    /// had before the call. Those values are put back when the call returns, so if a method
+    /// calls itself, the outer call's parameters and local variables are not lost.
+    /// </summary>
+    /// <param name="Method">The method that was called.</param>
+    /// <param name="ReturnPC">The index of the command to run after the method finishes (the line after the call).</param>
+    /// <param name="SavedValues">Each local variable of the method and the value it had before the call.</param>
+    public sealed record CallFrame(Method Method, int ReturnPC, IReadOnlyDictionary<Evaluation, object> SavedValues)
+    {
+        /// <summary>
+        /// Creates a frame with no saved values.
+        /// </summary>
+        /// <param name="method">The method that was called.</param>
+        /// <param name="returnPC">The index of the command to run after the method finishes.</param>
+        public CallFrame(Method method, int returnPC)
+            : this(method, returnPC, new Dictionary<Evaluation, object>())
+        {
+        }
+
+        /// <summary>
+        /// Puts every saved local variable back to the value it had before the call.
+        /// </summary>
+        public void RestoreValues()
+        {
+            foreach (KeyValuePair<Evaluation, object> saved in SavedValues)
+            {
+                saved.Key.Value = saved.Value;
+            }
+        }
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/StoredProgram.cs ---
+```csharp
+using System.Collections;
+using System.Globalization;
+using BOOSE.Commands;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+using BOOSE.Interfaces;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// A compiled BOOSE program: the list of <see cref="Command"/> objects made by the
+    /// <see cref="Parser"/>, a program counter (PC) pointing at the next command, the
+    /// program's variables, and the canvas it draws on. <see cref="Run"/> executes the commands.
+    /// </summary>
+    public class StoredProgram : IStoredProgram, IEnumerable<Command>
+    {
+        private readonly List<Command> commands = new List<Command>();
+        private readonly Dictionary<string, Evaluation> variables = new Dictionary<string, Evaluation>();
+        private readonly Dictionary<string, ExpressionNode> parsedExpressions = new Dictionary<string, ExpressionNode>();
+        private readonly Stack<ConditionalCommand> blocks = new Stack<ConditionalCommand>();
+        private readonly Dictionary<string, Method> methods = new Dictionary<string, Method>();
+        private Method? compilingMethod;
+        private readonly Stack<CallFrame> callFrames = new Stack<CallFrame>();
+
+        /// <summary>
+        /// Creates an empty program that draws on the given canvas.
+        /// </summary>
+        /// <param name="canvas">The canvas the program's drawing commands use.</param>
+        /// <exception cref="ArgumentNullException">Thrown if canvas is null.</exception>
+        public StoredProgram(ICanvas canvas)
+        {
+            Canvas = canvas ?? throw new ArgumentNullException(nameof(canvas));
+        }
+
+        /// <summary>The canvas the program draws on.</summary>
+        public ICanvas Canvas { get; }
+
+        /// <summary>Program counter: the index of the next command to execute.</summary>
+        public virtual int PC { get; set; }
+
+        /// <summary>
+        /// The most commands <see cref="Run"/> will carry out before it stops the program,
+        /// so a loop that never ends cannot freeze the app. 100,000 by default.
+        /// </summary>
+        public int MaxSteps { get; set; } = 100_000;
+
+        /// <summary>Number of commands in the program.</summary>
+        public int Count => commands.Count;
+
+        /// <summary>
+        /// Gets the command at the given index.
+        /// </summary>
+        /// <param name="index">Index from 0.</param>
+        /// <returns>The command.</returns>
+        public Command this[int index] => commands[index];
+
+        /// <summary>
+        /// Adds a command to the end of the program.
+        /// </summary>
+        /// <param name="C">The command to add.</param>
+        /// <returns>The index at which it was added.</returns>
+        public virtual int Add(Command C)
+        {
+            commands.Add(C);
+            return commands.Count - 1;
+        }
+
+        /// <summary>
+        /// The method whose lines are being compiled or run, or null outside any method.
+        /// Variables declared while it is set are local to that method.
+        /// </summary>
+        public virtual Method? CurrentMethod => callFrames.Count > 0 ? callFrames.Peek().Method : compilingMethod;
+
+        /// <summary>
+        /// The most method calls that can be running at once (calls inside calls). A method
+        /// that calls itself forever is stopped with a run-time error when it reaches this. 1000 by default.
+        /// </summary>
+        public int MaxCallDepth { get; set; } = 1000;
+
+        /// <summary>
+        /// The number of method calls that have not returned yet (0 outside any method).
+        /// </summary>
+        public int CallDepth => callFrames.Count;
+
+        /// <summary>
+        /// Called at run time by a <see cref="Call"/>: remembers which method is running and
+        /// where to go back to. While the frame is on the stack, variable names are looked up
+        /// in that method's local variables first.
+        /// </summary>
+        /// <param name="frame">The method being called and the program counter to return to.</param>
+        public virtual void PushCall(CallFrame frame)
+        {
+            callFrames.Push(frame);
+        }
+
+        /// <summary>
+        /// Called at run time when a method reaches "end method": removes its frame.
+        /// </summary>
+        /// <returns>The frame, which holds the program counter to return to.</returns>
+        /// <exception cref="StoredProgramException">Thrown if no method is running.</exception>
+        public virtual CallFrame PopCall()
+        {
+            if (callFrames.Count == 0)
+            {
+                throw new StoredProgramException("end method was reached but no method was called");
+            }
+
+            return callFrames.Pop();
+        }
+
+        /// <summary>
+        /// Adds (or replaces) a variable. Inside a method the variable is local: it is stored
+        /// under "methodName.variableName", so it does not clash with a global variable or with
+        /// a variable of another method, and the method records it in its local variables.
+        /// </summary>
+        /// <param name="Variable">The variable to add.</param>
+        public virtual void AddVariable(Evaluation Variable)
+        {
+            Method? method = CurrentMethod;
+            if (method == null)
+            {
+                variables[Variable.VarName] = Variable;
+                return;
+            }
+
+            variables[LocalKey(method, Variable.VarName)] = Variable;
+            method.AddLocalVariable(Variable);
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name can be used here: a local variable of the
+        /// current method, or a global variable.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool VariableExists(string varName)
+        {
+            return FindVariable(varName.Trim()) != null;
+        }
+
+        /// <summary>
+        /// Returns true if a variable with this name has been declared in the current scope
+        /// only (inside the current method, or globally outside methods). Used to stop the
+        /// same name being declared twice, while still letting a method have a local variable
+        /// with the same name as a global one.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>True if it is already declared in this scope.</returns>
+        public virtual bool VariableDeclaredInScope(string varName)
+        {
+            Method? method = CurrentMethod;
+            string name = varName.Trim();
+            return variables.ContainsKey(method == null ? name : LocalKey(method, name));
+        }
+
+        /// <summary>
+        /// Returns the variable (the Int, Real or array command that declared it) with this name.
+        /// A local variable of the current method is found before a global one.
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>The variable.</returns>
+        /// <exception cref="VarException">Thrown if the variable does not exist.</exception>
+        public virtual Evaluation GetVariable(string varName)
+        {
+            return FindVariable(varName.Trim()) ?? throw new VarException($"Variable \"{varName.Trim()}\" does not exist");
+        }
+
+        private Evaluation? FindVariable(string name)
+        {
+            Method? method = CurrentMethod;
+            if (method != null && variables.TryGetValue(LocalKey(method, name), out Evaluation? local))
+            {
+                return local;
+            }
+
+            return variables.TryGetValue(name, out Evaluation? global) ? global : null;
+        }
+
+        private static string LocalKey(Method method, string name) => method.MethodName + "." + name;
+
+        /// <summary>
+        /// Adds a method to the program's table of methods so a call can find it.
+        /// </summary>
+        /// <param name="M">The method.</param>
+        /// <exception cref="StoredProgramException">Thrown if a method with this name already exists.</exception>
+        public virtual void AddMethod(Method M)
+        {
+            if (methods.ContainsKey(M.MethodName))
+            {
+                throw new StoredProgramException($"A method called \"{M.MethodName}\" has already been declared");
+            }
+
+            methods[M.MethodName] = M;
+        }
+
+        /// <summary>
+        /// Returns true if a method with this name has been declared.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>True if it exists.</returns>
+        public virtual bool MethodExists(string methodName)
+        {
+            return methods.ContainsKey(methodName.Trim());
+        }
+
+        /// <summary>
+        /// Returns the method with this name.
+        /// </summary>
+        /// <param name="methodName">The method's name.</param>
+        /// <returns>The method.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no such method.</exception>
+        public virtual Method GetMethod(string methodName)
+        {
+            return methods.TryGetValue(methodName.Trim(), out Method? method)
+                ? method
+                : throw new StoredProgramException($"There is no method called \"{methodName.Trim()}\"");
+        }
+
+        /// <summary>
+        /// Called at compile time when a method starts: until <see cref="EndMethodScope"/> is
+        /// called, new variables are local to this method.
+        /// </summary>
+        /// <param name="method">The method being compiled.</param>
+        public virtual void BeginMethodScope(Method method)
+        {
+            compilingMethod = method;
+        }
+
+        /// <summary>
+        /// Called at compile time by "end method": variables are global again.
+        /// </summary>
+        public virtual void EndMethodScope()
+        {
+            compilingMethod = null;
+        }
+
+        /// <summary>
+        /// Returns the value of a variable as a string, e.g. "50" or "155.0".
+        /// </summary>
+        /// <param name="varName">Name of the variable.</param>
+        /// <returns>Its value as text.</returns>
+        /// <exception cref="StoredProgramException">Thrown if the variable does not exist, as IStoredProgram requires.</exception>
+        public virtual string GetVarValue(string varName)
+        {
+            if (!VariableExists(varName))
+            {
+                throw new StoredProgramException($"Variable \"{varName.Trim()}\" does not exist");
+            }
+
+            return GetVariable(varName).GetValue().ToString();
+        }
+
+        /// <summary>
+        /// Returns true if the text is something to work out (not just a literal number).
+        /// </summary>
+        /// <param name="expression">The text to test.</param>
+        /// <returns>True if it is an expression.</returns>
+        public virtual bool IsExpression(string expression)
+        {
+            return !double.TryParse(expression.Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out _);
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the result as text, e.g. "2 * radius" gives "100".
+        /// </summary>
+        /// <param name="Exp">The expression.</param>
+        /// <returns>The result as text.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual string EvaluateExpression(string Exp)
+        {
+            return Evaluate(Exp).ToString();
+        }
+
+        /// <summary>
+        /// Works out an expression and returns the typed result (int, real, text or true/false).
+        /// Each expression is parsed once and the tree is kept, so loops do not parse it again.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <returns>The result.</returns>
+        /// <exception cref="ExpressionException">Thrown if the expression is wrong or cannot be worked out.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that does not exist.</exception>
+        public virtual BooseValue Evaluate(string expression)
+        {
+            return GetParsed(expression).Evaluate(name => GetVariable(name).GetValue());
+        }
+
+        /// <summary>
+        /// Checks an expression at compile time: it must be correctly written and every
+        /// variable it uses must already have been declared. Nothing is worked out.
+        /// </summary>
+        /// <param name="expression">The expression.</param>
+        /// <exception cref="ExpressionException">Thrown if the expression is badly written.</exception>
+        /// <exception cref="VarException">Thrown if it uses a variable that has not been declared.</exception>
+        public virtual void ValidateExpression(string expression)
+        {
+            var names = new List<string>();
+            GetParsed(expression).CollectVariables(names);
+            foreach (string name in names)
+            {
+                if (!VariableExists(name))
+                {
+                    throw new VarException($"Variable \"{name}\" has not been declared");
+                }
+            }
+        }
+
+        private ExpressionNode GetParsed(string expression)
+        {
+            string key = (expression ?? string.Empty).Trim();
+            if (!parsedExpressions.TryGetValue(key, out ExpressionNode? node))
+            {
+                node = ExpressionParser.Parse(key);
+                parsedExpressions[key] = node;
+            }
+
+            return node;
+        }
+
+        /// <summary>
+        /// Pushes a block command (if, else, while or for) onto the block stack at compile
+        /// time, so the "end" that closes it can find it.
+        /// </summary>
+        /// <param name="Com">The block command.</param>
+        public virtual void Push(ConditionalCommand Com)
+        {
+            blocks.Push(Com);
+        }
+
+        /// <summary>
+        /// Takes the innermost open block off the block stack.
+        /// </summary>
+        /// <returns>The block command.</returns>
+        /// <exception cref="StoredProgramException">Thrown if there is no open block, i.e. an end without an if, while or for.</exception>
+        public virtual ConditionalCommand Pop()
+        {
+            if (blocks.Count == 0)
+            {
+                throw new StoredProgramException("There is no if, while or for to end");
+            }
+
+            return blocks.Pop();
+        }
+
+        /// <summary>
+        /// Returns the innermost open block without taking it off the stack.
+        /// </summary>
+        /// <returns>The block command, or null if no block is open.</returns>
+        public virtual ConditionalCommand? PeekBlock()
+        {
+            return blocks.Count == 0 ? null : blocks.Peek();
+        }
+
+        /// <summary>
+        /// The blocks that have been opened but not ended, the first one opened first.
+        /// The parser reports each one as a syntax error after the last line.
+        /// </summary>
+        public IReadOnlyList<ConditionalCommand> OpenBlocks => blocks.Reverse().ToList();
+
+        /// <summary>
+        /// Sets the program counter back to the first command and forgets any method calls.
+        /// </summary>
+        public virtual void ResetProgram()
+        {
+            PC = 0;
+            callFrames.Clear();
+        }
+
+        /// <summary>
+        /// Returns true if there are commands left to execute.
+        /// </summary>
+        /// <returns>True if the program counter has not reached the end.</returns>
+        public virtual bool Commandsleft()
+        {
+            return PC < commands.Count;
+        }
+
+        /// <summary>
+        /// Runs the program from the first command to the end. Commands such as if and while
+        /// can change the program counter to jump. If a command fails, the program stops and
+        /// a <see cref="StoredProgramException"/> reports the line number and the problem
+        /// (a run-time error). The program is also stopped after <see cref="MaxSteps"/>
+        /// commands, because it probably has a loop that never ends.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown when a command fails at run time or the program runs too long.</exception>
+        public virtual void Run()
+        {
+            ResetProgram();
+            int steps = 0;
+            while (Commandsleft())
+            {
+                Command command = commands[PC];
+                steps++;
+                if (steps > MaxSteps)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): the program was stopped after {MaxSteps} steps, it may have a loop that never ends");
+                }
+
+                PC++;
+                try
+                {
+                    command.Execute();
+                }
+                catch (BOOSEException e)
+                {
+                    throw new StoredProgramException($"Runtime error on line {command.LineNumber} ({command}): {e.Message}");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Removes all commands, variables, methods and open blocks and resets the program counter.
+        /// </summary>
+        public virtual void Clear()
+        {
+            commands.Clear();
+            variables.Clear();
+            parsedExpressions.Clear();
+            blocks.Clear();
+            methods.Clear();
+            compilingMethod = null;
+            callFrames.Clear();
+            PC = 0;
+        }
+
+        /// <summary>
+        /// Returns an enumerator over the commands in order.
+        /// </summary>
+        /// <returns>The enumerator.</returns>
+        public IEnumerator<Command> GetEnumerator()
+        {
+            return commands.GetEnumerator();
+        }
+
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
+    }
+}
+```
+
+--- BOOSE/Commands/Call.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BOOSE.Expressions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// call name value value … – runs a method that was declared earlier, e.g. call testMethod 10 15.
+    /// The values (which can be expressions) are separated by spaces, or by commas, and there
+    /// must be one for each of the method's parameters (see <see cref="SplitArguments"/>). When the method reaches "end method",
+    /// the program carries on with the line after the call.
+    /// </summary>
+    public sealed class Call : CompoundCommand
+    {
+        private string[] argumentExpressions = System.Array.Empty<string>();
+
+        /// <summary>
+        /// Blank constructor for the <see cref="CommandFactory"/>.
+        /// </summary>
+        public Call()
+        {
+        }
+
+        /// <summary>A call is not a block, so this is never used by "end".</summary>
+        public override string BlockType => "call";
+
+        /// <summary>The method this call runs, found at compile time.</summary>
+        public Method? Target { get; private set; }
+
+        /// <summary>The expressions for the values passed to the method's parameters.</summary>
+        public IReadOnlyList<string> ArgumentExpressions => argumentExpressions;
+
+        /// <summary>
+        /// A call does not start or end a block, so it is not put on the block stack.
+        /// </summary>
+        protected override void LinkBlock()
+        {
+        }
+
+        /// <summary>
+        /// Finds the method (it must already have been declared), splits the values and checks
+        /// there is one value for each parameter and that each value is a correct expression.
+        /// </summary>
+        /// <param name="parameter">The text after "call" as one item.</param>
+        /// <exception cref="CommandException">Thrown if there is no method name or the number of values is wrong.</exception>
+        /// <exception cref="StoredProgramException">Thrown if there is no method with that name.</exception>
+        public override void CheckParameters(string[] parameter)
+        {
+            string text = parameter.Length == 0 ? string.Empty : parameter[0];
+            if (text.Length == 0)
+            {
+                throw new CommandException("call needs a method name, e.g. call testMethod 10 15");
+            }
+
+            int space = text.IndexOfAny(new[] { ' ', '\t' });
+            string name = space < 0 ? text : text.Substring(0, space);
+            string rest = space < 0 ? string.Empty : text.Substring(space + 1).Trim();
+
+            if (!Program.MethodExists(name))
+            {
+                throw new StoredProgramException($"There is no method called \"{name}\" (a method must be declared before it is called)");
+            }
+
+            Target = Program.GetMethod(name);
+            argumentExpressions = SplitArguments(rest);
+
+            int needed = Target.ParameterVariables.Count;
+            if (argumentExpressions.Length != needed)
+            {
+                string values = needed == 1 ? "1 value" : $"{needed} values";
+                string given = argumentExpressions.Length == 1 ? "1 was given" : $"{argumentExpressions.Length} were given";
+                throw new CommandException($"\"{name}\" needs {values} but {given}");
+            }
+
+            foreach (string argument in argumentExpressions)
+            {
+                Program.ValidateExpression(argument);
+            }
+        }
+
+        /// <summary>
+        /// Works out the values (using the caller's variables), saves the current values of the
+        /// method's local variables and remembers where to come back to, gives each parameter
+        /// its value and jumps to the first line inside the method. Saving the values means a
+        /// method can call itself (recursion) without losing the outer call's values.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if there are already <see cref="StoredProgram.MaxCallDepth"/> calls that have not returned.</exception>
+        public override void Execute()
+        {
+            if (Program.CallDepth >= Program.MaxCallDepth)
+            {
+                throw new StoredProgramException($"There are more than {Program.MaxCallDepth} calls inside calls, so \"{Target!.MethodName}\" may be calling itself forever");
+            }
+
+            BooseValue[] values = argumentExpressions.Select(a => Program.Evaluate(a)).ToArray();
+            var saved = Target!.LocalVariableObjects.ToDictionary(v => v, v => v.Value);
+            Program.PushCall(new CallFrame(Target!, Program.PC, saved));
+            for (int i = 0; i < values.Length; i++)
+            {
+                Target!.ParameterVariables[i].SetValue(values[i]);
+            }
+
+            Program.PC = Target!.Position + 1;
+        }
+
+        /// <summary>
+        /// Splits the values. If there are commas, the values are split at the commas.
+        /// Otherwise they are split at spaces, but only where one value clearly ends and the
+        /// next begins (a name, number, text or ")" followed by a name, number, text or "("), so
+        /// "call m 10 15" gives two values but "call m i * 10" gives one. Commas and spaces
+        /// inside brackets or text do not split.
+        /// </summary>
+        /// <param name="text">The text after the method name.</param>
+        /// <returns>The value expressions (empty if there are none).</returns>
+        public static string[] SplitArguments(string text)
+        {
+            var values = new List<string>();
+            var current = new System.Text.StringBuilder();
+            bool useCommas = HasTopLevelComma(text);
+            int depth = 0;
+            bool inText = false;
+
+            for (int i = 0; i < text.Length; i++)
+            {
+                char c = text[i];
+                if (c == '"')
+                {
+                    inText = !inText;
+                }
+                else if (!inText && c == '(')
+                {
+                    depth++;
+                }
+                else if (!inText && c == ')')
+                {
+                    depth--;
+                }
+
+                bool split = false;
+                if (!inText && depth == 0)
+                {
+                    if (useCommas)
+                    {
+                        split = c == ',';
+                    }
+                    else if (char.IsWhiteSpace(c))
+                    {
+                        int next = i;
+                        while (next < text.Length && char.IsWhiteSpace(text[next]))
+                        {
+                            next++;
+                        }
+
+                        string sofar = current.ToString().TrimEnd();
+                        split = sofar.Length > 0 && next < text.Length && EndsValue(sofar[sofar.Length - 1]) && StartsValue(text[next]);
+                    }
+                }
+
+                if (split)
+                {
+                    values.Add(current.ToString().Trim());
+                    current.Clear();
+                }
+                else
+                {
+                    current.Append(c);
+                }
+            }
+
+            if (current.ToString().Trim().Length > 0 || values.Count > 0)
+            {
+                values.Add(current.ToString().Trim());
+            }
+
+            return values.ToArray();
+        }
+
+        private static bool HasTopLevelComma(string text)
+        {
+            int depth = 0;
+            bool inText = false;
+            foreach (char c in text)
+            {
+                if (c == '"')
+                {
+                    inText = !inText;
+                }
+                else if (!inText && c == '(')
+                {
+                    depth++;
+                }
+                else if (!inText && c == ')')
+                {
+                    depth--;
+                }
+                else if (!inText && depth == 0 && c == ',')
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool EndsValue(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '.' || c == ')' || c == '"';
+
+        private static bool StartsValue(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '.' || c == '(' || c == '"';
+    }
+}
+```
+
+--- BOOSE/Commands/Method.cs ---
+```csharp
+using System.Text.RegularExpressions;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Commands
+{
+    /// <summary>
+    /// method type name type param, type param … end method – declares a method, e.g.
+    /// method int testMethod int one, int two. The type (int or real) is the type of the value
+    /// the method gives back, and the parameters are optional. The value is given back in a
+    /// global variable with the method's name (see <see cref="ReturnVariable"/>).
+    /// <para>
+    /// At compile time the method is added to the program's table of methods, and every variable
+    /// declared between "method" and "end method" (including the parameters) is local to the
+    /// method. When the program runs and reaches the method, its lines are skipped: they only
+    /// run when the method is called with <see cref="Call"/>, and at "end method" the program
+    /// goes back to the line after the call.
+    /// </para>
+    /// </summary>
+    public class Method : CompoundCommand
+    {
+        /// <summary>
+        /// Matches "type name" followed by an optional parameter list.
+        /// </summary>
+        private static readonly Regex HeaderPattern = new Regex(
+            @"^(?<type>[A-Za-z]+)\s+(?<name>[A-Za-z_]\w*)(?:\s+(?<params>.+))?$",
+            RegexOptions.Compiled);
+
+        private readonly List<Evaluation> parameterVariables = new List<Evaluation>();
+        private readonly List<Evaluation> localVariables = new List<Evaluation>();
+
+        /// <summary>
+        /// Blank constructor for the <see cref="BOOSEarchitecture.CommandFactory"/>.
+        /// </summary>
+        public Method()
+        {
+        }
+
+        /// <summary>A method is closed by "end method".</summary>
+        public override string BlockType => "method";
+
+        /// <summary>The method's name, e.g. "testMethod".</summary>
+        public string MethodName { get; private set; } = string.Empty;
+
+        /// <summary>The type of the value the method gives back: "int" or "real".</summary>
+        public string Type { get; private set; } = string.Empty;
+
+        /// <summary>
+        /// The global variable with the same name as the method, which holds the value the
+        /// method gives back (e.g. testMethod = one * two inside the method, then write testMethod
+        /// after the call). It is an <see cref="Int"/> or a <see cref="Real"/> to match <see cref="Type"/>.
+        /// </summary>
+        public Evaluation? ReturnVariable { get; private set; }
+
+        /// <summary>The parameters in order (each an <see cref="Int"/> or <see cref="Real"/>).</summary>
+        public IReadOnlyList<Evaluation> ParameterVariables => parameterVariables;
+
+        /// <summary>
+        /// The names of the method's local variables (its parameters and every variable declared
+        /// inside it).
+        /// </summary>
+        public string[] LocalVariables => localVariables.Select(v => v.VarName).ToArray();
+
+        /// <summary>
+        /// The method's local variable objects (its parameters and every variable declared inside it),
+        /// so a call can save and restore their values.
+        /// </summary>
+        public IReadOnlyList<Evaluation> LocalVariableObjects => localVariables;
+
+        /// <summary>
+        /// Records a variable declared inside this method. Called by the program when a
+        /// variable is added while this method is being compiled.
+        /// </summary>
+        /// <param name="variable">The local variable.</param>
+        public void AddLocalVariable(Evaluation variable)
+        {
+            localVariables.Add(variable);
+        }
+
+        /// <summary>
+        /// Checks that the method is not inside another block, puts it on the block stack,
+        /// reads the line ("int testMethod int one, int two"), adds the method to the program,
+        /// declares the global variable for its result and declares its parameters as local variables.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if the method is inside an if, loop or another method, or the name is already used by a method.</exception>
+        /// <exception cref="CommandException">Thrown if the line is not in the right form.</exception>
+        /// <exception cref="VarException">Thrown if the method's name is already a variable, or a parameter name is not allowed or is used twice.</exception>
+        protected override void LinkBlock()
+        {
+            ConditionalCommand? open = Program.PeekBlock();
+            if (open != null)
+            {
+                throw new StoredProgramException($"A method cannot be declared inside the {open.BlockType} on line {open.OpeningLine}");
+            }
+
+            Program.Push(this);
+
+            Match match = HeaderPattern.Match(parameterList);
+            if (!match.Success)
+            {
+                throw new CommandException("method must be written like: method int name int a, int b");
+            }
+
+            Type = ReadType(match.Groups["type"].Value);
+            MethodName = match.Groups["name"].Value;
+            CheckVariableName(MethodName);
+            Program.AddMethod(this);
+            DeclareReturnVariable();
+
+            Program.BeginMethodScope(this);
+            if (match.Groups["params"].Success)
+            {
+                DeclareParameters(match.Groups["params"].Value);
+            }
+        }
+
+        /// <summary>
+        /// Nothing more to check: the whole line was checked in <see cref="LinkBlock"/>.
+        /// </summary>
+        /// <param name="parameter">Not used.</param>
+        public override void CheckParameters(string[] parameter)
+        {
+        }
+
+        /// <summary>
+        /// At compile time, "end method" closes the method: after it, new variables are global again.
+        /// </summary>
+        /// <param name="closer">The "end method" command.</param>
+        public override void Close(ConditionalCommand closer)
+        {
+            base.Close(closer);
+            Program.EndMethodScope();
+        }
+
+        /// <summary>
+        /// Reached when the program runs into the method's declaration: skips the method's
+        /// lines, because they only run when the method is called.
+        /// </summary>
+        public override void Execute()
+        {
+            JumpPastEnd();
+        }
+
+        /// <summary>
+        /// Reached at run time when the method's "end method" is reached: removes the call's
+        /// frame, puts the local variables back to the values they had before the call, and goes
+        /// back to the line after the call.
+        /// </summary>
+        /// <exception cref="StoredProgramException">Thrown if no method call is running.</exception>
+        public override void EndReached()
+        {
+            CallFrame frame = Program.PopCall();
+            frame.RestoreValues();
+            Program.PC = frame.ReturnPC;
+        }
+
+        /// <summary>
+        /// Checks that a type is int or real.
+        /// </summary>
+        /// <param name="type">The type as written.</param>
+        /// <returns>The type in lower case.</returns>
+        /// <exception cref="CommandException">Thrown if the type is not int or real.</exception>
+        private static string ReadType(string type)
+        {
+            string lower = type.ToLowerInvariant();
+            if (lower != "int" && lower != "real")
+            {
+                throw new CommandException($"The type must be int or real, not \"{type}\"");
+            }
+
+            return lower;
+        }
+
+        /// <summary>
+        /// Declares the global variable that holds the method's result. It is declared before
+        /// the method's scope starts, so it is global and can be used after the call.
+        /// </summary>
+        /// <exception cref="VarException">Thrown if a variable with the method's name already exists.</exception>
+        private void DeclareReturnVariable()
+        {
+            if (Program.VariableDeclaredInScope(MethodName))
+            {
+                throw new VarException($"\"{MethodName}\" is already a variable, so it cannot also be a method name");
+            }
+
+            Evaluation result = Type == "int" ? new Int() : new Real();
+            result.VarName = MethodName;
+            result.LineNumber = LineNumber;
+            result.Set(Program, MethodName);
+            Program.AddVariable(result);
+            ReturnVariable = result;
+        }
+
+        /// <summary>
+        /// Declares each parameter ("int one, int two") as a local variable of this method.
+        /// </summary>
+        /// <param name="text">The parameter list.</param>
+        /// <exception cref="CommandException">Thrown if a parameter is not written as "type name".</exception>
+        /// <exception cref="VarException">Thrown if a name is not allowed or is used twice.</exception>
+        private void DeclareParameters(string text)
+        {
+            foreach (string item in text.Split(','))
+            {
+                string[] parts = item.Trim().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length != 2)
+                {
+                    throw new CommandException($"Each parameter must be written as a type and a name, e.g. int one, not \"{item.Trim()}\"");
+                }
+
+                string type = ReadType(parts[0]);
+                string name = parts[1];
+                CheckVariableName(name);
+                if (Program.VariableDeclaredInScope(name))
+                {
+                    throw new VarException($"The parameter \"{name}\" is used twice");
+                }
+
+                Evaluation parameter = type == "int" ? new Int() : new Real();
+                parameter.VarName = name;
+                parameter.LineNumber = LineNumber;
+                parameter.Set(Program, name);
+                Program.AddVariable(parameter);
+                parameterVariables.Add(parameter);
+            }
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/RecursionTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+using BOOSE.Exceptions;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for methods that call themselves (recursion) and for the limit on calls inside calls.
+    /// </summary>
+    [TestClass]
+    public sealed class RecursionTests
+    {
+        /// <summary>The extra example program 4Methods/extraRecursion.boose (my own, not Dr Mullier's).</summary>
+        private const string ExtraRecursion =
+            "*Extra example (not one of Dr Mullier's): methods that call themselves.\n" +
+            "*rings draws a circle, then calls itself with a smaller size until the size is 20.\n" +
+            "method int rings int size\n" +
+            "  circle size\n" +
+            "  if size > 20\n" +
+            "    call rings size - 20\n" +
+            "  end if\n" +
+            "end method\n" +
+            "*fact works out a factorial: fact n = n * fact (n - 1).\n" +
+            "method int fact int n\n" +
+            "  if n <= 1\n" +
+            "    fact = 1\n" +
+            "  else\n" +
+            "    call fact n - 1\n" +
+            "    fact = n * fact\n" +
+            "  end if\n" +
+            "end method\n" +
+            "pen 0,0,255\n" +
+            "moveto 320,240\n" +
+            "call rings 200\n" +
+            "call fact 6\n" +
+            "pen 255,0,0\n" +
+            "moveto 10,10\n" +
+            "write \"6! = \" + fact\n";
+
+        /// <summary>
+        /// Lists the radius of every circle drawn, e.g. "10,30".
+        /// </summary>
+        /// <param name="canvas">The canvas after the program has run.</param>
+        /// <returns>The radii, separated by commas.</returns>
+        private static string Radii(Canvas canvas)
+        {
+            return string.Join(",", canvas.Shapes.OfType<CircleShape>().Select(c => c.Radius));
+        }
+
+        /// <summary>
+        /// A method that calls itself can work out a factorial: 5! = 120.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_Factorial_GivesTheRightResult()
+        {
+            Canvas canvas = TestHelper.Run(
+                "method int fact int n\n" +
+                "  if n <= 1\n    fact = 1\n  else\n    call fact n - 1\n    fact = n * fact\n  end if\n" +
+                "end method\n" +
+                "call fact 5\nwrite fact");
+
+            Assert.AreEqual("120", ((TextShape)canvas.Shapes[0]).Text);
+        }
+
+        /// <summary>
+        /// After an inner call returns, the outer call's parameter has its own value again, so the
+        /// circles are drawn as 1, 2, 3 on the way back out.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_ParameterIsRestoredAfterInnerCall()
+        {
+            Canvas canvas = TestHelper.Run(
+                "method int countdown int n\n" +
+                "  if n > 0\n    call countdown n - 1\n    circle n\n  end if\n" +
+                "end method\n" +
+                "call countdown 3");
+
+            Assert.AreEqual("1,2,3", Radii(canvas));
+        }
+
+        /// <summary>
+        /// A variable declared inside the method is also restored after an inner call.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_LocalVariableIsRestoredAfterInnerCall()
+        {
+            Canvas canvas = TestHelper.Run(
+                "method int rings int n\n" +
+                "  int size = n * 10\n" +
+                "  if n > 1\n    call rings n - 1\n  end if\n" +
+                "  circle size\n" +
+                "end method\n" +
+                "call rings 3");
+
+            Assert.AreEqual("10,20,30", Radii(canvas));
+        }
+
+        /// <summary>
+        /// The method's result (a global variable) is not restored, so each level can use the result
+        /// of the level below it.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_ResultIsPassedBackUp()
+        {
+            Canvas canvas = TestHelper.Run(
+                "method int sumTo int n\n" +
+                "  sumTo = 0\n" +
+                "  if n > 0\n    call sumTo n - 1\n    sumTo = sumTo + n\n  end if\n" +
+                "end method\n" +
+                "call sumTo 10\nwrite sumTo");
+
+            Assert.AreEqual("55", ((TextShape)canvas.Shapes[0]).Text);
+        }
+
+        /// <summary>
+        /// The extra example draws 10 blue rings (200 down to 20) with a recursive method and writes "6! = 720".
+        /// </summary>
+        [TestMethod]
+        public void ExtraRecursionExample_DrawsRingsAndWritesFactorial()
+        {
+            Canvas canvas = TestHelper.Run(ExtraRecursion);
+
+            Assert.AreEqual("200,180,160,140,120,100,80,60,40,20", Radii(canvas));
+            Assert.AreEqual(new CircleShape(320, 240, 200, false, new Colour(0, 0, 255)), canvas.Shapes[0]);
+            Assert.AreEqual(new TextShape(10, 10, "6! = 720", new Colour(255, 0, 0)), canvas.Shapes[10]);
+        }
+
+        /// <summary>
+        /// When the program finishes, every call has returned.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_AfterRun_NoCallsLeftOpen()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram(
+                "method int down int n\nif n > 0\ncall down n - 1\nend if\nend method\ncall down 50");
+            program.Run();
+
+            Assert.AreEqual(0, program.CallDepth);
+        }
+
+        /// <summary>
+        /// A method that calls itself forever is stopped with a run-time error at the call limit.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_Forever_IsStoppedAtCallLimit()
+        {
+            var program = new StoredProgram(new Canvas()) { MaxCallDepth = 50 };
+            new Parser(new CommandFactory(), program).ParseProgram("method int forever\ncall forever\nend method\ncall forever");
+
+            StoredProgramException e = Assert.ThrowsExactly<StoredProgramException>(() => program.Run());
+
+            Assert.Contains("Runtime error on line 2", e.Message);
+            Assert.Contains("more than 50 calls inside calls", e.Message);
+            Assert.Contains("\"forever\" may be calling itself forever", e.Message);
+        }
+
+        /// <summary>
+        /// The default call limit is 1000, and deep (but finite) recursion below it works.
+        /// </summary>
+        [TestMethod]
+        public void Recursion_DefaultLimit_AllowsDeepCalls()
+        {
+            var program = new StoredProgram(new Canvas());
+            new Parser(new CommandFactory(), program).ParseProgram(
+                "method int down int n\nif n > 0\ncall down n - 1\nend if\nend method\ncall down 900");
+            program.Run();
+
+            Assert.AreEqual(1000, program.MaxCallDepth);
+            Assert.AreEqual(0, program.CallDepth);
+        }
+    }
+}
+```
+
+--- ExamplePrograms/README.md ---
+```markdown
+# BOOSE example programs
+
+These are Dr Duncan Mullier's example BOOSE programs, copied unchanged from
+https://github.com/dmullier/BOOSE-Docs (folder `BOOSEexamplePrograms`), so they can be opened with the
+**Load...** button in BOOSEApp. More folders are added with each feature.
+
+Files whose names start with `extra` (for example `4Methods/extraRecursion.boose`) are my own extra
+examples, not Dr Mullier's.
+
+| Folder | Feature |
+|---|---|
+| `1BasicDrawing` | Feature 1 – basic drawing commands |
+| `2Variables` | Feature 2 – int, real and array variables |
+| `3IfsAndLoops` | Feature 3 – if/else, while and for loops |
+| `4Methods` | Feature 4 – methods (method, call, parameters and return value) |
+```
+
+--- ExamplePrograms/4Methods/extraRecursion.boose ---
+```text
+*Extra example (not one of Dr Mullier's): methods that call themselves.
+*rings draws a circle, then calls itself with a smaller size until the size is 20.
+method int rings int size
+  circle size
+  if size > 20
+    call rings size - 20
+  end if
+end method
+*fact works out a factorial: fact n = n * fact (n - 1).
+method int fact int n
+  if n <= 1
+    fact = 1
+  else
+    call fact n - 1
+    fact = n * fact
+  end if
+end method
+pen 0,0,255
+moveto 320,240
+call rings 200
+call fact 6
+pen 255,0,0
+moveto 10,10
+write "6! = " + fact
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `Method.LocalVariableObjects` gives the method's local variable objects (parameters and variables declared inside it). In `Call.Execute()`, after working out the values and before setting the parameters, `ToDictionary(v => v, v => v.Value)` copies each local variable's current value into the new `CallFrame`.
+- `Method.EndReached()` pops the frame, calls `RestoreValues()` (which puts every saved value back) and then jumps back. So in `countdown`, after `call countdown n - 1` returns, `n` has the outer call's value again and the circles come out 1, 2, 3.
+- The result variable is global, not local, so it is not saved or restored. That is what lets `fact = n * fact` use the inner call's result.
+- `Call.Execute()` refuses to make a new call when `CallDepth` has reached `MaxCallDepth` (1000), and throws a `StoredProgramException` that `Run()` turns into "Runtime error on line N".
+- `extraRecursion.boose` uses both ideas: `rings` calls itself with a smaller size to draw 10 rings, and `fact 6` gives 720, written with text joining ("6! = " + fact).
+
+**Critique (drafted with AI help, checked and edited by me):**
+- Only the method's variables are saved. A `for` loop inside a recursive method keeps its From, To and Step in the `For` command itself, so if the recursive call is inside the loop, the inner call can change the outer loop's limits. None of the tests cover this.
+- Every call copies all of the method's local variables, even when the method does not call itself. This is simple and safe, but it does extra work for big methods.
+- Two methods cannot call each other (mutual recursion), because a method must be declared before any call to it.
+- The limit of 1000 is a choice, not from the brief. A correct program that needs deeper recursion can only change it in code (`MaxCallDepth`), not from the app.
+
+**Commit:** Feature 4 part 4: recursion (save and restore local variables on each call) and a call limit, with unit tests and an extra example
+
+---

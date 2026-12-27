@@ -62,6 +62,12 @@ namespace BOOSE.Commands
         public string[] LocalVariables => localVariables.Select(v => v.VarName).ToArray();
 
         /// <summary>
+        /// The method's local variable objects (its parameters and every variable declared inside it),
+        /// so a call can save and restore their values.
+        /// </summary>
+        public IReadOnlyList<Evaluation> LocalVariableObjects => localVariables;
+
+        /// <summary>
         /// Records a variable declared inside this method. Called by the program when a
         /// variable is added while this method is being compiled.
         /// </summary>
@@ -137,12 +143,14 @@ namespace BOOSE.Commands
 
         /// <summary>
         /// Reached at run time when the method's "end method" is reached: removes the call's
-        /// frame and goes back to the line after the call.
+        /// frame, puts the local variables back to the values they had before the call, and goes
+        /// back to the line after the call.
         /// </summary>
         /// <exception cref="StoredProgramException">Thrown if no method call is running.</exception>
         public override void EndReached()
         {
             CallFrame frame = Program.PopCall();
+            frame.RestoreValues();
             Program.PC = frame.ReturnPC;
         }
 
