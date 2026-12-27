@@ -57,7 +57,7 @@ namespace BOOSE.Commands
             }
 
             CheckVariableName(parts[1]);
-            if (Program.VariableExists(parts[1]))
+            if (Program.VariableDeclaredInScope(parts[1]))
             {
                 throw new VarException($"Variable \"{parts[1]}\" has already been declared");
             }

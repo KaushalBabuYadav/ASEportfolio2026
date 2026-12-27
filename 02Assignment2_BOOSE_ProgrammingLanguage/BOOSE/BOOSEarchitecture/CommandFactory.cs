@@ -73,6 +73,10 @@ namespace BOOSE.BOOSEarchitecture
                     return new While();
                 case "for":
                     return new For();
+                case "method":
+                    return new Method();
+                case "call":
+                    return new Call();
                 default:
                     return null;
             }

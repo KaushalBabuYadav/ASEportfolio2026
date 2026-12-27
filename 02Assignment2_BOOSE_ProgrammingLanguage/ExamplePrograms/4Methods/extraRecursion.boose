@@ -1,0 +1,24 @@
+*Extra example (not one of Dr Mullier's): methods that call themselves.
+*rings draws a circle, then calls itself with a smaller size until the size is 20.
+method int rings int size
+  circle size
+  if size > 20
+    call rings size - 20
+  end if
+end method
+*fact works out a factorial: fact n = n * fact (n - 1).
+method int fact int n
+  if n <= 1
+    fact = 1
+  else
+    call fact n - 1
+    fact = n * fact
+  end if
+end method
+pen 0,0,255
+moveto 320,240
+call rings 200
+call fact 6
+pen 255,0,0
+moveto 10,10
+write "6! = " + fact

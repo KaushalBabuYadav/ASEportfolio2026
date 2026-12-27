@@ -184,7 +184,7 @@ namespace BOOSE.Tests
             ParserException e2 = Assert.ThrowsExactly<ParserException>(() => TestHelper.Run("if 1 < 2\ncircle 10\nend\nend if"));
 
             Assert.Contains("Line 3: \"end while\" does not match the if on line 1", e1.Message);
-            Assert.Contains("Line 3: end must be followed by if, while or for", e2.Message);
+            Assert.Contains("Line 3: end must be followed by if, while, for or method", e2.Message);
         }
 
         /// <summary>
