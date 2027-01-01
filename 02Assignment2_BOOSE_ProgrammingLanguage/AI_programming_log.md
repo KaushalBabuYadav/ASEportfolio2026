@@ -18189,3 +18189,1081 @@ write "6! = " + fact
 **Commit:** Feature 4 part 4: recursion (save and restore local variables on each call) and a call limit, with unit tests and an extra example
 
 ---
+
+### Entry 75 – 2026-12-27 13:44 – Branch: `feature4-boose-methods` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: extraRecursion.boose loaded and run – 10 blue rings and "6! = 720" in red; message "Program ran successfully: 21 commands, 11 shapes drawn."]
+
+**AI response (full):**
+````
+The app test passed: **10 blue rings** and **6! = 720** in red. "21 commands, 11 shapes drawn" is right (10 rings + 1 text).
+
+**Part 4 is on GitHub.** I checked it read-only:
+- Commit `1469b6c` comes straight after part 3.
+- All 18 Feature 4 files are identical to mine.
+- The log has **75** headings, and it matches exactly.
+- The branch is **4 commits** ahead of `main`, changing 19 files.
+
+**Feature 4 is finished:** `method`, `call`, parameters, results and recursion. There are **161 tests**, and Duncan's method examples run.
+
+## Pull request #8
+
+**1.** Run this in the terminal to open the page:
+```
+open "https://github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature4-boose-methods"
+```
+
+**2.** Click the green **Create pull request** button.
+
+**3.** In **Title**, type:
+```
+Feature 4 BOOSE Methods
+```
+
+**4.** In the **description** box, paste:
+```
+Feature 4 of the BOOSE interpreter: methods.
+
+- Part 1: method … end method declarations (int or real, with optional parameters); parameters and variables declared inside a method are local to it; the method's lines are skipped until it is called.
+- Part 2: call name values – runs the method with values for its parameters (separated by spaces or commas) and comes back to the line after the call.
+- Part 3: the method's result is a global variable with the method's name (testMethod = one * two, then write testMethod), as in Dr Mullier's example.
+- Part 4: recursion – each call saves and restores the method's local variables – and a limit of 1000 calls inside calls.
+
+Dr Mullier's 4Methods example programs are in ExamplePrograms/4Methods and run, plus my own extraRecursion.boose. 161 unit tests pass.
+```
+
+**5.** Click **Create pull request**. 📸 Send me a screenshot of the page. **Don't merge it yet.**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked commit 1469b6c on GitHub before giving the pull request steps.
+
+---
+
+### Entry 76 – 2026-12-27 13:47 – Branch: `feature4-boose-methods` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: terminal showing commit 1469b6c and push, then the open "…compare/main...feature4-boose-methods" command pasted without its closing quote, leaving the terminal at a "dquote>" prompt]
+
+**AI response (full):**
+````
+The terminal is stuck at a `dquote>` prompt. The closing `"` got lost when the command was pasted, so the terminal is waiting for it. Nothing has run, so it's harmless.
+
+**1.** Click in the terminal and press **Control + C** (Control, not Cmd). You should get the normal `%` prompt back.
+
+**2.** Skip the terminal this time and **click this link** instead. It opens in your browser:
+
+https://github.com/KaushalBabuYadav/ASEportfolio2026/compare/main...feature4-boose-methods
+
+**3.** On that page:
+1. Click the green **Create pull request** button.
+2. In **Title**, type:
+```
+Feature 4 BOOSE Methods
+```
+3. In the **description** box, paste:
+```
+Feature 4 of the BOOSE interpreter: methods.
+
+- Part 1: method … end method declarations (int or real, with optional parameters); parameters and variables declared inside a method are local to it; the method's lines are skipped until it is called.
+- Part 2: call name values – runs the method with values for its parameters (separated by spaces or commas) and comes back to the line after the call.
+- Part 3: the method's result is a global variable with the method's name (testMethod = one * two, then write testMethod), as in Dr Mullier's example.
+- Part 4: recursion – each call saves and restores the method's local variables – and a limit of 1000 calls inside calls.
+
+Dr Mullier's 4Methods example programs are in ExamplePrograms/4Methods and run, plus my own extraRecursion.boose. 161 unit tests pass.
+```
+4. Click **Create pull request**.
+
+📸 Send me a screenshot of the page. **Don't merge it yet.**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI recognised the dquote> prompt as a missing quote and gave a clickable link instead of another command to paste.
+
+---
+
+### Entry 77 – 2026-12-27 13:48 – Branch: `feature4-boose-methods` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #8 "Feature 4 BOOSE Methods" open – 4 commits, 19 files changed]
+
+**AI response (full):**
+````
+Pull request **#8** is open and everything on it is correct:
+- **Title:** "Feature 4 BOOSE Methods"
+- **Commits:** 4 (`d351102`, `c60c321`, `64acf1f`, `1469b6c`)
+- **Files changed:** 19
+
+**Now merge it:**
+1. Scroll down to the green **Merge pull request** button and click it.
+2. In the **top box ("Commit message")**, make sure it says exactly:
+```
+Feature 4 BOOSE Methods
+```
+3. In the **"Extended description"** box, make sure it says exactly:
+```
+Merge pull request #8 from KaushalBabuYadav/feature4-boose-methods
+```
+
+📸 Send me a screenshot of the two boxes **before** you click Confirm merge.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 78 – 2026-12-27 13:49 – Branch: `feature4-boose-methods` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the merge form with "Feature 4 BOOSE Methods" and "Merge pull request #8 from KaushalBabuYadav/feature4-boose-methods"]
+
+**AI response (full):**
+````
+Both boxes are correct:
+- **Commit message:** "Feature 4 BOOSE Methods"
+- **Extended description:** "Merge pull request #8 from KaushalBabuYadav/feature4-boose-methods"
+
+Click the green **Confirm merge** button. The page should turn purple and say **Merged**. 📸 Send me a screenshot and I'll check `main` on GitHub.
+
+**Don't click "Delete branch".**
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 79 – 2026-12-27 13:50 – Branch: `main` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: pull request #8 showing the purple "Merged" label]
+
+**AI response (full):**
+````
+**Feature 4 is merged.** I checked `main` on GitHub without changing anything:
+- **Merge commit:** `ccfc242`, with the message "Feature 4 BOOSE Methods" and "Merge pull request #8 from KaushalBabuYadav/feature4-boose-methods" underneath.
+- **Contents:** `main` now matches the feature branch exactly.
+
+| Part | Status |
+|---|---|
+| Step 0 + Features 1–4 | ✅ PRs #5–#8, 161 tests |
+| **Feature 5: Additional (10 marks)** | next |
+| Docs website, README, demo, hand-in | |
+
+Assignment 2 now has **19 commits on `main`** (15 of yours and 4 merges), and the whole repo has **46**.
+
+**A correction about the deadline:** I searched the brief again, and its Component 2 marking section says **"Hand in 5/1/2027 12pm"**. That matches your own date. The 11 January date I mentioned on 24 December comes from a different page of the brief. **So the deadline is 5 January.**
+
+## Feature 5: what the brief asks for
+
+> *"Additional (web version, text based version, etc), something major and not just 'more of the same'. Discuss this with your tutor."*
+
+Extra drawing commands wouldn't count, because they're "more of the same". The two ideas the brief itself gives are:
+
+1. **A web version (my recommendation).** A small web page where you type a BOOSE program and click Run, and the drawing appears in the browser. It would use the same BOOSE library, which shows the library is separate from the app; Duncan said that in his video too. It needs no extra downloads, and you'd run it with `dotnet run`, then open the page in your browser.
+2. **A text-based version.** A terminal program that runs a `.boose` file, or lets you type commands one line at a time, then saves the drawing as an image file.
+
+The brief says to agree this with Duncan. **Has he already agreed a Feature 5 with you?** If not, which one would you like? I suggest the web version, and you could email Duncan a one-line message to confirm it.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** The AI checked the merge on GitHub and re-read the brief, which showed that its earlier remark about an 11 January deadline was wrong for Component 2; it corrected itself. For Feature 5 it quoted the brief instead of inventing requirements. I had not asked Dr Mullier about Feature 5 yet.
+
+---
+
+### Entry 80 – 2026-12-27 13:52 – Branch: `main` (no code)
+
+**Prompt:**
+```
+CAN I TAKE REST NOW
+```
+[No screenshot]
+
+**AI response (full):**
+````
+Yes, take a rest. Everything is saved:
+- **GitHub:** Feature 4 is merged into `main` (commit `ccfc242`), and the branch is kept.
+- **Your Mac:** nothing is waiting to be committed.
+- **ASE project:** the handover note says exactly where we stopped.
+
+That's **4 of the 5 features done**, with 161 tests passing, and all of Duncan's example programs run.
+
+**One thing to do before next time:** decide on Feature 5. I recommend the web version. If you can, send Duncan a short email to agree it, because the brief asks you to discuss it with him. For example:
+
+> Hi Duncan, for the Additional section of Component 2 I'm planning a web version of my BOOSE interpreter: a web page that runs BOOSE programs with my BOOSE library and shows the drawing in the browser. Is that OK? Thanks, Kaushal (77750990)
+
+When you're back, say **"start feature 5"**. I'll check GitHub first. The log entries for today's pull request steps will go into the first Feature 5 commit.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 81 – 2027-01-01 23:27 – Branch: `feature5-boose-web`
+
+**Prompt:**
+```
+lets start
+```
+
+**AI actions:** The AI fetched my repo (read-only): main was still ccfc242. It checked that its workspace still had .NET 10 with the ASP.NET Core shared framework, and built a tiny test web project to prove a web version can be compiled without downloading any NuGet packages. It made a plan for the 3½ days left. It wrote part 1 of the web version: an `IShapeVisitor` interface and an `Accept` method on every shape (Visitor pattern), `SvgRenderer`, and `ProgramRunner` with `RunResult` (Facade pattern), and changed the desktop app's Run button to use `ProgramRunner`. Its first test run failed twice because of mistakes in its own test: it used a `tri` command, which BOOSE does not have, and it wrote `write hello` without quotes, which BOOSE reads as a variable. It fixed the test, added the new MSTest 4 assertions it used (StartsWith, EndsWith, DoesNotContain, IsLessThan) to its stand-in for MSTest, unzipped the zip on top of main and ran all the tests there (172 passed, no warnings), and compiled the app code.
+
+**AI response (full):**
+````
+`main` is still at `ccfc242` (Feature 4), so we can start. There are **3½ days left** (hand-in Tuesday 5 Jan, 12pm), so here's the plan:
+
+| When | What |
+|---|---|
+| Now–Sat | **Feature 5: web version**, 3 parts + pull request #9 |
+| Sat–Sun | Docs website (XML comments → DocFX → GitHub Pages) + README |
+| Mon | Demo video, Google form, MyBeckett |
+
+You didn't say whether Duncan replied, so I'm going ahead with the **web version**, because the brief itself suggests it. If Duncan asks for something else, tell me.
+
+## Feature 5, part 1: the drawing as SVG + one shared way to run programs (`f5_part1.zip`, 7 files)
+
+A web page can't use the desktop app's drawing code, so the library needs a way to turn a drawing into something a browser can show. **SVG** is a picture format written as text that every browser can display.
+
+**What it adds (all in the BOOSE library, no new downloads):**
+- **`SvgRenderer`:** turns a canvas into an SVG image, with the same sizes as the desktop app (640×480, grey background, 3-pixel pen, 16-pixel text). Text is escaped, so a `write` with `<` or `&` can't break the page.
+- **A new design pattern, Visitor:** each shape has an `Accept` method and `SvgRenderer` is a visitor (`IShapeVisitor`). Adding another output later (e.g. a text version) means writing a new visitor without changing the shapes.
+- **Another pattern, Facade: `ProgramRunner`** compiles and runs a program in one call and returns a `RunResult` (success, message, syntax errors, drawing). **The desktop app now uses it too**, so the desktop app and the web version handle programs in exactly the same way, with the same messages.
+
+**Tests:** 11 new (6 in `SvgRendererTests`, 5 in `ProgramRunnerTests`), **172 in total**. I unzipped it on top of `main`: no warnings, and all 172 pass. I also compiled the app code.
+
+**The log file** `log_entries_75_81.md` covers the PR #8 steps, your rest, and this part.
+
+## On your Mac
+
+**1. Make the new branch.** Run these one at a time:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+git checkout main
+```
+```
+git pull
+```
+```
+git checkout -b feature5-boose-web
+```
+
+**2. Download both files, then run these one at a time:**
+```
+unzip -o ~/Downloads/f5_part1.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **no warnings** and **total: 172, failed: 0, succeeded: 172**. **If you don't, stop here** and send me a screenshot.
+
+**3. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **75**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_75_81.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **82**.
+```
+git add --dry-run . | wc -l
+```
+That should say **8**: the 7 files from the zip plus the log.
+
+**4. If you got 172, 75, 82 and 8, commit and push:**
+```
+git add .
+```
+```
+git commit -m "Feature 5 part 1: SVG renderer (Visitor pattern) and ProgramRunner facade shared by the desktop app, with unit tests"
+```
+```
+git push -u origin feature5-boose-web
+```
+
+**5. Quick app check** (the desktop app now uses `ProgramRunner`):
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEApp
+```
+Load **3IfsAndLoops → 3unrestrictedFors.boose** and click **Run**. It should look exactly like before (the rings, and "14 commands, 41 shapes drawn").
+
+📸 Send me a screenshot of the terminal and one of the app. **Then close the BOOSE window.**
+
+[Attached: f5_part1.zip containing the files below]
+
+--- BOOSE/Drawing/Shapes.cs ---
+```csharp
+namespace BOOSE.Drawing
+{
+    /// <summary>
+    /// Base type for everything drawn on a <see cref="BOOSEarchitecture.Canvas"/>.
+    /// The canvas keeps a list of shapes; a front end (desktop, web or text) draws them
+    /// in its own way, so the BOOSE library does not depend on any graphics library.
+    /// </summary>
+    /// <param name="Colour">Pen colour used for the shape.</param>
+    public abstract record Shape(Colour Colour)
+    {
+        /// <summary>
+        /// Visitor pattern: calls the visitor's Visit method for this kind of shape, so code that
+        /// draws or exports shapes (see <see cref="IShapeVisitor"/>) does not need a type switch.
+        /// </summary>
+        /// <param name="visitor">The visitor, e.g. an <see cref="SvgRenderer"/>.</param>
+        public abstract void Accept(IShapeVisitor visitor);
+    }
+
+    /// <summary>
+    /// A straight line from (X1,Y1) to (X2,Y2), made by drawto.
+    /// </summary>
+    /// <param name="X1">Start x.</param>
+    /// <param name="Y1">Start y.</param>
+    /// <param name="X2">End x.</param>
+    /// <param name="Y2">End y.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record LineShape(int X1, int Y1, int X2, int Y2, Colour Colour) : Shape(Colour)
+    {
+        /// <summary>Calls <see cref="IShapeVisitor.Visit(LineShape)"/> for this shape.</summary>
+        /// <param name="visitor">The visitor.</param>
+        public override void Accept(IShapeVisitor visitor) => visitor.Visit(this);
+    }
+
+    /// <summary>
+    /// A circle centred on (CentreX,CentreY), made by circle.
+    /// </summary>
+    /// <param name="CentreX">Centre x (the pen position).</param>
+    /// <param name="CentreY">Centre y (the pen position).</param>
+    /// <param name="Radius">Radius in pixels.</param>
+    /// <param name="Filled">True for a solid circle, false for an outline.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record CircleShape(int CentreX, int CentreY, int Radius, bool Filled, Colour Colour) : Shape(Colour)
+    {
+        /// <summary>Calls <see cref="IShapeVisitor.Visit(CircleShape)"/> for this shape.</summary>
+        /// <param name="visitor">The visitor.</param>
+        public override void Accept(IShapeVisitor visitor) => visitor.Visit(this);
+    }
+
+    /// <summary>
+    /// A rectangle whose top-left corner is (X,Y), made by rect.
+    /// </summary>
+    /// <param name="X">Left (the pen x position).</param>
+    /// <param name="Y">Top (the pen y position).</param>
+    /// <param name="Width">Width in pixels.</param>
+    /// <param name="Height">Height in pixels.</param>
+    /// <param name="Filled">True for a solid rectangle, false for an outline.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record RectShape(int X, int Y, int Width, int Height, bool Filled, Colour Colour) : Shape(Colour)
+    {
+        /// <summary>Calls <see cref="IShapeVisitor.Visit(RectShape)"/> for this shape.</summary>
+        /// <param name="visitor">The visitor.</param>
+        public override void Accept(IShapeVisitor visitor) => visitor.Visit(this);
+    }
+
+    /// <summary>
+    /// A triangle inside the bounding rectangle whose top-left corner is (X,Y):
+    /// its points are top-middle, bottom-left and bottom-right.
+    /// </summary>
+    /// <param name="X">Left of the bounding rectangle.</param>
+    /// <param name="Y">Top of the bounding rectangle.</param>
+    /// <param name="Width">Width of the bounding rectangle.</param>
+    /// <param name="Height">Height of the bounding rectangle.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record TriangleShape(int X, int Y, int Width, int Height, Colour Colour) : Shape(Colour)
+    {
+        /// <summary>Calls <see cref="IShapeVisitor.Visit(TriangleShape)"/> for this shape.</summary>
+        /// <param name="visitor">The visitor.</param>
+        public override void Accept(IShapeVisitor visitor) => visitor.Visit(this);
+    }
+
+    /// <summary>
+    /// Text written at (X,Y), made by write.
+    /// </summary>
+    /// <param name="X">Left of the text (the pen x position).</param>
+    /// <param name="Y">Top of the text (the pen y position).</param>
+    /// <param name="Text">The text to show.</param>
+    /// <param name="Colour">Pen colour.</param>
+    public sealed record TextShape(int X, int Y, string Text, Colour Colour) : Shape(Colour)
+    {
+        /// <summary>Calls <see cref="IShapeVisitor.Visit(TextShape)"/> for this shape.</summary>
+        /// <param name="visitor">The visitor.</param>
+        public override void Accept(IShapeVisitor visitor) => visitor.Visit(this);
+    }
+}
+```
+
+--- BOOSE/Drawing/IShapeVisitor.cs ---
+```csharp
+namespace BOOSE.Drawing
+{
+    /// <summary>
+    /// Visitor pattern for the shapes on a canvas. Each front end that needs to turn shapes into
+    /// something else (for example SVG for the web version) implements one Visit method per kind
+    /// of shape, and calls <see cref="Shape.Accept"/> on each shape. Adding a new output format
+    /// then means adding a new visitor, without changing the shape classes.
+    /// </summary>
+    public interface IShapeVisitor
+    {
+        /// <summary>Visits a line.</summary>
+        /// <param name="line">The line.</param>
+        void Visit(LineShape line);
+
+        /// <summary>Visits a circle.</summary>
+        /// <param name="circle">The circle.</param>
+        void Visit(CircleShape circle);
+
+        /// <summary>Visits a rectangle.</summary>
+        /// <param name="rect">The rectangle.</param>
+        void Visit(RectShape rect);
+
+        /// <summary>Visits a triangle.</summary>
+        /// <param name="triangle">The triangle.</param>
+        void Visit(TriangleShape triangle);
+
+        /// <summary>Visits some text.</summary>
+        /// <param name="text">The text.</param>
+        void Visit(TextShape text);
+    }
+}
+```
+
+--- BOOSE/Drawing/SvgRenderer.cs ---
+```csharp
+using System.Globalization;
+using System.Net;
+using System.Text;
+using BOOSE.BOOSEarchitecture;
+
+namespace BOOSE.Drawing
+{
+    /// <summary>
+    /// Turns the shapes on a <see cref="Canvas"/> into an SVG image (text that a web browser can
+    /// show). It is a visitor (<see cref="IShapeVisitor"/>): each Visit method writes one SVG element.
+    /// The sizes match the desktop app: a 3 pixel pen, 16 pixel text, and a grey background.
+    /// </summary>
+    public sealed class SvgRenderer : IShapeVisitor
+    {
+        /// <summary>Pen thickness in pixels, the same as the desktop app.</summary>
+        public const int PenThickness = 3;
+
+        /// <summary>Text size in pixels, the same as the desktop app.</summary>
+        public const int FontSize = 16;
+
+        private readonly StringBuilder svg = new StringBuilder();
+
+        /// <summary>
+        /// Makes a complete SVG image of a canvas: its size, its background colour and every shape
+        /// in the order they were drawn.
+        /// </summary>
+        /// <param name="canvas">The canvas after a program has run.</param>
+        /// <returns>The SVG image as text.</returns>
+        public static string Render(Canvas canvas)
+        {
+            var renderer = new SvgRenderer();
+            renderer.svg.Append(CultureInfo.InvariantCulture,
+                $"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{canvas.Width}\" height=\"{canvas.Height}\" viewBox=\"0 0 {canvas.Width} {canvas.Height}\">");
+            renderer.svg.Append(CultureInfo.InvariantCulture,
+                $"<rect x=\"0\" y=\"0\" width=\"{canvas.Width}\" height=\"{canvas.Height}\" fill=\"{ToSvg(canvas.BackgroundColour)}\"/>");
+            foreach (Shape shape in canvas.Shapes)
+            {
+                shape.Accept(renderer);
+            }
+
+            renderer.svg.Append("</svg>");
+            return renderer.svg.ToString();
+        }
+
+        /// <summary>Writes an SVG line.</summary>
+        /// <param name="line">The line.</param>
+        public void Visit(LineShape line)
+        {
+            svg.Append(CultureInfo.InvariantCulture,
+                $"<line x1=\"{line.X1}\" y1=\"{line.Y1}\" x2=\"{line.X2}\" y2=\"{line.Y2}\" {Stroke(line.Colour)}/>");
+        }
+
+        /// <summary>Writes an SVG circle (filled or outline).</summary>
+        /// <param name="circle">The circle.</param>
+        public void Visit(CircleShape circle)
+        {
+            svg.Append(CultureInfo.InvariantCulture,
+                $"<circle cx=\"{circle.CentreX}\" cy=\"{circle.CentreY}\" r=\"{circle.Radius}\" {Fill(circle.Filled, circle.Colour)} {Stroke(circle.Colour)}/>");
+        }
+
+        /// <summary>Writes an SVG rectangle (filled or outline).</summary>
+        /// <param name="rect">The rectangle.</param>
+        public void Visit(RectShape rect)
+        {
+            svg.Append(CultureInfo.InvariantCulture,
+                $"<rect x=\"{rect.X}\" y=\"{rect.Y}\" width=\"{rect.Width}\" height=\"{rect.Height}\" {Fill(rect.Filled, rect.Colour)} {Stroke(rect.Colour)}/>");
+        }
+
+        /// <summary>Writes an SVG triangle: top-middle, bottom-left and bottom-right of its box.</summary>
+        /// <param name="triangle">The triangle.</param>
+        public void Visit(TriangleShape triangle)
+        {
+            double topX = triangle.X + (triangle.Width / 2.0);
+            int bottom = triangle.Y + triangle.Height;
+            int right = triangle.X + triangle.Width;
+            svg.Append(CultureInfo.InvariantCulture,
+                $"<polygon points=\"{topX},{triangle.Y} {triangle.X},{bottom} {right},{bottom}\" fill=\"none\" {Stroke(triangle.Colour)}/>");
+        }
+
+        /// <summary>
+        /// Writes SVG text with its top-left corner at the pen position (like the desktop app).
+        /// Characters such as &lt; and &amp; are escaped so the text cannot break the SVG.
+        /// </summary>
+        /// <param name="text">The text.</param>
+        public void Visit(TextShape text)
+        {
+            svg.Append(CultureInfo.InvariantCulture,
+                $"<text x=\"{text.X}\" y=\"{text.Y}\" font-family=\"sans-serif\" font-size=\"{FontSize}\" dominant-baseline=\"hanging\" fill=\"{ToSvg(text.Colour)}\">{WebUtility.HtmlEncode(text.Text)}</text>");
+        }
+
+        /// <summary>
+        /// Converts a colour to SVG form, e.g. rgb(255,0,0).
+        /// </summary>
+        /// <param name="colour">The colour.</param>
+        /// <returns>The colour as SVG text.</returns>
+        public static string ToSvg(Colour colour)
+        {
+            return string.Create(CultureInfo.InvariantCulture, $"rgb({colour.Red},{colour.Green},{colour.Blue})");
+        }
+
+        private static string Stroke(Colour colour) => $"stroke=\"{ToSvg(colour)}\" stroke-width=\"{PenThickness}\"";
+
+        private static string Fill(bool filled, Colour colour) => filled ? $"fill=\"{ToSvg(colour)}\"" : "fill=\"none\"";
+    }
+}
+```
+
+--- BOOSE/BOOSEarchitecture/ProgramRunner.cs ---
+```csharp
+using BOOSE.Exceptions;
+
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// What happened when a program was run by <see cref="ProgramRunner"/>.
+    /// </summary>
+    /// <param name="Succeeded">True if the program compiled and ran to the end.</param>
+    /// <param name="Message">A one-line summary (or the run-time error) to show to the user.</param>
+    /// <param name="SyntaxErrors">Every syntax error ("Line N: …"); empty if the program compiled.</param>
+    /// <param name="Canvas">The canvas with whatever was drawn (up to a run-time error, if there was one).</param>
+    /// <param name="CommandCount">The number of commands in the compiled program.</param>
+    public sealed record RunResult(bool Succeeded, string Message, IReadOnlyList<string> SyntaxErrors, Canvas Canvas, int CommandCount)
+    {
+        /// <summary>True if the program had syntax errors, so it was not run at all.</summary>
+        public bool HasSyntaxErrors => SyntaxErrors.Count > 0;
+    }
+
+    /// <summary>
+    /// Facade pattern: compiles and runs a BOOSE program in one call, so every front end (the
+    /// desktop app, the web version and the tests) handles programs in exactly the same way.
+    /// It builds the <see cref="Canvas"/>, <see cref="StoredProgram"/>, <see cref="CommandFactory"/>
+    /// and <see cref="Parser"/>, and turns their exceptions into a <see cref="RunResult"/>.
+    /// </summary>
+    public sealed class ProgramRunner
+    {
+        /// <summary>
+        /// Compiles the program. If there are syntax errors, they are all returned and nothing runs.
+        /// Otherwise the program runs; a run-time error stops it and is returned with whatever was
+        /// drawn before it.
+        /// </summary>
+        /// <param name="programText">The BOOSE program.</param>
+        /// <returns>The result, including the canvas.</returns>
+        public RunResult Run(string programText)
+        {
+            var canvas = new Canvas();
+            var program = new StoredProgram(canvas);
+            var parser = new Parser(new CommandFactory(), program);
+
+            try
+            {
+                parser.ParseProgram(programText ?? string.Empty);
+            }
+            catch (ParserException ex)
+            {
+                string message = $"Syntax errors ({parser.Errors.Count}) - the program was not run:\n{ex.Message}";
+                return new RunResult(false, message, parser.Errors.ToList(), new Canvas(), program.Count);
+            }
+
+            try
+            {
+                program.Run();
+                string message = $"Program ran successfully: {program.Count} commands, {canvas.Shapes.Count} shapes drawn.";
+                return new RunResult(true, message, System.Array.Empty<string>(), canvas, program.Count);
+            }
+            catch (BOOSEException ex)
+            {
+                return new RunResult(false, ex.Message, System.Array.Empty<string>(), canvas, program.Count);
+            }
+            catch (Exception ex)
+            {
+                return new RunResult(false, $"Unexpected error: {ex.Message}", System.Array.Empty<string>(), canvas, program.Count);
+            }
+        }
+    }
+}
+```
+
+--- BOOSEApp/MainWindow.cs ---
+```csharp
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using BOOSE;
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Exceptions;
+using BooseCanvas = BOOSE.BOOSEarchitecture.Canvas;
+
+namespace BOOSEApp
+{
+    /// <summary>
+    /// The main window: a text box for the BOOSE program, the drawing area,
+    /// Run / Load / Clear buttons and a box for messages and errors.
+    /// </summary>
+    public class MainWindow : Window
+    {
+        /// <summary>The program shown when the app starts (Dr Mullier's first BasicDrawing example).</summary>
+        public const string StartProgram =
+            "*demonstrate BOOSE working with no commands that violate restrictions\n" +
+            "moveto 100,100\n" +
+            "pen 0,255,0\n" +
+            "circle 50\n" +
+            "pen 255,0,0\n" +
+            "moveto 150,50\n" +
+            "rect 50,100\n";
+
+        private readonly TextBox _programBox;
+        private readonly CanvasView _canvasView;
+        private readonly TextBox _messagesBox;
+
+        /// <summary>
+        /// Builds the window and its controls.
+        /// </summary>
+        public MainWindow()
+        {
+            Title = "BOOSE - Kaushal Babu Yadav";
+            Width = 1200;
+            Height = 760;
+
+            _programBox = new TextBox
+            {
+                AcceptsReturn = true,
+                AcceptsTab = true,
+                TextWrapping = TextWrapping.NoWrap,
+                FontFamily = new FontFamily("Menlo"),
+                Text = StartProgram,
+                Margin = new Thickness(0, 0, 10, 0)
+            };
+
+            _canvasView = new CanvasView();
+            var canvasBorder = new Border
+            {
+                Child = _canvasView,
+                BorderBrush = Brushes.DimGray,
+                BorderThickness = new Thickness(1),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top
+            };
+
+            var runButton = new Button { Content = "Run", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            runButton.Click += OnRunClicked;
+            var loadButton = new Button { Content = "Load...", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            loadButton.Click += OnLoadClicked;
+            var clearButton = new Button { Content = "Clear", Width = 100, HorizontalContentAlignment = HorizontalAlignment.Center };
+            clearButton.Click += OnClearClicked;
+
+            var buttons = new StackPanel
+            {
+                Orientation = Orientation.Horizontal,
+                Spacing = 8,
+                Margin = new Thickness(0, 8, 0, 0)
+            };
+            buttons.Children.Add(runButton);
+            buttons.Children.Add(loadButton);
+            buttons.Children.Add(clearButton);
+
+            _messagesBox = new TextBox
+            {
+                IsReadOnly = true,
+                AcceptsReturn = true,
+                TextWrapping = TextWrapping.Wrap,
+                Height = 140,
+                Margin = new Thickness(0, 8, 0, 0),
+                Text = AboutBOOSE.About()
+            };
+
+            var grid = new Grid
+            {
+                ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+                RowDefinitions = new RowDefinitions("*,Auto,Auto"),
+                Margin = new Thickness(10)
+            };
+
+            Grid.SetRow(_programBox, 0);
+            Grid.SetColumn(_programBox, 0);
+            Grid.SetRow(canvasBorder, 0);
+            Grid.SetColumn(canvasBorder, 1);
+            Grid.SetRow(buttons, 1);
+            Grid.SetColumn(buttons, 0);
+            Grid.SetRow(_messagesBox, 2);
+            Grid.SetColumn(_messagesBox, 0);
+            Grid.SetColumnSpan(_messagesBox, 2);
+
+            grid.Children.Add(_programBox);
+            grid.Children.Add(canvasBorder);
+            grid.Children.Add(buttons);
+            grid.Children.Add(_messagesBox);
+
+            Content = grid;
+        }
+
+        /// <summary>
+        /// Compiles and runs the program in the text box with a <see cref="ProgramRunner"/>
+        /// (the same code the web version uses). Syntax errors are all listed and nothing runs;
+        /// otherwise the program runs and any run-time error is shown, with whatever was drawn before it.
+        /// </summary>
+        /// <param name="sender">The Run button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnRunClicked(object? sender, RoutedEventArgs e)
+        {
+            RunResult result = new ProgramRunner().Run(_programBox.Text ?? string.Empty);
+            _canvasView.BooseCanvas = result.Canvas;
+            ShowMessage(result.Message, !result.Succeeded);
+        }
+
+        /// <summary>
+        /// Lets the user pick a .boose file and puts its text in the program box.
+        /// </summary>
+        /// <param name="sender">The Load button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private async void OnLoadClicked(object? sender, RoutedEventArgs e)
+        {
+            try
+            {
+                var files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+                {
+                    Title = "Open a BOOSE program",
+                    AllowMultiple = false,
+                    FileTypeFilter = new[]
+                    {
+                        new FilePickerFileType("BOOSE programs") { Patterns = new[] { "*.boose", "*.txt" } }
+                    }
+                });
+
+                if (files.Count == 0)
+                {
+                    return;
+                }
+
+                await using Stream stream = await files[0].OpenReadAsync();
+                using var reader = new StreamReader(stream);
+                _programBox.Text = await reader.ReadToEndAsync();
+                ShowMessage($"Loaded {files[0].Name}. Click Run to run it.", false);
+            }
+            catch (Exception ex)
+            {
+                ShowMessage($"Could not load the file: {ex.Message}", true);
+            }
+        }
+
+        /// <summary>
+        /// Clears the drawing area and the messages (the program text is kept).
+        /// </summary>
+        /// <param name="sender">The Clear button.</param>
+        /// <param name="e">Event details (not used).</param>
+        private void OnClearClicked(object? sender, RoutedEventArgs e)
+        {
+            _canvasView.BooseCanvas = new BooseCanvas();
+            ShowMessage(AboutBOOSE.About(), false);
+        }
+
+        /// <summary>
+        /// Shows a message in the bottom box, in red for errors.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        /// <param name="isError">True for an error.</param>
+        private void ShowMessage(string message, bool isError)
+        {
+            _messagesBox.Text = message;
+            _messagesBox.Foreground = isError ? Brushes.DarkRed : Brushes.Black;
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/SvgRendererTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="SvgRenderer"/>, the visitor that turns a canvas into an SVG image for the web version.
+    /// </summary>
+    [TestClass]
+    public sealed class SvgRendererTests
+    {
+        /// <summary>
+        /// An empty canvas gives an SVG of the canvas size with a grey background and nothing else.
+        /// </summary>
+        [TestMethod]
+        public void Render_EmptyCanvas_GivesSizeAndBackground()
+        {
+            string svg = SvgRenderer.Render(new Canvas());
+
+            Assert.StartsWith("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"640\" height=\"480\" viewBox=\"0 0 640 480\">", svg);
+            Assert.Contains("<rect x=\"0\" y=\"0\" width=\"640\" height=\"480\" fill=\"rgb(128,128,128)\"/>", svg);
+            Assert.EndsWith("</svg>", svg);
+        }
+
+        /// <summary>
+        /// Each kind of shape becomes the matching SVG element, in the order it was drawn, with its pen colour.
+        /// (BOOSE has no triangle command, so the triangle is drawn on the canvas directly.)
+        /// </summary>
+        [TestMethod]
+        public void Render_EachShape_GivesMatchingElement()
+        {
+            Canvas canvas = TestHelper.Run(
+                "pen 255,0,0\nmoveto 10,20\ndrawto 30,40\n" +
+                "circle 5\nrect 6,7\nwrite \"hello\"");
+            canvas.Tri(8, 4);
+
+            string svg = SvgRenderer.Render(canvas);
+
+            Assert.Contains("<line x1=\"10\" y1=\"20\" x2=\"30\" y2=\"40\" stroke=\"rgb(255,0,0)\" stroke-width=\"3\"/>", svg);
+            Assert.Contains("<circle cx=\"30\" cy=\"40\" r=\"5\" fill=\"none\" stroke=\"rgb(255,0,0)\" stroke-width=\"3\"/>", svg);
+            Assert.Contains("<rect x=\"30\" y=\"40\" width=\"6\" height=\"7\" fill=\"none\" stroke=\"rgb(255,0,0)\" stroke-width=\"3\"/>", svg);
+            Assert.Contains("<polygon points=\"34,40 30,44 38,44\" fill=\"none\" stroke=\"rgb(255,0,0)\" stroke-width=\"3\"/>", svg);
+            Assert.Contains(">hello</text>", svg);
+            Assert.IsLessThan(svg.IndexOf("<circle", StringComparison.Ordinal), svg.IndexOf("<line", StringComparison.Ordinal));
+        }
+
+        /// <summary>
+        /// A filled circle or rectangle is filled with the pen colour.
+        /// </summary>
+        [TestMethod]
+        public void Render_FilledShapes_AreFilled()
+        {
+            var canvas = new Canvas();
+            canvas.SetColour(0, 0, 255);
+            canvas.Circle(10, true);
+            canvas.Rect(4, 4, true);
+
+            string svg = SvgRenderer.Render(canvas);
+
+            Assert.Contains("<circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"rgb(0,0,255)\"", svg);
+            Assert.Contains("<rect x=\"0\" y=\"0\" width=\"4\" height=\"4\" fill=\"rgb(0,0,255)\"", svg);
+        }
+
+        /// <summary>
+        /// Text is escaped, so characters like &lt; and &amp; cannot break the SVG.
+        /// </summary>
+        [TestMethod]
+        public void Render_Text_IsEscaped()
+        {
+            var canvas = new Canvas();
+            canvas.WriteText("a < b & c");
+
+            string svg = SvgRenderer.Render(canvas);
+
+            Assert.Contains(">a &lt; b &amp; c</text>", svg);
+            Assert.DoesNotContain("a < b", svg);
+        }
+
+        /// <summary>
+        /// Colours are written as rgb(r,g,b).
+        /// </summary>
+        [TestMethod]
+        public void ToSvg_WritesRgb()
+        {
+            Assert.AreEqual("rgb(1,22,255)", SvgRenderer.ToSvg(new Colour(1, 22, 255)));
+        }
+
+        /// <summary>
+        /// Visitor pattern: each shape calls the visitor method for its own type.
+        /// </summary>
+        [TestMethod]
+        public void Accept_CallsMatchingVisitMethod()
+        {
+            var visitor = new RecordingVisitor();
+            Shape[] shapes =
+            {
+                new LineShape(0, 0, 1, 1, Colour.Black),
+                new CircleShape(0, 0, 1, false, Colour.Black),
+                new RectShape(0, 0, 1, 1, false, Colour.Black),
+                new TriangleShape(0, 0, 1, 1, Colour.Black),
+                new TextShape(0, 0, "t", Colour.Black),
+            };
+
+            foreach (Shape shape in shapes)
+            {
+                shape.Accept(visitor);
+            }
+
+            Assert.AreEqual("line,circle,rect,triangle,text", string.Join(",", visitor.Visited));
+        }
+
+        /// <summary>
+        /// A visitor that records which Visit methods were called.
+        /// </summary>
+        private sealed class RecordingVisitor : IShapeVisitor
+        {
+            /// <summary>The names of the Visit methods called, in order.</summary>
+            public List<string> Visited { get; } = new List<string>();
+
+            /// <inheritdoc/>
+            public void Visit(LineShape line) => Visited.Add("line");
+
+            /// <inheritdoc/>
+            public void Visit(CircleShape circle) => Visited.Add("circle");
+
+            /// <inheritdoc/>
+            public void Visit(RectShape rect) => Visited.Add("rect");
+
+            /// <inheritdoc/>
+            public void Visit(TriangleShape triangle) => Visited.Add("triangle");
+
+            /// <inheritdoc/>
+            public void Visit(TextShape text) => Visited.Add("text");
+        }
+    }
+}
+```
+
+--- BOOSE.Tests/ProgramRunnerTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="ProgramRunner"/>, the facade used by the desktop app and the web version.
+    /// </summary>
+    [TestClass]
+    public sealed class ProgramRunnerTests
+    {
+        /// <summary>
+        /// A correct program runs, and the result has the drawing and a success message.
+        /// </summary>
+        [TestMethod]
+        public void Run_CorrectProgram_Succeeds()
+        {
+            RunResult result = new ProgramRunner().Run("moveto 100,100\ncircle 50");
+
+            Assert.IsTrue(result.Succeeded);
+            Assert.IsFalse(result.HasSyntaxErrors);
+            Assert.AreEqual(2, result.CommandCount);
+            Assert.HasCount(1, result.Canvas.Shapes);
+            Assert.AreEqual("Program ran successfully: 2 commands, 1 shapes drawn.", result.Message);
+        }
+
+        /// <summary>
+        /// A program with syntax errors is not run; every error is returned and the canvas is empty.
+        /// </summary>
+        [TestMethod]
+        public void Run_SyntaxErrors_AreAllReturned_AndNothingRuns()
+        {
+            RunResult result = new ProgramRunner().Run("circle 10\nmoveto 1\nbanana\ncircle 20");
+
+            Assert.IsFalse(result.Succeeded);
+            Assert.IsTrue(result.HasSyntaxErrors);
+            Assert.HasCount(2, result.SyntaxErrors);
+            Assert.StartsWith("Line 2", result.SyntaxErrors[0]);
+            Assert.StartsWith("Line 3", result.SyntaxErrors[1]);
+            Assert.StartsWith("Syntax errors (2) - the program was not run:", result.Message);
+            Assert.IsEmpty(result.Canvas.Shapes);
+        }
+
+        /// <summary>
+        /// A run-time error stops the program, and whatever was drawn before it is kept.
+        /// </summary>
+        [TestMethod]
+        public void Run_RuntimeError_KeepsPartialDrawing()
+        {
+            RunResult result = new ProgramRunner().Run("circle 10\nint r = 0\ncircle r\ncircle 30");
+
+            Assert.IsFalse(result.Succeeded);
+            Assert.IsFalse(result.HasSyntaxErrors);
+            Assert.StartsWith("Runtime error on line 3", result.Message);
+            Assert.HasCount(1, result.Canvas.Shapes);
+            Assert.AreEqual(10, ((CircleShape)result.Canvas.Shapes[0]).Radius);
+        }
+
+        /// <summary>
+        /// An empty program (or null) runs and draws nothing.
+        /// </summary>
+        [TestMethod]
+        public void Run_EmptyProgram_Succeeds()
+        {
+            RunResult empty = new ProgramRunner().Run(string.Empty);
+            RunResult nothing = new ProgramRunner().Run(null!);
+
+            Assert.IsTrue(empty.Succeeded);
+            Assert.IsTrue(nothing.Succeeded);
+            Assert.AreEqual(0, empty.CommandCount);
+        }
+
+        /// <summary>
+        /// The result of a run can be turned straight into an SVG image for the web version.
+        /// </summary>
+        [TestMethod]
+        public void Run_ThenRenderSvg_ContainsTheDrawing()
+        {
+            RunResult result = new ProgramRunner().Run("pen 0,255,0\nmoveto 50,60\ncircle 25");
+
+            string svg = SvgRenderer.Render(result.Canvas);
+
+            Assert.Contains("<circle cx=\"50\" cy=\"60\" r=\"25\" fill=\"none\" stroke=\"rgb(0,255,0)\"", svg);
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- Visitor pattern: `Shape` now has an abstract `Accept(IShapeVisitor)`, and each shape record overrides it to call the `Visit` overload for its own type. `SvgRenderer` implements `IShapeVisitor`, so turning a drawing into SVG needs no type switch, and another output format can be added as another visitor without touching the shapes.
+- `SvgRenderer.Render(canvas)` writes the `<svg>` element with the canvas size, a background rectangle, then calls `Accept` on every shape in drawing order. Numbers are written with `CultureInfo.InvariantCulture` so a computer set to another language cannot write "2,5" instead of "2.5". Text goes through `WebUtility.HtmlEncode`, and `dominant-baseline="hanging"` puts the top of the text at the pen position, as in the desktop app.
+- Facade pattern: `ProgramRunner.Run()` hides the Canvas, StoredProgram, CommandFactory and Parser behind one method and returns a `RunResult`. It catches `ParserException` (syntax errors, nothing runs), `BOOSEException` (run-time errors, partial drawing kept) and any other exception, using the same messages the desktop app showed before.
+- `MainWindow.OnRunClicked()` is now three lines: run with `ProgramRunner`, show the canvas, show the message. So the desktop app and the web version cannot behave differently.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- The AI wrote two wrong test programs (a `tri` command that does not exist, and `write hello` without quotes). The tests caught both, but it shows the AI sometimes forgets the rules of the language it built.
+- The SVG text uses the browser's sans-serif font, so text width will not be exactly the same as in the desktop app.
+- `ProgramRunner` catches every exception, which keeps the web server from crashing but could hide a real bug in the interpreter behind a short "Unexpected error" message.
+- Adding `Accept` to the shapes changed a file from Feature 1. It is a small change, but the Visitor pattern means every new kind of shape now needs a new method in `IShapeVisitor` and in every visitor.
+- Dr Mullier has not confirmed the web version yet; the AI went ahead because the brief names it as an example.
+
+**Commit:** Feature 5 part 1: SVG renderer (Visitor pattern) and ProgramRunner facade shared by the desktop app, with unit tests
+
+---

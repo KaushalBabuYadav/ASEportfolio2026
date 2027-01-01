@@ -113,45 +113,17 @@ namespace BOOSEApp
         }
 
         /// <summary>
-        /// Compiles and runs the program in the text box. Syntax errors (a
-        /// <see cref="ParserException"/>) are all listed and nothing runs; otherwise the
-        /// program runs and any run-time error (a <see cref="BOOSEException"/>) is shown,
-        /// with whatever was drawn before it.
+        /// Compiles and runs the program in the text box with a <see cref="ProgramRunner"/>
+        /// (the same code the web version uses). Syntax errors are all listed and nothing runs;
+        /// otherwise the program runs and any run-time error is shown, with whatever was drawn before it.
         /// </summary>
         /// <param name="sender">The Run button.</param>
         /// <param name="e">Event details (not used).</param>
         private void OnRunClicked(object? sender, RoutedEventArgs e)
         {
-            var canvas = new BooseCanvas();
-            var program = new StoredProgram(canvas);
-            var parser = new Parser(new CommandFactory(), program);
-
-            try
-            {
-                parser.ParseProgram(_programBox.Text ?? string.Empty);
-            }
-            catch (ParserException ex)
-            {
-                _canvasView.BooseCanvas = canvas;
-                ShowMessage($"Syntax errors ({parser.Errors.Count}) - the program was not run:\n{ex.Message}", true);
-                return;
-            }
-
-            try
-            {
-                program.Run();
-                ShowMessage($"Program ran successfully: {program.Count} commands, {canvas.Shapes.Count} shapes drawn.", false);
-            }
-            catch (BOOSEException ex)
-            {
-                ShowMessage(ex.Message, true);
-            }
-            catch (Exception ex)
-            {
-                ShowMessage($"Unexpected error: {ex.Message}", true);
-            }
-
-            _canvasView.BooseCanvas = canvas;
+            RunResult result = new ProgramRunner().Run(_programBox.Text ?? string.Empty);
+            _canvasView.BooseCanvas = result.Canvas;
+            ShowMessage(result.Message, !result.Succeeded);
         }
 
         /// <summary>
