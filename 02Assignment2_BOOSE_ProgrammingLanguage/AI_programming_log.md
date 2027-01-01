@@ -19267,3 +19267,579 @@ namespace BOOSE.Tests
 **Commit:** Feature 5 part 1: SVG renderer (Visitor pattern) and ProgramRunner facade shared by the desktop app, with unit tests
 
 ---
+
+### Entry 82 – 2027-01-01 23:33 – Branch: `feature5-boose-web` (no code)
+
+**Prompt:**
+```
+what are we doing in feature 5?
+```
+[No screenshot]
+
+**AI response (full):**
+````
+**Feature 5 is a web version of your BOOSE program.**
+
+At the moment, BOOSE only runs as a desktop app on your Mac. Feature 5 adds a **web page** that does the same job: you type a BOOSE program in the browser, click **Run**, and the drawing appears on the page. It uses the **same BOOSE library** as the desktop app, so every command, error message and example works in exactly the same way.
+
+**Why this one?** The brief says Feature 5 must be *"something major and not just more of the same"*, and it gives **"web version"** as its first example. Duncan also mentioned a web interface in his video. It shows that your library is properly separate from the app, because two different apps (desktop and web) use it without changing it.
+
+**The 3 parts (3 commits, then pull request #9):**
+
+| Part | What it adds | What you'll see |
+|---|---|---|
+| **1** (the zip I just sent) | The library can turn a drawing into **SVG**, a picture format that browsers can show. Also a single `ProgramRunner` class that runs programs for both apps. Adds 2 new design patterns: **Visitor** and **Facade**. | The desktop app looks the same as before (it now uses `ProgramRunner`). |
+| **2** | A new project, **BOOSEWeb**: a small web server and a web page with a program box, a **Run** button, the drawing and the messages. | Run `dotnet run`, open the page in your browser, type a program, and see it drawn. |
+| **3** | A **drop-down list of all of Duncan's example programs**, a **Download drawing** button, and **Ctrl+Enter** to run. | Pick an example, click Run, and save the picture. |
+
+**How you'll use it:** one command in the terminal starts it, then you open a link such as `http://localhost:5080` in your browser. Nothing goes on the internet; it runs only on your Mac. It needs **no extra downloads**.
+
+In your demo video, you can show the same program running in both the desktop app and the web page.
+
+When you're ready, carry on with the steps for part 1.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI explained the plan in simple terms before I ran anything, and linked it to the brief's own example ("web version").
+
+---
+
+### Entry 83 – 2027-01-01 23:34 – Branch: `feature5-boose-web` (no code)
+
+**Prompt:**
+```
+okay
+```
+[No screenshot]
+
+**AI response (full):**
+````
+Go ahead with the part 1 steps from my earlier message. The first one is:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+
+Send me a screenshot when you've done steps 1–5, or straight away if any number doesn't match.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 84 – 2027-01-01 23:36 – Branch: `feature5-boose-web` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git checkout -b feature5-boose-web, unzip of f5_part1.zip (7 files), dotnet build succeeded, dotnet test "total: 172, failed: 0, succeeded: 172"]
+
+**AI response (full):**
+````
+You're on the new branch `feature5-boose-web`, the build has no warnings, and **all 172 tests pass**.
+
+Next, add the log entries and commit. Run these **one at a time**:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **75**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_75_81.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **82**.
+```
+git add --dry-run . | wc -l
+```
+That should say **8**.
+
+If you got **82** and **8**, commit and push:
+```
+git add .
+```
+```
+git commit -m "Feature 5 part 1: SVG renderer (Visitor pattern) and ProgramRunner facade shared by the desktop app, with unit tests"
+```
+```
+git push -u origin feature5-boose-web
+```
+
+Then do the quick app check:
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEApp
+```
+Load **3IfsAndLoops** → **3unrestrictedFors.boose** and click **Run**. You should see the rings, and the message should say "14 commands, 41 shapes drawn".
+
+📸 Send me a screenshot of the terminal and one of the app. **Then close the BOOSE window** before you type anything else.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 85 – 2027-01-01 23:38 – Branch: `feature5-boose-web`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the desktop app running 3unrestrictedFors.boose – red, green and blue rings; message "Program ran successfully: 14 commands, 41 shapes drawn." I did not send a terminal screenshot]
+
+**AI actions:** Because the terminal screenshot was missing, the AI fetched my repo (read-only) to check part 1: commit adaa99b (parent ccfc242), all 7 files identical to its copies, and the log with 82 headings, byte-for-byte the previous log plus log_entries_75_81.md. It wrote the `BOOSEWeb` project (server, request/response records, settings and the web page) and added it to `BOOSE.sln` with `dotnet sln add`. It built it without any NuGet packages, started the server and tested it with curl: the page loads, a correct program returns its drawing, syntax errors are returned as a list, text such as "a<b" is escaped, a program of 100,001 characters gets a 400 error, and an empty request runs an empty program. It took screenshots with headless Chrome of the page and of the SVG for extraRecursion.boose (10 blue rings and "6! = 720", the same as the desktop app). It then checked that the zip builds on top of my pushed branch and that the 172 tests still pass.
+
+**AI response (full):**
+````
+**The app check passed:** the rings look the same as before, and it says "14 commands, 41 shapes drawn", so the desktop app works through `ProgramRunner`.
+
+**Part 1 is on GitHub.** I checked it read-only:
+- Commit `adaa99b` comes straight after `main`.
+- All 7 files are identical to mine.
+- The log has **82** headings, and it matches exactly.
+
+## Part 2: the web version itself (`f5_part2.zip`, 5 files)
+
+**What it adds:**
+- **A new project, `BOOSEWeb`,** added to `BOOSE.sln`. It's a small web server (ASP.NET Core, which is already part of .NET, so there's **nothing to download**) that uses the same BOOSE library.
+- **A web page** laid out like the desktop app: the program box on the left, the drawing (640 × 480, grey) on the right, **Run** and **Clear** buttons, and the messages box underneath.
+- **How it works:** the page sends the program to the server (`POST /api/run`). The server runs it with `ProgramRunner` and sends back the message, any syntax errors, and the drawing as SVG (made by `SvgRenderer` from part 1). The page then shows it. The messages are exactly the same as the desktop app's. Successful runs show in green and errors in red.
+- **Safety:** it only runs on your own computer (`localhost`), and a program over 100,000 characters is refused, so one huge request can't overload it.
+
+I ran the server here and tested it: the page loads, a correct program comes back with its drawing, syntax errors come back listed, and the `extraRecursion` drawing looks the same as in the desktop app.
+
+There are **no new unit tests** in this part: the web project is a thin layer over `ProgramRunner` and `SvgRenderer`, which were tested in part 1. Still **172 tests**.
+
+**The log file** `log_entries_82_85.md` covers your last four messages and this part.
+
+## On your Mac
+
+**1. Download both files, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f5_part2.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+You should see **4 projects succeed** (BOOSE, BOOSE.Tests, BOOSEApp and **BOOSEWeb**) and no warnings.
+```
+dotnet test
+```
+That should give **total: 172, failed: 0, succeeded: 172**. **If either doesn't, stop here** and send me a screenshot.
+
+**2. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **82**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_82_85.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **86**.
+```
+git add --dry-run . | wc -l
+```
+That should say **6**: the 5 files from the zip plus the log.
+
+**3. If you got 4 projects, 172, 82, 86 and 6, commit and push:**
+```
+git add .
+```
+```
+git commit -m "Feature 5 part 2: BOOSEWeb web version (ASP.NET Core server and web page) that runs BOOSE programs in the browser"
+```
+```
+git push
+```
+
+**4. Try the web version:**
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEWeb
+```
+When it says **"BOOSE web version running"**, click this link to open it in your browser:
+
+http://localhost:5080
+
+Click **Run**. You should see the green circle and the red rectangle, and a green message. Then try a mistake, e.g. change `circle 50` to `circle`, and click Run. You should see a red syntax error message.
+
+📸 Send me a screenshot of the terminal and one of the web page. **Then stop the server:** click in the terminal and press **Control + C**.
+
+[Attached: f5_part2.zip containing the files below]
+
+--- BOOSE.sln ---
+```text
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSE", "BOOSE\BOOSE.csproj", "{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSE.Tests", "BOOSE.Tests\BOOSE.Tests.csproj", "{4947304D-C15A-47A5-833B-2429B7A5E865}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEApp", "BOOSEApp\BOOSEApp.csproj", "{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEWeb", "BOOSEWeb\BOOSEWeb.csproj", "{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|x64.Build.0 = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Debug|x86.Build.0 = Debug|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|Any CPU.Build.0 = Release|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|x64.ActiveCfg = Release|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|x64.Build.0 = Release|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|x86.ActiveCfg = Release|Any CPU
+		{818131F1-E51A-42FD-9BBC-2CFFDDFCF775}.Release|x86.Build.0 = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|x64.Build.0 = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Debug|x86.Build.0 = Debug|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|x64.ActiveCfg = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|x64.Build.0 = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|x86.ActiveCfg = Release|Any CPU
+		{4947304D-C15A-47A5-833B-2429B7A5E865}.Release|x86.Build.0 = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|x64.Build.0 = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Debug|x86.Build.0 = Debug|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x64.ActiveCfg = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x64.Build.0 = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x86.ActiveCfg = Release|Any CPU
+		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x86.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x64.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x86.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x64.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x64.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x86.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
+```
+
+--- BOOSEWeb/BOOSEWeb.csproj ---
+```xml
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BOOSE\BOOSE.csproj" />
+  </ItemGroup>
+
+</Project>
+```
+
+--- BOOSEWeb/Program.cs ---
+```csharp
+using BOOSE;
+using BOOSE.BOOSEarchitecture;
+using BOOSEWeb;
+
+// The web version of BOOSE. It uses the same BOOSE library as the desktop app:
+// the page sends the program to POST /api/run, ProgramRunner compiles and runs it,
+// and the drawing comes back as an SVG image (see SvgRenderer) to show in the browser.
+var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls(WebSettings.Url);
+
+var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+var runner = new ProgramRunner();
+
+app.MapPost("/api/run", (RunRequest request) =>
+{
+    string program = request.Program ?? string.Empty;
+    if (program.Length > WebSettings.MaxProgramLength)
+    {
+        return Results.BadRequest($"The program is too long (more than {WebSettings.MaxProgramLength} characters).");
+    }
+
+    return Results.Ok(RunResponse.From(runner.Run(program)));
+});
+
+app.MapGet("/api/about", () => Results.Text(AboutBOOSE.About()));
+
+Console.WriteLine($"BOOSE web version running. Open {WebSettings.Url} in your browser. Press Ctrl+C to stop.");
+app.Run();
+```
+
+--- BOOSEWeb/WebModels.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+using BOOSE.Drawing;
+
+namespace BOOSEWeb
+{
+    /// <summary>
+    /// What the web page sends to <c>POST /api/run</c>: the BOOSE program to run.
+    /// </summary>
+    /// <param name="Program">The program text from the page's program box.</param>
+    public sealed record RunRequest(string? Program);
+
+    /// <summary>
+    /// What <c>POST /api/run</c> sends back to the web page (as JSON).
+    /// </summary>
+    /// <param name="Succeeded">True if the program compiled and ran to the end.</param>
+    /// <param name="Message">The same message the desktop app shows.</param>
+    /// <param name="SyntaxErrors">Every syntax error, or an empty list.</param>
+    /// <param name="Svg">The drawing as an SVG image, ready to put in the page.</param>
+    /// <param name="CommandCount">The number of commands in the compiled program.</param>
+    public sealed record RunResponse(bool Succeeded, string Message, IReadOnlyList<string> SyntaxErrors, string Svg, int CommandCount)
+    {
+        /// <summary>
+        /// Turns the library's <see cref="RunResult"/> into a response, drawing the canvas as SVG.
+        /// </summary>
+        /// <param name="result">The result from <see cref="ProgramRunner"/>.</param>
+        /// <returns>The response for the page.</returns>
+        public static RunResponse From(RunResult result)
+        {
+            return new RunResponse(result.Succeeded, result.Message, result.SyntaxErrors, SvgRenderer.Render(result.Canvas), result.CommandCount);
+        }
+    }
+
+    /// <summary>
+    /// Settings for the web version.
+    /// </summary>
+    public static class WebSettings
+    {
+        /// <summary>The address the web version runs on (only on this computer).</summary>
+        public const string Url = "http://localhost:5080";
+
+        /// <summary>The longest program (in characters) the server will run, so a huge request cannot overload it.</summary>
+        public const int MaxProgramLength = 100_000;
+    }
+}
+```
+
+--- BOOSEWeb/wwwroot/index.html ---
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOOSE Web - Kaushal Babu Yadav</title>
+  <style>
+    :root {
+      --border: #c8c8c8;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --error: #c00000;
+      --ok: #1a7f37;
+      --button: #e4e4e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: #f5f5f7;
+    }
+    header {
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header span { color: var(--muted); font-size: 13px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) auto;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    #program {
+      width: 100%;
+      height: 480px;
+      resize: vertical;
+      padding: 10px;
+      font: 15px/1.4 Menlo, Consolas, monospace;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .buttons { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      min-width: 110px;
+      padding: 7px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--button);
+      cursor: pointer;
+    }
+    button:hover { background: #d8d8d8; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #drawing {
+      width: 640px;
+      height: 480px;
+      border: 1px solid var(--border);
+      background: #808080;
+    }
+    #drawing svg { display: block; }
+    #messages {
+      grid-column: 1 / -1;
+      min-height: 110px;
+      margin: 0;
+      padding: 10px;
+      white-space: pre-wrap;
+      font: 15px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    #messages.error { color: var(--error); }
+    #messages.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BOOSE Web</h1>
+    <span>The web version of my BOOSE interpreter &ndash; the same BOOSE library as the desktop app</span>
+  </header>
+
+  <main>
+    <section>
+      <label for="program" hidden>BOOSE program</label>
+      <textarea id="program" spellcheck="false">*demonstrate BOOSE working with no commands that violate restrictions
+moveto 100,100
+pen 0,255,0
+circle 50
+pen 255,0,0
+moveto 150,50
+rect 50,100
+</textarea>
+      <div class="buttons">
+        <button id="run" type="button">Run</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section id="drawing" aria-label="Drawing"></section>
+
+    <pre id="messages" aria-live="polite"></pre>
+  </main>
+
+  <script>
+    const programBox = document.getElementById("program");
+    const drawing = document.getElementById("drawing");
+    const messages = document.getElementById("messages");
+    const runButton = document.getElementById("run");
+
+    function showMessage(text, kind) {
+      messages.textContent = text;
+      messages.className = kind;
+    }
+
+    // Sends the program to the server, which runs it with the BOOSE library
+    // and sends back the message and the drawing as an SVG image.
+    async function runProgram() {
+      runButton.disabled = true;
+      try {
+        const response = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ program: programBox.value })
+        });
+        if (!response.ok) {
+          showMessage(await response.text(), "error");
+          return;
+        }
+        const result = await response.json();
+        drawing.innerHTML = result.svg;
+        showMessage(result.message, result.succeeded ? "ok" : "error");
+      } catch (error) {
+        showMessage("Could not reach the BOOSE server: " + error.message, "error");
+      } finally {
+        runButton.disabled = false;
+      }
+    }
+
+    function clearDrawing() {
+      drawing.innerHTML = "";
+      showMessage("", "");
+    }
+
+    runButton.addEventListener("click", runProgram);
+    document.getElementById("clear").addEventListener("click", clearDrawing);
+
+    fetch("/api/about")
+      .then(response => response.text())
+      .then(text => showMessage(text, ""))
+      .catch(() => { });
+  </script>
+</body>
+</html>
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `BOOSEWeb.csproj` uses `Microsoft.NET.Sdk.Web`, which brings in ASP.NET Core from the .NET installation, so no packages are downloaded. It references the BOOSE library project, just like the desktop app does.
+- `Program.cs` is an ASP.NET Core "minimal API": it serves the files in `wwwroot` (so http://localhost:5080 shows `index.html`), and maps `POST /api/run`, which checks the program's length, runs it with one shared `ProgramRunner`, and returns `RunResponse.From(result)`, and `GET /api/about`, which returns the same About text as the desktop app.
+- `RunResponse.From()` copies the result's success flag, message, syntax errors and command count, and turns the canvas into SVG with `SvgRenderer.Render()`. ASP.NET Core turns the record into JSON with camelCase names (`succeeded`, `message`, `svg`…).
+- In `index.html`, `runProgram()` uses `fetch` to post the program as JSON, then puts `result.svg` into the drawing area and shows the message in green or red. The Run button is disabled while a request is running, and a network failure shows "Could not reach the BOOSE server".
+
+**Critique (drafted with AI help, checked and edited by me):**
+- The page puts the SVG into the page with `innerHTML`. This is only safe because the SVG comes from my own server and `SvgRenderer` escapes all text; if the server ever sent untrusted SVG, this would be a security risk.
+- There are no automated tests for the web endpoints, because testing an ASP.NET Core server properly needs an extra NuGet package (Microsoft.AspNetCore.Mvc.Testing). The AI tested it by hand with curl and Chrome instead, which is weaker evidence.
+- The address is fixed to http://localhost:5080. If another program already uses port 5080 on my Mac, the server will not start.
+- A program that loops 100,000 steps still runs on the server, so several slow requests at once could make it slow; this is fine on my own computer but would need limits on a real public server.
+- The start-up program in `index.html` is a copy of the one in the desktop app, so if one is changed the other has to be changed too.
+
+**Commit:** Feature 5 part 2: BOOSEWeb web version (ASP.NET Core server and web page) that runs BOOSE programs in the browser
+
+---

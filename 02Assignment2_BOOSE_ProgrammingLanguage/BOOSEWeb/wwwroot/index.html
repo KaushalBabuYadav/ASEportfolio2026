@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOOSE Web - Kaushal Babu Yadav</title>
+  <style>
+    :root {
+      --border: #c8c8c8;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --error: #c00000;
+      --ok: #1a7f37;
+      --button: #e4e4e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: #f5f5f7;
+    }
+    header {
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header span { color: var(--muted); font-size: 13px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) auto;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    #program {
+      width: 100%;
+      height: 480px;
+      resize: vertical;
+      padding: 10px;
+      font: 15px/1.4 Menlo, Consolas, monospace;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .buttons { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      min-width: 110px;
+      padding: 7px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--button);
+      cursor: pointer;
+    }
+    button:hover { background: #d8d8d8; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #drawing {
+      width: 640px;
+      height: 480px;
+      border: 1px solid var(--border);
+      background: #808080;
+    }
+    #drawing svg { display: block; }
+    #messages {
+      grid-column: 1 / -1;
+      min-height: 110px;
+      margin: 0;
+      padding: 10px;
+      white-space: pre-wrap;
+      font: 15px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    #messages.error { color: var(--error); }
+    #messages.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BOOSE Web</h1>
+    <span>The web version of my BOOSE interpreter &ndash; the same BOOSE library as the desktop app</span>
+  </header>
+
+  <main>
+    <section>
+      <label for="program" hidden>BOOSE program</label>
+      <textarea id="program" spellcheck="false">*demonstrate BOOSE working with no commands that violate restrictions
+moveto 100,100
+pen 0,255,0
+circle 50
+pen 255,0,0
+moveto 150,50
+rect 50,100
+</textarea>
+      <div class="buttons">
+        <button id="run" type="button">Run</button>
+        <button id="clear" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section id="drawing" aria-label="Drawing"></section>
+
+    <pre id="messages" aria-live="polite"></pre>
+  </main>
+
+  <script>
+    const programBox = document.getElementById("program");
+    const drawing = document.getElementById("drawing");
+    const messages = document.getElementById("messages");
+    const runButton = document.getElementById("run");
+
+    function showMessage(text, kind) {
+      messages.textContent = text;
+      messages.className = kind;
+    }
+
+    // Sends the program to the server, which runs it with the BOOSE library
+    // and sends back the message and the drawing as an SVG image.
+    async function runProgram() {
+      runButton.disabled = true;
+      try {
+        const response = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ program: programBox.value })
+        });
+        if (!response.ok) {
+          showMessage(await response.text(), "error");
+          return;
+        }
+        const result = await response.json();
+        drawing.innerHTML = result.svg;
+        showMessage(result.message, result.succeeded ? "ok" : "error");
+      } catch (error) {
+        showMessage("Could not reach the BOOSE server: " + error.message, "error");
+      } finally {
+        runButton.disabled = false;
+      }
+    }
+
+    function clearDrawing() {
+      drawing.innerHTML = "";
+      showMessage("", "");
+    }
+
+    runButton.addEventListener("click", runProgram);
+    document.getElementById("clear").addEventListener("click", clearDrawing);
+
+    fetch("/api/about")
+      .then(response => response.text())
+      .then(text => showMessage(text, ""))
+      .catch(() => { });
+  </script>
+</body>
+</html>

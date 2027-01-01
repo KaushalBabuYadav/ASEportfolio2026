@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSE.Tests", "BOOSE.Tests\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEApp", "BOOSEApp\BOOSEApp.csproj", "{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BOOSEWeb", "BOOSEWeb\BOOSEWeb.csproj", "{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,18 @@ Global
 		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x64.Build.0 = Release|Any CPU
 		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x86.ActiveCfg = Release|Any CPU
 		{F7E7BEE1-A0B2-4A59-9BE1-01806C452893}.Release|x86.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x64.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Debug|x86.Build.0 = Debug|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x64.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x64.Build.0 = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x86.ActiveCfg = Release|Any CPU
+		{43EA1D3F-3DB4-4B40-8ECA-2898A2BE3EA0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
