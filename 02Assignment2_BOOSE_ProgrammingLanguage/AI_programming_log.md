@@ -19843,3 +19843,625 @@ rect 50,100
 **Commit:** Feature 5 part 2: BOOSEWeb web version (ASP.NET Core server and web page) that runs BOOSE programs in the browser
 
 ---
+
+### Entry 86 – 2027-01-01 23:45 – Branch: `feature5-boose-web` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: unzip of f5_part2.zip (5 files), dotnet build with 4 projects succeeded (BOOSE, BOOSEApp, BOOSE.Tests, BOOSEWeb), dotnet test 172 passed, grep 82, cat log_entries_82_85.md, grep 86, git add --dry-run 6]
+
+**AI response (full):**
+````
+All the numbers are right: **4 projects** built (including **BOOSEWeb**), **172 tests** passed, the log went **82 → 86**, and **6** files are ready. Now commit and push. Run these **one at a time**:
+```
+git add .
+```
+```
+git commit -m "Feature 5 part 2: BOOSEWeb web version (ASP.NET Core server and web page) that runs BOOSE programs in the browser"
+```
+```
+git push
+```
+
+Then start the web version:
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEWeb
+```
+When it says **"BOOSE web version running"**, click this link:
+
+http://localhost:5080
+
+Click **Run**: you should see the green circle, the red rectangle and a green message. Then change `circle 50` to `circle` and click **Run**: you should see a red error.
+
+📸 Send me a screenshot of the terminal and one of the web page. **Then stop the server:** click in the terminal and press **Control + C**.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues.
+
+---
+
+### Entry 87 – 2027-01-01 23:47 – Branch: `feature5-boose-web` (no code)
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: git commit "[feature5-boose-web 2f0e337] Feature 5 part 2…" (6 files changed, 839 insertions), git push "adaa99b..2f0e337", then dotnet run for BOOSEWeb: "BOOSE web version running. Open http://localhost:5080…", "Now listening on: http://localhost:5080", content root …/BOOSEWeb]
+
+**AI response (full):**
+````
+Part 2 is on GitHub. I checked it without changing anything:
+- **Commit:** `2f0e337` comes straight after part 1.
+- **Files:** all 12 Feature 5 files match my copies.
+- **Log:** it has **86** headings.
+
+The web server is running too: the terminal says **"Now listening on: http://localhost:5080"**.
+
+**Leave the terminal as it is** and open the page in your browser by clicking this link:
+
+http://localhost:5080
+
+1. Click **Run**. You should see the green circle, the red rectangle and a green message.
+2. Change `circle 50` to `circle` and click **Run** again. You should see a red error message.
+
+📸 Send me a screenshot of the browser. **Then stop the server:** click in the terminal and press **Control + C**.
+````
+
+**Critique (drafted with AI help, checked and edited by me):** No issues. The AI checked commit 2f0e337 on GitHub (12 files identical, log 86) and told me to leave the server running while I opened the page.
+
+---
+
+### Entry 88 – 2027-01-01 23:48 – Branch: `feature5-boose-web`
+
+**Prompt:**
+```
+HERE
+```
+[Screenshot: the BOOSE Web page at localhost:5080 in my browser – the start-up program on the left, a green circle and a red rectangle on the grey drawing area, and the green message "Program ran successfully: 6 commands, 2 shapes drawn." I did not try the syntax error test]
+
+**AI actions:** The AI wrote part 3: an `ExampleCatalog` class in the library, two new endpoints in `BOOSEWeb/Program.cs`, and a drop-down list, a Download drawing button and a Ctrl/Cmd+Enter shortcut in `index.html`. It started the server and tested the new endpoints with curl: the list of examples comes back as JSON, a listed example's text comes back, and both `../BOOSE.sln` and `../../README.md` give 404. It took a headless Chrome screenshot of the new page. Its `ExampleCatalogTests` use `[TestInitialize]` and `[TestCleanup]`, which its stand-in for MSTest did not support, so it added them to the stand-in. All 176 tests then passed, including after unzipping the zip on top of my pushed branch, and the web project built.
+
+**AI response (full):**
+````
+**The web version works:** the green circle and red rectangle in the browser, exactly like the desktop app, and the green message "Program ran successfully: 6 commands, 2 shapes drawn."
+
+## Part 3: examples, download and a shortcut (`f5_part3.zip`, 4 files)
+
+**What it adds to the web page:**
+- **A drop-down list, "Load an example program…"**, with all of Duncan's example programs (and your `extraRecursion`). Pick one and it goes into the program box, then click Run.
+- **A "Download drawing" button** that saves the drawing as `boose-drawing.svg`. It opens in any browser or image app, which is handy for your README or demo.
+- **Ctrl+Enter** (or **Cmd+Enter**) in the program box runs the program.
+
+**In the library:** a new `ExampleCatalog` class finds the `.boose` files in `ExamplePrograms` and reads them. **Only files in its list can be read**, so a trick request like `../../secret.txt` can't read other files on your Mac. I tested this with the running server: `../BOOSE.sln` gives "There is no example called…" (404).
+
+**Tests:** 4 new in `ExampleCatalogTests` (listing, reading, refusing anything not in the list, and a missing folder), **176 in total**. I unzipped it on top of your pushed branch: no warnings, all 176 pass, and the web project builds.
+
+**The log file** `log_entries_86_88.md` covers your last three messages and this part.
+
+## On your Mac
+
+**1.** If the web server is still running, **stop it:** click in the terminal and press **Control + C**.
+
+**2. Download both files, then run these one at a time:**
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+unzip -o ~/Downloads/f5_part3.zip -d .
+```
+```
+cd 02Assignment2_BOOSE_ProgrammingLanguage
+```
+```
+dotnet build
+```
+```
+dotnet test
+```
+You should see **4 projects succeed**, no warnings, and **total: 176, failed: 0, succeeded: 176**. **If you don't, stop here** and send me a screenshot.
+
+**3. Add the log.** Check the count first:
+```
+cd ~/Desktop/ASEportfolio2026
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should say **86**. Then run this line **only once**:
+```
+cat ~/Downloads/log_entries_86_88.md >> 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+```
+grep -c "^### Entry" 02Assignment2_BOOSE_ProgrammingLanguage/AI_programming_log.md
+```
+That should now say **89**.
+```
+git add --dry-run . | wc -l
+```
+That should say **5**: the 4 files from the zip plus the log.
+
+**4. If you got 176, 86, 89 and 5, commit and push:**
+```
+git add .
+```
+```
+git commit -m "Feature 5 part 3: example program list, download drawing and Ctrl+Enter in the web version, with unit tests"
+```
+```
+git push
+```
+
+**5. Try it:**
+```
+dotnet run --project 02Assignment2_BOOSE_ProgrammingLanguage/BOOSEWeb
+```
+Click http://localhost:5080. Choose **4Methods/extraRecursion.boose** from the drop-down list, then press **Cmd+Enter**. You should see the 10 blue rings and **6! = 720**.
+
+📸 Send me a screenshot of the terminal and one of the web page. **Then stop the server with Control + C.**
+
+[Attached: f5_part3.zip containing the files below]
+
+--- BOOSE/BOOSEarchitecture/ExampleCatalog.cs ---
+```csharp
+namespace BOOSE.BOOSEarchitecture
+{
+    /// <summary>
+    /// One example program found by an <see cref="ExampleCatalog"/>.
+    /// </summary>
+    /// <param name="Folder">The folder it is in, e.g. "3IfsAndLoops".</param>
+    /// <param name="Name">The file name, e.g. "3unrestrictedFors.boose".</param>
+    public sealed record ExampleProgram(string Folder, string Name)
+    {
+        /// <summary>The path used to ask for the program, e.g. "3IfsAndLoops/3unrestrictedFors.boose".</summary>
+        public string Path => Folder + "/" + Name;
+    }
+
+    /// <summary>
+    /// Finds the example .boose programs in a folder (one sub-folder per feature, like
+    /// ExamplePrograms) and reads them. Only files that are in the list can be read, so a
+    /// request such as "../../secret.txt" cannot read any other file on the computer.
+    /// </summary>
+    public sealed class ExampleCatalog
+    {
+        private readonly string root;
+
+        /// <summary>
+        /// Creates a catalogue for a folder.
+        /// </summary>
+        /// <param name="rootFolder">The folder that holds the example sub-folders.</param>
+        public ExampleCatalog(string rootFolder)
+        {
+            root = System.IO.Path.GetFullPath(rootFolder);
+        }
+
+        /// <summary>
+        /// Lists every .boose file one level down (folder/file), sorted by folder and then by name.
+        /// Returns an empty list if the folder does not exist.
+        /// </summary>
+        /// <returns>The example programs.</returns>
+        public IReadOnlyList<ExampleProgram> List()
+        {
+            if (!Directory.Exists(root))
+            {
+                return System.Array.Empty<ExampleProgram>();
+            }
+
+            return Directory.GetDirectories(root)
+                .SelectMany(folder => Directory.GetFiles(folder, "*.boose")
+                    .Select(file => new ExampleProgram(System.IO.Path.GetFileName(folder), System.IO.Path.GetFileName(file))))
+                .OrderBy(e => e.Folder, StringComparer.Ordinal)
+                .ThenBy(e => e.Name, StringComparer.Ordinal)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Reads an example program, if the path is one of the programs in <see cref="List"/>.
+        /// </summary>
+        /// <param name="path">The path, e.g. "3IfsAndLoops/3unrestrictedFors.boose".</param>
+        /// <returns>The program text, or null if there is no such example.</returns>
+        public string? Read(string? path)
+        {
+            ExampleProgram? example = List().FirstOrDefault(e => e.Path == path);
+            return example == null ? null : File.ReadAllText(System.IO.Path.Combine(root, example.Folder, example.Name));
+        }
+    }
+}
+```
+
+--- BOOSEWeb/Program.cs ---
+```csharp
+using BOOSE;
+using BOOSE.BOOSEarchitecture;
+using BOOSEWeb;
+
+// The web version of BOOSE. It uses the same BOOSE library as the desktop app:
+// the page sends the program to POST /api/run, ProgramRunner compiles and runs it,
+// and the drawing comes back as an SVG image (see SvgRenderer) to show in the browser.
+// The page can also load the example programs (GET /api/examples) and download the drawing.
+var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls(WebSettings.Url);
+
+var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+var runner = new ProgramRunner();
+
+app.MapPost("/api/run", (RunRequest request) =>
+{
+    string program = request.Program ?? string.Empty;
+    if (program.Length > WebSettings.MaxProgramLength)
+    {
+        return Results.BadRequest($"The program is too long (more than {WebSettings.MaxProgramLength} characters).");
+    }
+
+    return Results.Ok(RunResponse.From(runner.Run(program)));
+});
+
+app.MapGet("/api/about", () => Results.Text(AboutBOOSE.About()));
+
+// Dr Mullier's example programs (and mine), from the ExamplePrograms folder next to this project.
+var examples = new ExampleCatalog(Path.Combine(app.Environment.ContentRootPath, "..", "ExamplePrograms"));
+
+app.MapGet("/api/examples", () => Results.Ok(examples.List()));
+
+app.MapGet("/api/examples/text", (string path) =>
+{
+    string? text = examples.Read(path);
+    return text == null ? Results.NotFound($"There is no example called \"{path}\".") : Results.Text(text);
+});
+
+Console.WriteLine($"BOOSE web version running. Open {WebSettings.Url} in your browser. Press Ctrl+C to stop.");
+app.Run();
+```
+
+--- BOOSEWeb/wwwroot/index.html ---
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BOOSE Web - Kaushal Babu Yadav</title>
+  <style>
+    :root {
+      --border: #c8c8c8;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --error: #c00000;
+      --ok: #1a7f37;
+      --button: #e4e4e4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: #f5f5f7;
+    }
+    header {
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header span { color: var(--muted); font-size: 13px; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) auto;
+      gap: 16px;
+      padding: 16px 20px;
+    }
+    #program {
+      width: 100%;
+      height: 480px;
+      resize: vertical;
+      padding: 10px;
+      font: 15px/1.4 Menlo, Consolas, monospace;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .buttons { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      min-width: 110px;
+      padding: 7px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--button);
+      cursor: pointer;
+    }
+    button:hover { background: #d8d8d8; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    select {
+      padding: 7px 8px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      max-width: 100%;
+    }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    #drawing {
+      width: 640px;
+      height: 480px;
+      border: 1px solid var(--border);
+      background: #808080;
+    }
+    #drawing svg { display: block; }
+    #messages {
+      grid-column: 1 / -1;
+      min-height: 110px;
+      margin: 0;
+      padding: 10px;
+      white-space: pre-wrap;
+      font: 15px/1.4 -apple-system, "Segoe UI", Roboto, sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+    }
+    #messages.error { color: var(--error); }
+    #messages.ok { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BOOSE Web</h1>
+    <span>The web version of my BOOSE interpreter &ndash; the same BOOSE library as the desktop app</span>
+  </header>
+
+  <main>
+    <section>
+      <label for="program" hidden>BOOSE program</label>
+      <textarea id="program" spellcheck="false">*demonstrate BOOSE working with no commands that violate restrictions
+moveto 100,100
+pen 0,255,0
+circle 50
+pen 255,0,0
+moveto 150,50
+rect 50,100
+</textarea>
+      <div class="buttons">
+        <button id="run" type="button">Run</button>
+        <button id="clear" type="button">Clear</button>
+        <button id="download" type="button" disabled>Download drawing</button>
+      </div>
+      <div class="buttons">
+        <label for="examples" hidden>Example programs</label>
+        <select id="examples">
+          <option value="">Load an example program…</option>
+        </select>
+      </div>
+      <p class="hint">Tip: press Ctrl+Enter (or Cmd+Enter on a Mac) in the program box to run it.</p>
+    </section>
+
+    <section id="drawing" aria-label="Drawing"></section>
+
+    <pre id="messages" aria-live="polite"></pre>
+  </main>
+
+  <script>
+    const programBox = document.getElementById("program");
+    const drawing = document.getElementById("drawing");
+    const messages = document.getElementById("messages");
+    const runButton = document.getElementById("run");
+    const downloadButton = document.getElementById("download");
+    const examplesList = document.getElementById("examples");
+    let lastSvg = "";
+
+    function showMessage(text, kind) {
+      messages.textContent = text;
+      messages.className = kind;
+    }
+
+    // Sends the program to the server, which runs it with the BOOSE library
+    // and sends back the message and the drawing as an SVG image.
+    async function runProgram() {
+      runButton.disabled = true;
+      try {
+        const response = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ program: programBox.value })
+        });
+        if (!response.ok) {
+          showMessage(await response.text(), "error");
+          return;
+        }
+        const result = await response.json();
+        drawing.innerHTML = result.svg;
+        lastSvg = result.svg;
+        downloadButton.disabled = false;
+        showMessage(result.message, result.succeeded ? "ok" : "error");
+      } catch (error) {
+        showMessage("Could not reach the BOOSE server: " + error.message, "error");
+      } finally {
+        runButton.disabled = false;
+      }
+    }
+
+    function clearDrawing() {
+      drawing.innerHTML = "";
+      lastSvg = "";
+      downloadButton.disabled = true;
+      showMessage("", "");
+    }
+
+    // Saves the last drawing as an SVG file (it can be opened in any browser or image editor).
+    function downloadDrawing() {
+      const blob = new Blob([lastSvg], { type: "image/svg+xml" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "boose-drawing.svg";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    // Fills the drop-down list with the example programs from the server.
+    async function loadExampleList() {
+      try {
+        const response = await fetch("/api/examples");
+        const list = await response.json();
+        for (const example of list) {
+          const option = document.createElement("option");
+          option.value = example.path;
+          option.textContent = example.path;
+          examplesList.appendChild(option);
+        }
+      } catch (error) {
+        showMessage("Could not load the example programs: " + error.message, "error");
+      }
+    }
+
+    // Puts the chosen example program in the program box.
+    async function loadExample() {
+      if (!examplesList.value) {
+        return;
+      }
+      const response = await fetch("/api/examples/text?path=" + encodeURIComponent(examplesList.value));
+      if (response.ok) {
+        programBox.value = await response.text();
+        showMessage("Loaded " + examplesList.value + ". Click Run to run it.", "");
+      } else {
+        showMessage(await response.text(), "error");
+      }
+    }
+
+    runButton.addEventListener("click", runProgram);
+    document.getElementById("clear").addEventListener("click", clearDrawing);
+    downloadButton.addEventListener("click", downloadDrawing);
+    examplesList.addEventListener("change", loadExample);
+    programBox.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        runProgram();
+      }
+    });
+    loadExampleList();
+
+    fetch("/api/about")
+      .then(response => response.text())
+      .then(text => showMessage(text, ""))
+      .catch(() => { });
+  </script>
+</body>
+</html>
+```
+
+--- BOOSE.Tests/ExampleCatalogTests.cs ---
+```csharp
+using BOOSE.BOOSEarchitecture;
+
+namespace BOOSE.Tests
+{
+    /// <summary>
+    /// Unit tests for <see cref="ExampleCatalog"/>, which the web version uses to list and load example programs.
+    /// Each test builds its own folder of example files in the temporary folder.
+    /// </summary>
+    [TestClass]
+    public sealed class ExampleCatalogTests
+    {
+        private string root = string.Empty;
+
+        /// <summary>
+        /// Makes a new folder with two feature folders, two .boose files, a file that is not .boose,
+        /// a .boose file at the top level (not in a feature folder) and a secret file next to the folder.
+        /// </summary>
+        [TestInitialize]
+        public void MakeExampleFolder()
+        {
+            string parent = Path.Combine(Path.GetTempPath(), "boose-examples-" + Guid.NewGuid().ToString("N"));
+            root = Path.Combine(parent, "ExamplePrograms");
+            Directory.CreateDirectory(Path.Combine(root, "2Variables"));
+            Directory.CreateDirectory(Path.Combine(root, "1BasicDrawing"));
+            File.WriteAllText(Path.Combine(root, "2Variables", "ints.boose"), "int x = 1");
+            File.WriteAllText(Path.Combine(root, "1BasicDrawing", "circle.boose"), "circle 50");
+            File.WriteAllText(Path.Combine(root, "1BasicDrawing", "notes.txt"), "not a program");
+            File.WriteAllText(Path.Combine(root, "top.boose"), "circle 1");
+            File.WriteAllText(Path.Combine(parent, "secret.boose"), "secret");
+        }
+
+        /// <summary>
+        /// Deletes the test folder.
+        /// </summary>
+        [TestCleanup]
+        public void DeleteExampleFolder()
+        {
+            Directory.Delete(Path.GetDirectoryName(root)!, true);
+        }
+
+        /// <summary>
+        /// Only .boose files inside feature folders are listed, sorted by folder and name.
+        /// </summary>
+        [TestMethod]
+        public void List_FindsBooseFilesInFeatureFolders_Sorted()
+        {
+            IReadOnlyList<ExampleProgram> list = new ExampleCatalog(root).List();
+
+            Assert.AreEqual("1BasicDrawing/circle.boose|2Variables/ints.boose", string.Join("|", list.Select(e => e.Path)));
+            Assert.AreEqual("1BasicDrawing", list[0].Folder);
+            Assert.AreEqual("circle.boose", list[0].Name);
+        }
+
+        /// <summary>
+        /// A listed example can be read.
+        /// </summary>
+        [TestMethod]
+        public void Read_ListedExample_ReturnsItsText()
+        {
+            Assert.AreEqual("circle 50", new ExampleCatalog(root).Read("1BasicDrawing/circle.boose"));
+        }
+
+        /// <summary>
+        /// Anything that is not in the list gives null: unknown names, files that are not .boose,
+        /// and paths that try to leave the folder.
+        /// </summary>
+        [TestMethod]
+        public void Read_PathNotInList_ReturnsNull()
+        {
+            var catalog = new ExampleCatalog(root);
+
+            Assert.IsNull(catalog.Read("1BasicDrawing/missing.boose"));
+            Assert.IsNull(catalog.Read("1BasicDrawing/notes.txt"));
+            Assert.IsNull(catalog.Read("top.boose"));
+            Assert.IsNull(catalog.Read("../secret.boose"));
+            Assert.IsNull(catalog.Read("1BasicDrawing/../../secret.boose"));
+            Assert.IsNull(catalog.Read(null));
+        }
+
+        /// <summary>
+        /// A folder that does not exist gives an empty list instead of an error.
+        /// </summary>
+        [TestMethod]
+        public void List_MissingFolder_IsEmpty()
+        {
+            Assert.IsEmpty(new ExampleCatalog(Path.Combine(root, "nothing-here")).List());
+        }
+    }
+}
+```
+
+````
+
+**Explanation of the code (drafted with AI help, checked and edited by me):**
+- `ExampleCatalog.List()` looks one level down in the examples folder (`ExamplePrograms/<feature folder>/*.boose`) and returns `ExampleProgram` records sorted by folder and name. A missing folder gives an empty list.
+- `ExampleCatalog.Read(path)` only reads a file if `path` exactly matches the `Path` of one of the listed examples. It never joins the user's text onto a file path directly, so `..` tricks cannot escape the folder.
+- `Program.cs` creates the catalogue for the `ExamplePrograms` folder next to the BOOSEWeb project (`ContentRootPath/../ExamplePrograms`) and adds `GET /api/examples` (the list as JSON) and `GET /api/examples/text?path=…` (the program text, or 404).
+- In `index.html`, `loadExampleList()` fills the drop-down list when the page opens, `loadExample()` puts the chosen program in the box, `downloadDrawing()` saves the last SVG with a `Blob` and a temporary link, and a `keydown` handler runs the program on Ctrl+Enter or Cmd+Enter.
+
+**Critique (drafted with AI help, checked and edited by me):**
+- `Read()` lists the whole folder every time it is called. That is fine for 17 small files, but it would be slow for a big folder.
+- The examples folder is found relative to the BOOSEWeb project folder, so it works with `dotnet run --project`, but if the web app were published somewhere else the drop-down list would be empty.
+- Duncan's files start with a byte order mark; the web page puts it into the program box invisibly. The parser removes it, so it does no harm, but it is hidden text in the box.
+- The Download drawing button saves an SVG file, not a PNG. SVG opens in browsers, but some programs (and the marking form) may expect a normal image.
+- I did not do the syntax error test from Entry 87, so that check is still only covered by the AI's curl test and the unit tests.
+
+**Commit:** Feature 5 part 3: example program list, download drawing and Ctrl+Enter in the web version, with unit tests
+
+---

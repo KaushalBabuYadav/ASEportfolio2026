@@ -58,6 +58,15 @@
     }
     button:hover { background: #d8d8d8; }
     button:disabled { opacity: 0.6; cursor: default; }
+    select {
+      padding: 7px 8px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: #fff;
+      max-width: 100%;
+    }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
     #drawing {
       width: 640px;
       height: 480px;
@@ -100,7 +109,15 @@ rect 50,100
       <div class="buttons">
         <button id="run" type="button">Run</button>
         <button id="clear" type="button">Clear</button>
+        <button id="download" type="button" disabled>Download drawing</button>
       </div>
+      <div class="buttons">
+        <label for="examples" hidden>Example programs</label>
+        <select id="examples">
+          <option value="">Load an example program…</option>
+        </select>
+      </div>
+      <p class="hint">Tip: press Ctrl+Enter (or Cmd+Enter on a Mac) in the program box to run it.</p>
     </section>
 
     <section id="drawing" aria-label="Drawing"></section>
@@ -113,6 +130,9 @@ rect 50,100
     const drawing = document.getElementById("drawing");
     const messages = document.getElementById("messages");
     const runButton = document.getElementById("run");
+    const downloadButton = document.getElementById("download");
+    const examplesList = document.getElementById("examples");
+    let lastSvg = "";
 
     function showMessage(text, kind) {
       messages.textContent = text;
@@ -135,6 +155,8 @@ rect 50,100
         }
         const result = await response.json();
         drawing.innerHTML = result.svg;
+        lastSvg = result.svg;
+        downloadButton.disabled = false;
         showMessage(result.message, result.succeeded ? "ok" : "error");
       } catch (error) {
         showMessage("Could not reach the BOOSE server: " + error.message, "error");
@@ -145,11 +167,62 @@ rect 50,100
 
     function clearDrawing() {
       drawing.innerHTML = "";
+      lastSvg = "";
+      downloadButton.disabled = true;
       showMessage("", "");
+    }
+
+    // Saves the last drawing as an SVG file (it can be opened in any browser or image editor).
+    function downloadDrawing() {
+      const blob = new Blob([lastSvg], { type: "image/svg+xml" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "boose-drawing.svg";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    // Fills the drop-down list with the example programs from the server.
+    async function loadExampleList() {
+      try {
+        const response = await fetch("/api/examples");
+        const list = await response.json();
+        for (const example of list) {
+          const option = document.createElement("option");
+          option.value = example.path;
+          option.textContent = example.path;
+          examplesList.appendChild(option);
+        }
+      } catch (error) {
+        showMessage("Could not load the example programs: " + error.message, "error");
+      }
+    }
+
+    // Puts the chosen example program in the program box.
+    async function loadExample() {
+      if (!examplesList.value) {
+        return;
+      }
+      const response = await fetch("/api/examples/text?path=" + encodeURIComponent(examplesList.value));
+      if (response.ok) {
+        programBox.value = await response.text();
+        showMessage("Loaded " + examplesList.value + ". Click Run to run it.", "");
+      } else {
+        showMessage(await response.text(), "error");
+      }
     }
 
     runButton.addEventListener("click", runProgram);
     document.getElementById("clear").addEventListener("click", clearDrawing);
+    downloadButton.addEventListener("click", downloadDrawing);
+    examplesList.addEventListener("change", loadExample);
+    programBox.addEventListener("keydown", event => {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        runProgram();
+      }
+    });
+    loadExampleList();
 
     fetch("/api/about")
       .then(response => response.text())
